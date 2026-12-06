@@ -4,13 +4,13 @@ import '@fontsource/cormorant-garamond/600.css';
 import '../styles/global.css';
 import Brand from '../components/Brand.astro';
 import Icon from '../components/Icon.astro';
-import { person, socials } from '../content/site';
+import { person, socials, microcopy } from '../content/site';
 import { existsSync } from 'node:fs';
 interface Props { title?: string; description?: string; }
-const { title = 'Anurag Tyagi — Solution Architect & FDE', description = 'Thoughtful systems. Exceptional web experiences. Explore Anurag Tyagi’s selected work, web development services and published research.' } = Astro.props;
+const { title = 'Anurag Tyagi — Solution Architect & FDE', description = 'Anurag Tyagi builds modern websites with React, Next.js, Node.js and Astro. Explore selected projects, transparent service rates and published Springer research.' } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const resumeReady = existsSync('public/resume/anurag-tyagi-resume-2026.pdf');
+const resumeReady = existsSync(`public${microcopy.resumePath}`);
 const schema = { '@context': 'https://schema.org', '@type': 'Person', name: person.name, url: `${Astro.site}portfolio/`, jobTitle: person.role, email: person.email, sameAs: [person.github], alumniOf: { '@type': 'CollegeOrUniversity', name: 'Maharaja Agrasen Institute of Technology, Delhi' }, knowsAbout: person.stack };
 ---
 <!doctype html>
@@ -58,8 +58,8 @@ const schema = { '@context': 'https://schema.org', '@type': 'Person', name: pers
     </header>
     <main id="main"><slot /></main>
     <footer class="shell site-footer">
-      <div><a class="brand-link" href={`${base}/`}><Brand /></a><p>Thoughtfully designed. Carefully built.</p></div>
-      <div class="footer-links">{socials.map(social => <a href={social.url}><Icon name={social.icon} />{social.label}</a>)}<a href={`mailto:${person.email}`}><Icon name="Mail" />Email</a>{resumeReady && <a href={`${base}/resume/anurag-tyagi-resume-2026.pdf`} download><Icon name="Download" />Resume PDF</a>}</div>
+      <div><a class="brand-link" href={`${base}/`}><Brand /></a><p>{microcopy.footer}</p></div>
+      <div class="footer-links">{socials.map(social => <a href={social.url}><Icon name={social.icon} />{social.label}</a>)}<a href={`mailto:${person.email}`}><Icon name="Mail" />Email</a>{resumeReady && <a href={`${base}${microcopy.resumePath}`} download><Icon name="Download" />Resume PDF</a>}</div>
       <p class="copyright">© {new Date().getFullYear()} Anurag Tyagi · <a href={`${base}/sitemap-index.xml`}>Sitemap</a></p>
     </footer>
     <script>

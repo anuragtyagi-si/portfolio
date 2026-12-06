@@ -2,14 +2,15 @@
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
 import Brand from '../components/Brand.astro';
-import { person, projects, services, research } from '../content/site';
+import ProjectCover from '../components/ProjectCover.astro';
+import { person, projects, services, research, process, microcopy } from '../content/site';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <Layout>
   <section class="hero shell" aria-labelledby="hero-title">
     <div class="hero-topline"><span class="availability"><span class="status-dot"></span>{person.availability}</span><span class="hero-edition">INDEPENDENT DEVELOPER / INDIA</span></div>
     <div class="hero-grid">
-      <div class="hero-copy"><p class="eyebrow">ANURAG TYAGI <span class="eyebrow-rule"></span> {person.role}</p><h1 id="hero-title">Thoughtful<br />systems.<br /><span>Exceptional</span><br />web experiences.</h1><p class="hero-description">{person.intro}</p><div class="button-row"><a class="button primary" href="#work"><Icon name="Layers3" />Explore my work</a><a class="button secondary" href={`mailto:${person.email}`}><Icon name="Mail" />Let’s build something</a></div></div>
+      <div class="hero-copy"><p class="eyebrow">ANURAG TYAGI <span class="eyebrow-rule"></span> {person.role}</p><h1 id="hero-title">{person.headline[0]}<br />{person.headline[1]}<br /><span>{person.headline[2]}</span></h1><p class="hero-description">{person.intro}</p><div class="button-row"><a class="button primary" href={`mailto:${person.email}`}><Icon name="Mail" />{microcopy.primary}</a><a class="button secondary" href="#work"><Icon name="Compass" />{microcopy.secondary}</a><a class="button secondary" href={`${base}${microcopy.resumePath}`} download><Icon name="Download" />{microcopy.resume}</a></div></div>
       <div class="hero-art" aria-label="Apex AT — structure, precision, possibility" role="img"><div class="art-grid"></div><span class="art-coordinate top">APEX / AT — 01</span><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="apex-mark"><Brand compact /></div><span class="art-coordinate bottom">STRUCTURE. PRECISION. POSSIBILITY.</span><span class="art-cross cross-one">+</span><span class="art-cross cross-two">+</span></div>
     </div>
     <div class="hero-bottom"><span><Icon name="Code2" /> From architecture to interface.</span><a href="#work">Selected work <Icon name="ArrowDown" /></a></div>
@@ -22,7 +23,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <div class="project-grid">
       {projects.map((project, i) => <article class:list={['project-card', `project-${project.slug}`, { featured: i === 0 }]}>
         <a class="project-visual" href={`${base}/work/${project.slug}/`}>
-          {project.image ? <img src={`${base}${project.image}`} alt={`${project.name} website preview`} loading="lazy" width="1200" height="800" /> : <>
+          {project.image ? <><ProjectCover path={project.image} /><span class="cover-note" aria-hidden="true">Concept illustration</span></> : <>
             {i === 0 && <div class="infloop-art" aria-hidden="true"><span class="visual-label">CREATOR ECOSYSTEM</span><span class="loop-glyph">∞</span><span class="infloop-word">infloop</span><span class="visual-caption">One system. One loop.</span></div>}
             {i === 1 && <div class="udasina-art" aria-hidden="true"><div class="sun-line"></div><span class="visual-label">A DIGITAL HOME FOR</span><span class="udasina-word">Udasina<br /><i>Foundation</i></span><span class="visual-caption">Tradition, thoughtfully presented.</span></div>}
             {i === 2 && <div class="portfolio-art" aria-hidden="true"><Brand compact /><span class="visual-caption">APEX / PORTFOLIO V3</span></div>}
@@ -36,7 +37,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   </section>
 
   <section class="section services-section" id="services" aria-labelledby="services-title"><div class="shell">
-    <div class="section-heading"><div><p class="eyebrow"><span class="index">02 /</span> HOW I CAN HELP</p><h2 id="services-title">Good ideas deserve<br /><span class="serif">a solid foundation.</span></h2></div><p>Clear scope. Considered execution.<br />From a focused landing page to your first working product.</p></div>
+    <div class="section-heading"><div><p class="eyebrow"><span class="index">02 /</span> HOW I CAN HELP</p><h2 id="services-title">Good ideas deserve<br /><span class="serif">a solid foundation.</span></h2></div><p>{microcopy.services}<br />From a focused landing page to your first working product.</p></div>
     <div class="service-cards">
       {[services[0], services[2], services[5]].map((service, i) => <article class="service-card"><div class="service-top"><Icon name={i === 0 ? 'Globe' : i === 1 ? 'Layers3' : 'Workflow'} size={28} /><span>0{i + 1}</span></div><h3>{service.name}</h3><p>{service.scope}</p><div class="service-price">{service.inr}<small>INR · direct</small></div><div class="service-usd">{service.usd} USD <span>{service.delivery}</span></div><a href={`mailto:${person.email}?subject=${encodeURIComponent(`Project inquiry: ${service.name}`)}`} class="inline-link"><Icon name="Mail" />Discuss your project</a></article>)}
     </div>
@@ -45,11 +46,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   </div></section>
 
   <section class="shell section" id="about" aria-labelledby="about-title">
-    <div class="about-grid"><div><p class="eyebrow"><span class="index">03 /</span> THE PERSON BEHIND THE BUILD</p><h2 id="about-title">A systems mind.<br /><span class="serif">An eye for detail.</span></h2><p class="about-description">{person.about}</p><p class="education"><Icon name="BookOpen" />{person.education}</p></div><div class="principles"><div><span>01</span><h3>Understand the whole.</h3><p>The goals, the users and the constraints — before the first component.</p></div><div><span>02</span><h3>Make it useful.</h3><p>Clear interfaces, deliberate interactions and a foundation that makes sense.</p></div><div><span>03</span><h3>Care about the finish.</h3><p>The responsive states, the keyboard path and the details between the screens.</p></div></div></div>
+    <div class="about-grid"><div><p class="eyebrow"><span class="index">03 /</span> THE PERSON BEHIND THE BUILD</p><h2 id="about-title">A systems mind.<br /><span class="serif">An eye for detail.</span></h2><p class="about-description">{person.about}</p><p class="education"><Icon name="BookOpen" />{person.education}</p></div><div class="principles" aria-label="My process">{process.map((step, i) => <div><span>0{i + 1}</span><h3>{step.title}</h3><p>{step.text}</p></div>)}</div></div>
     <article class="research-card"><div class="research-icon"><Icon name="BookOpen" size={32} /></div><div><p class="eyebrow">{research.publisher} / PUBLISHED RESEARCH</p><h3>{research.title}</h3><p>{research.summary}</p></div><a class="button secondary" href={research.doi}><Icon name="ExternalLink" />Read the paper</a></article>
   </section>
 
   <section class="github-section shell"><div class="github-symbol"><Icon name="Github" size={50} /></div><div><p class="eyebrow">IN THE OPEN</p><h2>The code is part<br /><span class="serif">of the story.</span></h2><p>Explore my repositories and follow what I’m building next. No vanity counters — just the work.</p></div><a href={person.github} class="button secondary"><Icon name="Github" />Explore GitHub</a></section>
 
-  <section class="contact-section shell section" id="contact" aria-labelledby="contact-title"><div class="contact-top"><span class="availability"><span class="status-dot"></span>{person.availability}</span><span class="eyebrow">LET’S MAKE IT REAL</span></div><h2 id="contact-title">Have something<br /><span class="serif">in mind?</span></h2><div class="contact-bottom"><p>A new website, a product idea, or a tricky technical problem.<br />Tell me what you’re thinking.</p><a class="button primary" href={`mailto:${person.email}`}><Icon name="Mail" />Start a conversation</a></div><a class="email-link" href={`mailto:${person.email}`}>{person.email}<Icon name="ArrowUpRight" size={24} /></a></section>
+  <section class="contact-section shell section" id="contact" aria-labelledby="contact-title"><div class="contact-top"><span class="availability"><span class="status-dot"></span>{person.availability}</span><span class="eyebrow">LET’S MAKE IT REAL</span></div><h2 id="contact-title">{microcopy.contactHeadline[0]}<br /><span class="serif">{microcopy.contactHeadline[1]}</span></h2><div class="contact-bottom"><p>{microcopy.contact}</p><div class="button-row"><a class="button primary" href={`mailto:${person.email}`}><Icon name="Mail" />{microcopy.primary}</a><a class="button secondary" href={`${base}${microcopy.resumePath}`} download><Icon name="Download" />{microcopy.resume}</a></div></div><a class="email-link" href={`mailto:${person.email}`}>{person.email}<Icon name="ArrowUpRight" size={24} /></a></section>
 </Layout>

@@ -13,8 +13,8 @@ No pre-commit hooks are configured.
 - `src/styles/tokens.css`: all brand, theme, spacing and type tokens.
 - `src/content/site.ts`: identity, honest project copy, rates, research and social URLs.
 - `src/pages/`: homepage and three static case studies.
-- `public/images/`: approved imagery slots. Set a project's `image` to `/images/file.webp` to replace its brand artwork. No generated imagery is currently used.
-- `public/resume/anurag-tyagi-resume-2026.pdf`: reserved for the supplied PDF. The download link appears only when the file exists at build time.
+- `public/images/`: approved ChatGPT concept covers, labeled as illustrations rather than product screenshots. `ProjectCover.astro` serves 480/800/1280/1586px AVIF/WebP ladders. Set a project's `image` to its extensionless `/images/cover-name` prefix. Native covers exceed 2x for the largest card without upscaling.
+- `public/anurag-tyagi-resume-2026.pdf`: supplied PDF, unchanged, downloadable in the hero, contact and footer. Its pre-existing domain text is not a configured deployment domain.
 - `public/brand/`: supplied Apex AT assets, XML ampersands corrected. Header geometry matches the supplied SVG master. OG PNG derives from the supplied dark horizontal PNG.
 
 ## Deploy
@@ -28,3 +28,5 @@ GitHub Pages **does not apply `_headers`**. The build adds a hash-based Content 
 ## Content sources
 
 The owner's 6 December 2026 brief governs project status, education, stack, research and contact details. Services mirror the supplied Starter Rate Card (INR direct vs USD); the internal floor and conditional first-client discount are not public offers. The Udasina site is **in progress / launching soon**, not launched. The paper's 90% result is research-specific, not a clinical claim. Social URLs supplied directly by Anurag; Upwork/X intentionally absent.
+
+The supplied ChatGPT pack informs the hero, About, case studies, services introduction, process, research and microcopy. Alternate headlines stay in `site.ts`. Pack prices are not substituted for the rate card; this portfolio correctly lists Astro, not the pack's React stack. Unsupported client/marketplace counts, unpaid-call offers, commercial outcomes and numerical marketing strips are omitted. The supplied PDF takes precedence over the ATS draft for numerical conflicts. Further Grok/Gemini packs can refine the existing token/content contracts.
