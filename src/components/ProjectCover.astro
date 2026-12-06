@@ -4,8 +4,9 @@ const { path } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const widths = [480, 800, 1280, 1586];
 const srcset = (format: string) => widths.map(width => `${base}${path}-${width}.${format} ${width}w`).join(', ');
-// Largest one-column card is 656 CSS px; native 1586 px covers exceed 2x.
-const sizes = '(max-width: 720px) calc(100vw - 40px), (max-width: 1424px) calc((100vw - 9vw - 26px) / 2), 627px';
+// Cover cropping also scales to height: 285px * 1586/992 = 456px minimum.
+// Native 1586px covers exceed 2x even on the largest 656px one-column card.
+const sizes = '(max-width: 720px) max(460px, calc(100vw - 40px)), (max-width: 1424px) max(460px, calc((100vw - 9vw - 26px) / 2)), 627px';
 ---
 <picture class="project-cover">
   <source type="image/avif" srcset={srcset('avif')} sizes={sizes} />
