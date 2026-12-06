@@ -22,6 +22,7 @@
   --gutter: clamp(20px, 4.5vw, 72px);
   --radius: 20px;
   --section-space: clamp(80px, 10vw, 148px);
+  --text-small: 12px;
 }
 :root[data-theme='light'] {
   color-scheme: light;
