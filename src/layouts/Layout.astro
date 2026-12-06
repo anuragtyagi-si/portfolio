@@ -53,7 +53,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'Person', name: pers
       <div class="header-actions">
         <button class="theme-toggle text-button" type="button"><Icon name="SunMoon" /><span><span class="theme-name">Light</span><span class="theme-suffix"> mode</span></span></button>
         <a class="header-contact" href={`${base}/#contact`}><Icon name="Mail" /><span>Let’s talk</span></a>
-        <details class="mobile-nav"><summary><Icon name="Menu" /><span>Menu</span></summary><nav aria-label="Mobile navigation"><a href={`${base}/#work`}>Work</a><a href={`${base}/#services`}>Services</a><a href={`${base}/#about`}>About</a><a href={`${base}/#contact`}>Contact</a></nav></details>
+        <details class="mobile-nav"><summary><Icon name="Menu" /><span>Menu</span></summary><nav aria-label="Mobile navigation"><a href={`${base}/#work`}>Work</a><a href={`${base}/#services`}>Services</a><a href={`${base}/#about`}>About</a><a href={`${base}/#contact`}>Contact</a><a class="menu-contact" href={`mailto:${person.email}`}><Icon name="Mail" />Let’s talk</a></nav></details>
       </div>
     </header>
     <main id="main"><slot /></main>
@@ -76,7 +76,13 @@ const schema = { '@context': 'https://schema.org', '@type': 'Person', name: pers
         try { localStorage.setItem('apex-theme', theme); } catch {}
         syncThemeButton();
       }));
-      document.querySelectorAll('.mobile-nav a').forEach(link => link.addEventListener('click', () => { document.querySelector('.mobile-nav')?.removeAttribute('open'); }));
+      const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav');
+      if (menu) {
+        const closeMenu = (refocus = false) => { if (!menu.open) return; menu.open = false; if (refocus) menu.querySelector('summary')?.focus(); };
+        menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => closeMenu()));
+        document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(true); });
+        document.addEventListener('click', event => { if (!menu.contains(event.target as Node)) closeMenu(); });
+      }
     </script>
   </body>
 </html>

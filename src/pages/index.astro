@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
 import Brand from '../components/Brand.astro';
-import ProjectCover from '../components/ProjectCover.astro';
+import Screen from '../components/Screen.astro';
 import { person, projects, services, research, process, microcopy } from '../content/site';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
@@ -10,7 +10,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <section class="hero shell" aria-labelledby="hero-title">
     <div class="hero-topline"><span class="availability"><span class="status-dot"></span>{person.availability}</span><span class="hero-edition">INDEPENDENT DEVELOPER / INDIA</span></div>
     <div class="hero-grid">
-      <div class="hero-copy"><p class="eyebrow">ANURAG TYAGI <span class="eyebrow-rule"></span> {person.role}</p><h1 id="hero-title">{person.headline[0]}<br />{person.headline[1]}<br /><span>{person.headline[2]}</span></h1><p class="hero-description">{person.intro}</p><div class="button-row"><a class="button primary" href={`mailto:${person.email}`}><Icon name="Mail" />{microcopy.primary}</a><a class="button secondary" href="#work"><Icon name="Compass" />{microcopy.secondary}</a><a class="button secondary" href={`${base}${microcopy.resumePath}`} download><Icon name="Download" />{microcopy.resume}</a></div></div>
+      <div class="hero-copy"><p class="eyebrow"><span>ANURAG TYAGI</span><span class="eyebrow-rule"></span><span>{person.role}</span></p><h1 id="hero-title">{person.headline[0]}<br />{person.headline[1]}<br /><span>{person.headline[2]}</span></h1><p class="hero-description">{person.intro}</p><div class="button-row"><a class="button primary" href={`mailto:${person.email}`}><Icon name="Mail" />{microcopy.primary}</a><a class="button secondary" href="#work"><Icon name="Compass" />{microcopy.secondary}</a><a class="button secondary" href={`${base}${microcopy.resumePath}`} download><Icon name="Download" />{microcopy.resume}</a></div></div>
       <div class="hero-art" aria-label="Apex AT — structure, precision, possibility" role="img"><div class="art-grid"></div><span class="art-coordinate top">APEX / AT — 01</span><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="apex-mark"><Brand compact /></div><span class="art-coordinate bottom">STRUCTURE. PRECISION. POSSIBILITY.</span><span class="art-cross cross-one">+</span><span class="art-cross cross-two">+</span></div>
     </div>
     <div class="hero-bottom"><span><Icon name="Code2" /> From architecture to interface.</span><a href="#work">Selected work <Icon name="ArrowDown" /></a></div>
@@ -22,26 +22,23 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <div class="section-heading"><div><p class="eyebrow"><span class="index">01 /</span> SELECTED WORK</p><h2 id="work-title">Not just concepts.<br /><span class="serif">Working software.</span></h2></div><p>A selection of independent builds and work in progress. Real projects, with the details left in.</p></div>
     <div class="project-grid">
       {projects.map((project, i) => <article class:list={['project-card', `project-${project.slug}`, { featured: i === 0 }]}>
-        <a class="project-visual" href={`${base}/work/${project.slug}/`}>
-          {project.image ? <><ProjectCover path={project.image} /><span class="cover-note" aria-hidden="true">Concept illustration</span></> : <>
-            {i === 0 && <div class="infloop-art" aria-hidden="true"><span class="visual-label">CREATOR ECOSYSTEM</span><span class="loop-glyph">∞</span><span class="infloop-word">infloop</span><span class="visual-caption">One system. One loop.</span></div>}
-            {i === 1 && <div class="udasina-art" aria-hidden="true"><div class="sun-line"></div><span class="visual-label">A DIGITAL HOME FOR</span><span class="udasina-word">Udasina<br /><i>Foundation</i></span><span class="visual-caption">Tradition, thoughtfully presented.</span></div>}
-            {i === 2 && <div class="portfolio-art" aria-hidden="true"><Brand compact /><span class="visual-caption">APEX / PORTFOLIO V3</span></div>}
-          </>}
-          <span class="visual-link"><Icon name="BookOpen" />Case study<span class="sr-only">: {project.name}</span></span>
+        <a class="project-visual" href={`${base}/work/${project.slug}/`} tabindex="-1" aria-hidden="true">
+          {project.cover === 'screen'
+            ? <Screen name={project.slug} sizes={i === 0 ? '(max-width: 899px) 92vw, 760px' : '(max-width: 720px) 92vw, (max-width: 1424px) 46vw, 600px'} address={project.url.replace(/^https:\/\//, '').replace(/\/$/, '')} />
+            : <div class="portfolio-art"><Brand compact /><span class="visual-caption">APEX / PORTFOLIO V3</span></div>}
         </a>
-        <div class="project-body"><div class="project-meta"><span>{project.category}</span><span class="project-status">{project.status}</span></div><h3><a href={`${base}/work/${project.slug}/`}>{project.name}<Icon name="ArrowUpRight" size={25} /></a></h3><p>{project.summary}</p><ul class="tags">{project.stack.map(item => <li>{item}</li>)}</ul></div>
+        <div class="project-body"><div class="project-meta"><span>{project.category}</span><span class="project-status">{project.status}</span></div><h3>{project.name}</h3><p>{project.summary}</p><ul class="tags">{project.stack.map(item => <li>{item}</li>)}</ul><a class="inline-link card-link" href={`${base}/work/${project.slug}/`}><Icon name="BookOpen" />Open case study<span class="sr-only">: {project.name}</span></a></div>
       </article>)}
-      <a class="next-project" href="#contact"><span class="eyebrow">THE NEXT CHAPTER</span><Icon name="Compass" size={40} /><h3>Your idea.<br /><span class="serif">Our next build.</span></h3><span class="inline-link"><Icon name="Mail" />Tell me about it</span></a>
+      <a class="next-project" href="#contact"><span><span class="eyebrow">THE NEXT CHAPTER</span><h3>Your idea. <span class="serif">My next build.</span></h3></span><span class="inline-link"><Icon name="Mail" />Tell me about it</span></a>
     </div>
   </section>
 
   <section class="section services-section" id="services" aria-labelledby="services-title"><div class="shell">
     <div class="section-heading"><div><p class="eyebrow"><span class="index">02 /</span> HOW I CAN HELP</p><h2 id="services-title">Good ideas deserve<br /><span class="serif">a solid foundation.</span></h2></div><p>{microcopy.services}<br />From a focused landing page to your first working product.</p></div>
     <div class="service-cards">
-      {[services[0], services[2], services[5]].map((service, i) => <article class="service-card"><div class="service-top"><Icon name={i === 0 ? 'Globe' : i === 1 ? 'Layers3' : 'Workflow'} size={28} /><span>0{i + 1}</span></div><h3>{service.name}</h3><p>{service.scope}</p><div class="service-price">{service.inr}<small>INR · direct</small></div><div class="service-usd">{service.usd} USD <span>{service.delivery}</span></div><a href={`mailto:${person.email}?subject=${encodeURIComponent(`Project inquiry: ${service.name}`)}`} class="inline-link"><Icon name="Mail" />Discuss your project</a></article>)}
+      {[services[0], services[2], services[5]].map((service, i) => <article class="service-card"><div class="service-top"><Icon name={i === 0 ? 'Globe' : i === 1 ? 'Layers3' : 'Workflow'} size={28} /><span>0{i + 1}</span></div><h3>{service.name}</h3><p>{service.scope}</p><div class="service-price">{service.inr}<small>INR · direct clients</small></div><div class="service-usd">{service.usd} USD <span>{service.delivery}</span></div><a href={`mailto:${person.email}?subject=${encodeURIComponent(`Project inquiry: ${service.name}`)}`} class="inline-link"><Icon name="Mail" />Discuss your project</a></article>)}
     </div>
-    <details class="rate-details"><summary>View the complete rate card <Icon name="Layers3" /></summary><div class="table-scroll" role="region" aria-label="Complete service rate card" tabindex="0"><table><caption>Fixed-project rates · INR direct / USD reference</caption><thead><tr><th scope="col">Service & scope</th><th scope="col">INR · direct</th><th scope="col">USD</th><th scope="col">Typical delivery</th></tr></thead><tbody>{services.map(service => <tr><th scope="row">{service.name}<small>{service.scope}</small></th><td>{service.inr}</td><td>{service.usd}</td><td>{service.delivery}</td></tr>)}</tbody></table></div><div class="rate-notes"><p><strong>Hourly:</strong> ₹1,000/hr ($12/hr). Quick help — debugging, code review, consults: ₹1,500/hr, 1-hour minimum.</p><p><strong>Project terms:</strong> Written scope, 50% upfront (non-refundable), 50% on delivery before source-code/site handover. Fixed quotes include 2 revision rounds; additional rounds are hourly. Maintenance is quoted separately.</p></div></details>
+    <details class="rate-details"><summary>View the complete rate card <Icon name="ChevronDown" /></summary><div class="table-scroll" role="region" aria-label="Complete service rate card" tabindex="0"><table><caption>Fixed-project rates · INR for direct clients / USD for reference</caption><thead><tr><th scope="col">Service & scope</th><th scope="col">INR · direct clients</th><th scope="col">USD</th><th scope="col">Typical delivery</th></tr></thead><tbody>{services.map(service => <tr><th scope="row">{service.name}<small>{service.scope}</small></th><td>{service.inr}</td><td>{service.usd}</td><td>{service.delivery}</td></tr>)}</tbody></table></div><div class="rate-notes"><p><strong>Hourly:</strong> ₹1,000/hr ($12/hr). Quick help — debugging, code review, consults: ₹1,500/hr, 1-hour minimum.</p><p><strong>Project terms:</strong> Written scope, 50% upfront (non-refundable), 50% on delivery before source-code/site handover. Fixed quotes include 2 revision rounds; additional rounds are hourly. Maintenance is quoted separately.</p></div></details>
     <p class="rate-footnote">Every project starts with a conversation. Final scope and quote agreed before work begins.</p>
   </div></section>
 

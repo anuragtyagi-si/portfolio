@@ -1,16 +1,26 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
+import Screen from '../../components/Screen.astro';
 import { projects, person } from '../../content/site';
 export function getStaticPaths() { return projects.map(project => ({ params: { slug: project.slug }, props: { project } })); }
 const { project } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const next = projects[(projects.indexOf(project) + 1) % projects.length];
+const address = project.url.replace(/^https:\/\//, '').replace(/\/$/, '');
 ---
 <Layout title={`${project.name} — Selected work by Anurag Tyagi`} description={`${project.summary} ${project.metaSuffix}`}>
   <article class="shell case-study section">
     <a href={`${base}/#work`} class="inline-link"><Icon name="Layers3" />All selected work</a>
     <div class="case-header"><p class="eyebrow">PROJECT {project.number} / {project.category}</p><h1>{project.name}</h1><span class="availability"><span class="status-dot"></span>{project.status}</span><p class="case-intro">{project.detail}</p><ul class="tags">{project.stack.map(item => <li>{item}</li>)}</ul></div>
-    <div class="case-grid"><div><p class="eyebrow">THE BUILD</p><h2>What’s inside.</h2><ul class="fact-list">{project.facts.map(fact => <li><Icon name="Check" />{fact}</li>)}</ul></div><aside class="case-links"><h2>Explore the project</h2><a class="button primary" href={project.url}><Icon name="ExternalLink" />{project.slug === 'udasina' ? 'Visit the preview' : 'Visit the site'}</a><a class="button secondary" href={project.repo}><Icon name="Github" />View the source</a>{project.api && <><a class="button secondary" href={project.api}><Icon name="Braces" />Demo API health</a><p class="small-note">The demo API runs on Render’s free plan and may take a moment to wake up.</p></>}</aside></div>
+    <figure class="case-screen"><Screen name={project.slug} sizes="(max-width: 1424px) 92vw, 1170px" alt={project.screenAlt} address={address} /><figcaption>{project.screenCaption}</figcaption></figure>
+    <div class="case-story">{project.story.map((block, i) => <div><p class="eyebrow">0{i + 1} /</p><h2>{block.title}</h2><p>{block.text}</p></div>)}</div>
+    <div class="case-grid">
+      <div><p class="eyebrow">THE BUILD</p><h2>What’s inside.</h2><ul class="fact-list">{project.facts.map(fact => <li><Icon name="Check" />{fact}</li>)}</ul></div>
+      <figure class="case-phone"><Screen name={project.slug} kind="mobile" sizes="250px" alt={`${project.name} at phone width.`} /></figure>
+      <aside class="case-links"><h2>Explore the project</h2><a class="button primary" href={project.url}><Icon name="ExternalLink" />{project.slug === 'udasina' ? 'Visit the preview' : 'Visit the site'}</a><a class="button secondary" href={project.repo}><Icon name="Github" />View the source</a>{project.api && <><a class="button secondary" href={project.api}><Icon name="Braces" />Demo API health</a><p class="small-note">The demo API runs on Render’s free plan and may take a moment to wake up.</p></>}</aside>
+    </div>
+    <a class="inline-link next-link" href={`${base}/work/${next.slug}/`}><Icon name="ArrowRight" />Next project: {next.name}</a>
     <div class="case-cta"><h2>Something similar<br /><span class="serif">on your mind?</span></h2><a href={`mailto:${person.email}`} class="button primary"><Icon name="Mail" />Let’s talk about it</a></div>
   </article>
 </Layout>

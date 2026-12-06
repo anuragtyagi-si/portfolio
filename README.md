@@ -13,7 +13,7 @@ No pre-commit hooks are configured.
 - `src/styles/tokens.css`: all brand, theme, spacing and type tokens.
 - `src/content/site.ts`: identity, honest project copy, rates, research and social URLs.
 - `src/pages/`: homepage and three static case studies.
-- `public/images/`: approved ChatGPT concept covers, labeled as illustrations rather than product screenshots. `ProjectCover.astro` serves 480/800/1280/1586px AVIF/WebP ladders. Set a project's `image` to its extensionless `/images/cover-name` prefix. Native covers exceed 2x for the largest card without upscaling.
+- `public/images/`: real captures of the live infloop demo, the Udasina preview and this site (1600x1000 at 2x, 390x844 at 3x), never generated art. `Screen.astro` frames them in CSS and serves AVIF/WebP ladders (640-2560px desktop, 320-780px phone); `scripts/make-screens.mjs <name>` rebuilds a ladder from `artifacts/cap-<name>-<kind>.png`. Every slot stays at or above 1.0 density on 2x screens.
 - `public/anurag-tyagi-resume-2026.pdf`: supplied PDF, unchanged, downloadable in the hero, contact and footer. Its pre-existing domain text is not a configured deployment domain.
 - `public/brand/`: supplied Apex AT assets, XML ampersands corrected. Header geometry matches the supplied SVG master. OG PNG derives from the supplied dark horizontal PNG.
 
@@ -30,3 +30,7 @@ GitHub Pages **does not apply `_headers`**. The build adds a hash-based Content 
 The owner's 6 December 2026 brief governs project status, education, stack, research and contact details. Services mirror the supplied Starter Rate Card (INR direct vs USD); the internal floor and conditional first-client discount are not public offers. The Udasina site is **in progress / launching soon**, not launched. The paper's 90% result is research-specific, not a clinical claim. Social URLs supplied directly by Anurag; Upwork/X intentionally absent.
 
 The supplied ChatGPT pack informs the hero, About, case studies, services introduction, process, research and microcopy. Alternate headlines stay in `site.ts`. Pack prices are not substituted for the rate card; this portfolio correctly lists Astro, not the pack's React stack. Unsupported client/marketplace counts, unpaid-call offers, commercial outcomes and numerical marketing strips are omitted. The supplied PDF takes precedence over the ATS draft for numerical conflicts. Further Grok/Gemini packs can refine the existing token/content contracts.
+
+## Dark-first by design
+
+Dark is the default theme as a brand choice, not a system-preference fallback: the Apex AT identity is built on emerald and gold over a near-black ground, so first-time visitors always see that version. The light theme is a fully supported alternative, chosen with the header toggle and remembered in `localStorage`. Artwork panels (hero arch, Apex cover, capture grounds, contact panel) stay dark in both themes through scoped tokens in `src/styles/tokens.css`.

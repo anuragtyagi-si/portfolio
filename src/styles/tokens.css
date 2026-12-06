@@ -46,3 +46,10 @@
   --surface: #174f39;
   --line: #739c83;
 }
+/* Artwork panels stay dark in either page theme, so the AT mark and captions stay light. */
+.hero-art,
+.portfolio-art {
+  --text: var(--cloud);
+  --muted: #c5d3c9;
+  --signature: var(--gold);
+}
