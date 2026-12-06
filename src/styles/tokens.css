@@ -36,3 +36,13 @@
   --line: #c6cdbf;
   --on-accent: #f0eee9;
 }
+/* The emerald contact panel stays dark in either page theme, including hover/focus. */
+.contact-section {
+  --text: var(--cloud);
+  --muted: #c5d3c9;
+  --accent: var(--lime);
+  --on-accent: #142006;
+  --signature: var(--gold);
+  --surface: #174f39;
+  --line: #739c83;
+}
