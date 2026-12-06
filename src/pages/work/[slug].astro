@@ -13,7 +13,7 @@ const address = project.url.replace(/^https:\/\//, '').replace(/\/$/, '');
   <article class="shell case-study section">
     <a href={`${base}/#work`} class="inline-link"><Icon name="Layers3" />All selected work</a>
     <div class="case-header"><p class="eyebrow">PROJECT {project.number} / {project.category}</p><h1>{project.name}</h1><span class="availability"><span class="status-dot"></span>{project.status}</span><p class="case-intro">{project.detail}</p><ul class="tags">{project.stack.map(item => <li>{item}</li>)}</ul></div>
-    <figure class="case-screen"><Screen name={project.slug} sizes="(max-width: 1424px) 92vw, 1170px" alt={project.screenAlt} address={address} /><figcaption>{project.screenCaption}</figcaption></figure>
+    <figure class="case-screen"><Screen name={project.slug} height={project.screenHeight} sizes="(max-width: 1424px) 92vw, 1170px" alt={project.screenAlt} address={address} /><figcaption>{project.screenCaption}</figcaption></figure>
     <div class="case-story">{project.story.map((block, i) => <div><p class="eyebrow">0{i + 1} /</p><h2>{block.title}</h2><p>{block.text}</p></div>)}</div>
     <div class="case-grid">
       <div><p class="eyebrow">THE BUILD</p><h2>What’s inside.</h2><ul class="fact-list">{project.facts.map(fact => <li><Icon name="Check" />{fact}</li>)}</ul></div>

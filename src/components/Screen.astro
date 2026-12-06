@@ -1,10 +1,10 @@
 ---
 // Real captures of the live sites, framed in CSS. See scripts/make-screens.mjs for the ladders.
-interface Props { name: string; kind?: 'desktop' | 'mobile'; sizes: string; alt?: string; address?: string; }
-const { name, kind = 'desktop', sizes, alt = '', address = '' } = Astro.props;
+interface Props { name: string; kind?: 'desktop' | 'mobile'; sizes: string; alt?: string; address?: string; height?: number; }
+const { name, kind = 'desktop', sizes, alt = '', address = '', height: desktopHeight = 1000 } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const widths = kind === 'desktop' ? [640, 960, 1280, 1600, 2000, 2560] : [320, 480, 640, 780];
-const [width, height] = kind === 'desktop' ? [1600, 1000] : [390, 844];
+const [width, height] = kind === 'desktop' ? [1600, desktopHeight] : [390, 844];
 const srcset = (format: string) => widths.map(w => `${base}/images/screen-${name}-${kind}-${w}.${format} ${w}w`).join(', ');
 ---
 <span class:list={['screen', kind]}>

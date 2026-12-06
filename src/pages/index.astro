@@ -24,7 +24,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       {projects.map((project, i) => <article class:list={['project-card', `project-${project.slug}`, { featured: i === 0 }]}>
         <a class="project-visual" href={`${base}/work/${project.slug}/`} tabindex="-1" aria-hidden="true">
           {project.cover === 'screen'
-            ? <Screen name={project.slug} sizes={i === 0 ? '(max-width: 899px) 92vw, 760px' : '(max-width: 720px) 92vw, (max-width: 1424px) 46vw, 600px'} address={project.url.replace(/^https:\/\//, '').replace(/\/$/, '')} />
+            ? <Screen name={project.slug} height={project.screenHeight} sizes={i === 0 ? '(max-width: 899px) 92vw, 760px' : '(max-width: 720px) 92vw, (max-width: 1424px) 46vw, 600px'} address={project.url.replace(/^https:\/\//, '').replace(/\/$/, '')} />
             : <div class="portfolio-art"><Brand compact /><span class="visual-caption">APEX / PORTFOLIO V3</span></div>}
         </a>
         <div class="project-body"><div class="project-meta"><span>{project.category}</span><span class="project-status">{project.status}</span></div><h3>{project.name}</h3><p>{project.summary}</p><ul class="tags">{project.stack.map(item => <li>{item}</li>)}</ul><a class="inline-link card-link" href={`${base}/work/${project.slug}/`}><Icon name="BookOpen" />Open case study<span class="sr-only">: {project.name}</span></a></div>
