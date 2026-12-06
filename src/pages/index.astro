@@ -46,7 +46,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   </div></section>
 
   <section class="shell section" id="about" aria-labelledby="about-title">
-    <div class="about-grid"><div><p class="eyebrow"><span class="index">03 /</span> THE PERSON BEHIND THE BUILD</p><h2 id="about-title">A systems mind.<br /><span class="serif">An eye for detail.</span></h2><p class="about-description">{person.about}</p><p class="education"><Icon name="BookOpen" />{person.education}</p></div><div class="principles" aria-label="My process">{process.map((step, i) => <div><span>0{i + 1}</span><h3>{step.title}</h3><p>{step.text}</p></div>)}</div></div>
+    <div class="about-grid"><div><p class="eyebrow"><span class="index">03 /</span> THE PERSON BEHIND THE BUILD</p><h2 id="about-title">A systems mind.<br /><span class="serif">An eye for detail.</span></h2><p class="about-description">{person.about}</p><p class="education"><Icon name="BookOpen" />{person.education}</p></div><div class="principles" role="group" aria-label="My process">{process.map((step, i) => <div><span>0{i + 1}</span><h3>{step.title}</h3><p>{step.text}</p></div>)}</div></div>
     <article class="research-card"><div class="research-icon"><Icon name="BookOpen" size={32} /></div><div><p class="eyebrow">{research.publisher} / PUBLISHED RESEARCH</p><h3>{research.title}</h3><p>{research.summary}</p></div><a class="button secondary" href={research.doi}><Icon name="ExternalLink" />Read the paper</a></article>
   </section>
 
