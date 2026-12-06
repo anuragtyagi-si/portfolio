@@ -59,7 +59,7 @@ export const projects = [
     metaSuffix: 'Anurag Tyagi’s Astro and Tailwind site, statically delivered on GitHub Pages.',
     detail: 'This site: the Apex AT identity built into a fast, static developer portfolio.',
     stack: ['Astro', 'Tailwind CSS', 'Lucide'],
-    url: 'https://anuragtyagi-si.github.io/portfolio/', repo: 'https://github.com/anuragtyagi-si/portfolio',
+    url: new URL(import.meta.env.BASE_URL, import.meta.env.SITE).href, repo: 'https://github.com/anuragtyagi-si/portfolio',
     api: '', cover: 'mark',
     screenAlt: 'This portfolio’s home page: the headline “I build websites that ship.” beside the Apex AT monogram.',
     screenCaption: 'Captured from this site.',

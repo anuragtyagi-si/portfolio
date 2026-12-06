@@ -1,10 +1,10 @@
 # Anurag Tyagi / Portfolio v3
 
-Static Astro + Tailwind site. GitHub Pages: https://anuragtyagi-si.github.io/portfolio/
+Static Astro + Tailwind site. Production domain: https://anuragtyagi.tech/ (prepared; live once DNS is set). Until then: https://anuragtyagi-si.github.io/portfolio/
 
 ## Develop
 
-Node 24; `npm ci`, then `npm run dev`. Open `/portfolio/` on the displayed port.
+Node 24; `npm ci`, then `npm run dev`. Open the displayed port.
 `npm run build` runs Astro's strict checks and builds static output. `npm run preview` serves the build.
 No pre-commit hooks are configured.
 
@@ -19,9 +19,9 @@ No pre-commit hooks are configured.
 
 ## Deploy
 
-PRs build but do not deploy. Merges/pushes to `main` build and deploy via GitHub Actions. Pages source must be **GitHub Actions**. No custom domain/CNAME is configured. All internal URLs respect `/portfolio/`.
+PRs build but do not deploy. Merges/pushes to `main` build and deploy via GitHub Actions. Pages source must be **GitHub Actions**. The site is configured for `https://anuragtyagi.tech` at base `/` (`astro.config.mjs`, `public/CNAME`). Until DNS is live the workflow's build step overrides `SITE_URL`/`BASE_PATH` so the github.io/portfolio/ URL keeps working. Go-live: add the DNS records, delete that `env` block from the workflow, then set the custom domain in Pages settings. All internal URLs follow the configured base.
 
-The generated sitemap is linked in each page's head and footer. Project Pages serves `robots.txt` under `/portfolio/`, not at the host root; this repository cannot set host-root crawler policy. Submit `https://anuragtyagi-si.github.io/portfolio/sitemap-index.xml` directly in Search Console when configuring search indexing.
+The generated sitemap is linked in each page's head and footer, and `robots.txt` is generated from the same site config. Submit `https://anuragtyagi.tech/sitemap-index.xml` in Search Console once the domain is live.
 
 GitHub Pages **does not apply `_headers`**. The build adds a hash-based Content Security Policy meta tag to each HTML page (no unsafe-inline) and writes a portable header policy for compatible hosts. Frame protection, Permissions-Policy and other response-only headers require a compatible host/proxy; HTTPS is enforced by Pages. No analytics, forms, credentials, external scripts or runtime API calls are included. Contact opens the visitor's email client.
 

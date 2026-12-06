@@ -24,6 +24,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        # Temporary: keeps github.io/portfolio/ working until DNS for anuragtyagi.tech is live. Delete this env block, then set the Pages custom domain.
+        env:
+          SITE_URL: https://anuragtyagi-si.github.io
+          BASE_PATH: /portfolio
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

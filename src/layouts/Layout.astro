@@ -11,7 +11,7 @@ const { noindex = false, title = 'Anurag Tyagi — Solution Architect & FDE', de
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const resumeReady = existsSync(`public${microcopy.resumePath}`);
-const schema = { '@context': 'https://schema.org', '@type': 'Person', name: person.name, url: `${Astro.site}portfolio/`, jobTitle: person.role, email: person.email, sameAs: [person.github], alumniOf: { '@type': 'CollegeOrUniversity', name: 'Maharaja Agrasen Institute of Technology, Delhi' }, knowsAbout: person.stack };
+const schema = { '@context': 'https://schema.org', '@type': 'Person', name: person.name, url: new URL(`${base}/`, Astro.site).href, jobTitle: person.role, email: person.email, sameAs: [person.github], alumniOf: { '@type': 'CollegeOrUniversity', name: 'Maharaja Agrasen Institute of Technology, Delhi' }, knowsAbout: person.stack };
 ---
 <!doctype html>
 <html lang="en" data-theme="dark">
