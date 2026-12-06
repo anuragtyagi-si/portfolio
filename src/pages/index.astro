@@ -21,7 +21,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <div class="section-heading"><div><p class="eyebrow"><span class="index">01 /</span> SELECTED WORK</p><h2 id="work-title">Not just concepts.<br /><span class="serif">Working software.</span></h2></div><p>A selection of independent builds and work in progress. Real projects, with the details left in.</p></div>
     <div class="project-grid">
       {projects.map((project, i) => <article class:list={['project-card', `project-${project.slug}`, { featured: i === 0 }]}>
-        <a class="project-visual" href={`${base}/work/${project.slug}/`} aria-label={`Read the ${project.name} case study`}>
+        <a class="project-visual" href={`${base}/work/${project.slug}/`}>
           {project.image ? <img src={`${base}${project.image}`} alt={`${project.name} website preview`} loading="lazy" width="1200" height="800" /> : <>
             {i === 0 && <div class="infloop-art" aria-hidden="true"><span class="visual-label">CREATOR ECOSYSTEM</span><span class="loop-glyph">∞</span><span class="infloop-word">infloop</span><span class="visual-caption">One system. One loop.</span></div>}
             {i === 1 && <div class="udasina-art" aria-hidden="true"><div class="sun-line"></div><span class="visual-label">A DIGITAL HOME FOR</span><span class="udasina-word">Udasina<br /><i>Foundation</i></span><span class="visual-caption">Tradition, thoughtfully presented.</span></div>}

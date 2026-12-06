@@ -51,7 +51,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'Person', name: pers
         <a href={`${base}/#work`}>Work</a><a href={`${base}/#services`}>Services</a><a href={`${base}/#about`}>About</a><a href={`${base}/#contact`}>Contact</a>
       </nav>
       <div class="header-actions">
-        <button class="theme-toggle text-button" type="button" aria-label="Switch to light theme"><Icon name="SunMoon" /><span>Light mode</span></button>
+        <button class="theme-toggle text-button" type="button"><Icon name="SunMoon" /><span><span class="theme-name">Light</span><span class="theme-suffix"> mode</span></span></button>
         <a class="header-contact" href={`${base}/#contact`}><Icon name="Mail" /><span>Let’s talk</span></a>
         <details class="mobile-nav"><summary><Icon name="Menu" /><span>Menu</span></summary><nav aria-label="Mobile navigation"><a href={`${base}/#work`}>Work</a><a href={`${base}/#services`}>Services</a><a href={`${base}/#about`}>About</a><a href={`${base}/#contact`}>Contact</a></nav></details>
       </div>
@@ -66,8 +66,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'Person', name: pers
       function syncThemeButton() {
         const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
         document.querySelectorAll<HTMLButtonElement>('.theme-toggle').forEach(button => {
-          button.setAttribute('aria-label', `Switch to ${next} theme`);
-          const label = button.querySelector('span'); if (label) label.textContent = `${next[0].toUpperCase()}${next.slice(1)} mode`;
+          const label = button.querySelector('.theme-name'); if (label) label.textContent = `${next[0].toUpperCase()}${next.slice(1)}`;
         });
       }
       syncThemeButton();
