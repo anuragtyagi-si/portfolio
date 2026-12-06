@@ -18,7 +18,10 @@ for (const file of await htmlFiles('dist')) {
       hashes.add(hash); allHashes.add(hash);
     }
   }
-  html = html.replace('</head>', `<meta http-equiv="Content-Security-Policy" content="${policy(hashes)}"></head>`);
+  const charset = /<meta charset=[^>]*>/i;
+  if (!charset.test(html)) throw new Error(`No <meta charset> in ${file}`);
+  // Directly after charset so the policy governs every later script, including the inline theme script.
+  html = html.replace(charset, tag => `${tag}<meta http-equiv="Content-Security-Policy" content="${policy(hashes)}">`);
   await writeFile(file, html);
 }
 await writeFile('dist/_headers', `# GitHub Pages ignores this file; CSP is also set via HTML meta.\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  X-Frame-Options: DENY\n  Strict-Transport-Security: max-age=31536000\n  Content-Security-Policy: ${policy(allHashes)}; frame-ancestors 'none'\n`);

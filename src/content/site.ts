@@ -22,6 +22,7 @@ export const projects = [
   {
     slug: 'infloop', number: '01', name: 'infloop', category: 'Full-stack · Creator platform', status: 'Live demo',
     summary: 'One system, one loop for influencers and their marketing campaigns.',
+    metaSuffix: 'A live React 19 and Three.js product demo with a working demo API, built by Anurag Tyagi.',
     detail: 'Influencer campaigns are often scattered across messages, spreadsheets, and disconnected tools. infloop brings the workflow into one product concept built around a simple idea: one system, one loop. I designed and built a React experience with a Three.js F1-track-style hero, then connected it to a working demo API covering sign-up, email verification, login, and a campaign dashboard. The result is a live product demo, not a claim of commercial adoption.',
     stack: ['React 19', 'Three.js', 'Node.js', 'PostgreSQL'],
     url: 'https://anuragtyagi-si.github.io/infloop/', repo: 'https://github.com/anuragtyagi-si/infloop',
@@ -31,6 +32,7 @@ export const projects = [
   {
     slug: 'udasina', number: '02', name: 'Udasina Foundation', category: 'Web design & development · Foundation', status: 'In progress — launching soon',
     summary: 'A 22-page digital home for research, knowledge, and conscious living.',
+    metaSuffix: 'Udasina Foundation website preview: in progress, launching soon. Built by Anurag Tyagi.',
     detail: 'Udasina Foundation needed a credible institutional website for research pillars, forthcoming ANANTA content, publications, products, and services. I structured the build as an Astro and Tailwind static site with a warm navy, gold, and teal design system. The preview includes dedicated pillar pages, an ANANTA coming-soon section, Publications, and Products & Services. The project is in progress — launching soon. The preview is not a completed public launch.',
     stack: ['Astro', 'Tailwind CSS', 'TypeScript'],
     url: 'https://anuragtyagi-si.github.io/udasina-foundation-website/', repo: 'https://github.com/anuragtyagi-si/udasina-foundation-website',
@@ -40,6 +42,7 @@ export const projects = [
   {
     slug: 'portfolio', number: '03', name: 'Apex / Portfolio v3', category: 'Design system · Personal website', status: 'You’re here',
     summary: 'A performance-focused portfolio built around a premium emerald-and-gold identity.',
+    metaSuffix: 'Anurag Tyagi’s Astro and Tailwind site, statically delivered on GitHub Pages.',
     detail: 'A developer portfolio should demonstrate the builder’s standards before a single project is opened. This site combines the Apex AT identity, Cormorant Garamond brand typography, Manrope interface text, and a restrained emerald, gold, bronze, and Cloud palette. Built with Astro and Tailwind, it brings together clear project storytelling, direct service information, and a straightforward way to start a project.',
     stack: ['Astro', 'Tailwind CSS', 'Lucide'],
     url: 'https://anuragtyagi-si.github.io/portfolio/', repo: 'https://github.com/anuragtyagi-si/portfolio',

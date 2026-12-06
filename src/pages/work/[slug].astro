@@ -6,7 +6,7 @@ export function getStaticPaths() { return projects.map(project => ({ params: { s
 const { project } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-<Layout title={`${project.name} — Selected work by Anurag Tyagi`} description={project.detail}>
+<Layout title={`${project.name} — Selected work by Anurag Tyagi`} description={`${project.summary} ${project.metaSuffix}`}>
   <article class="shell case-study section">
     <a href={`${base}/#work`} class="inline-link"><Icon name="Layers3" />All selected work</a>
     <div class="case-header"><p class="eyebrow">PROJECT {project.number} / {project.category}</p><h1>{project.name}</h1><span class="availability"><span class="status-dot"></span>{project.status}</span><p class="case-intro">{project.detail}</p><ul class="tags">{project.stack.map(item => <li>{item}</li>)}</ul></div>
