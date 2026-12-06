@@ -45,7 +45,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'Person', name: pers
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header shell">
-      <a class="brand-link" href={`${base}/`} aria-label="Anurag Tyagi home"><Brand /></a>
+      <a class="brand-link" href={`${base}/`}><Brand /></a>
       <nav aria-label="Main navigation" class="desktop-nav">
         <a href={`${base}/#work`}>Work</a><a href={`${base}/#services`}>Services</a><a href={`${base}/#about`}>About</a>
       </nav>
@@ -57,7 +57,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'Person', name: pers
     </header>
     <main id="main"><slot /></main>
     <footer class="shell site-footer">
-      <div><a class="brand-link" href={`${base}/`} aria-label="Anurag Tyagi home"><Brand /></a><p>Thoughtfully designed. Carefully built.</p></div>
+      <div><a class="brand-link" href={`${base}/`}><Brand /></a><p>Thoughtfully designed. Carefully built.</p></div>
       <div class="footer-links">{socials.map(social => <a href={social.url}><Icon name={social.icon} />{social.label}</a>)}<a href={`mailto:${person.email}`}><Icon name="Mail" />Email</a>{resumeReady && <a href={`${base}/resume/anurag-tyagi-resume-2026.pdf`} download><Icon name="Download" />Resume PDF</a>}</div>
       <p class="copyright">© {new Date().getFullYear()} Anurag Tyagi</p>
     </footer>
