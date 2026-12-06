@@ -21,6 +21,8 @@ No pre-commit hooks are configured.
 
 PRs build but do not deploy. Merges/pushes to `main` build and deploy via GitHub Actions. Pages source must be **GitHub Actions**. No custom domain/CNAME is configured. All internal URLs respect `/portfolio/`.
 
+The generated sitemap is linked in each page's head and footer. Project Pages serves `robots.txt` under `/portfolio/`, not at the host root; this repository cannot set host-root crawler policy. Submit `https://anuragtyagi-si.github.io/portfolio/sitemap-index.xml` directly in Search Console when configuring search indexing.
+
 GitHub Pages **does not apply `_headers`**. The build adds a hash-based Content Security Policy meta tag to each HTML page (no unsafe-inline) and writes a portable header policy for compatible hosts. Frame protection, Permissions-Policy and other response-only headers require a compatible host/proxy; HTTPS is enforced by Pages. No analytics, forms, credentials, external scripts or runtime API calls are included. Contact opens the visitor's email client.
 
 ## Content sources

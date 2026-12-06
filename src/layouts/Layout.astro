@@ -23,6 +23,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'Person', name: pers
     <meta name="theme-color" content="#0b3d2e" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="canonical" href={canonical} />
+    <link rel="sitemap" type="application/xml" href={`${base}/sitemap-index.xml`} />
     <link rel="icon" type="image/svg+xml" href={`${base}/brand/favicon.svg`} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
@@ -59,7 +60,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'Person', name: pers
     <footer class="shell site-footer">
       <div><a class="brand-link" href={`${base}/`}><Brand /></a><p>Thoughtfully designed. Carefully built.</p></div>
       <div class="footer-links">{socials.map(social => <a href={social.url}><Icon name={social.icon} />{social.label}</a>)}<a href={`mailto:${person.email}`}><Icon name="Mail" />Email</a>{resumeReady && <a href={`${base}/resume/anurag-tyagi-resume-2026.pdf`} download><Icon name="Download" />Resume PDF</a>}</div>
-      <p class="copyright">© {new Date().getFullYear()} Anurag Tyagi</p>
+      <p class="copyright">© {new Date().getFullYear()} Anurag Tyagi · <a href={`${base}/sitemap-index.xml`}>Sitemap</a></p>
     </footer>
     <script>
       function syncThemeButton() {
