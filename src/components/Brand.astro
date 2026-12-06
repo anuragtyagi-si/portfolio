@@ -1,0 +1,8 @@
+---
+interface Props { compact?: boolean; }
+const { compact = false } = Astro.props;
+---
+<span class:list={['brand', { compact }]}>
+  <svg class="brand-mark" viewBox="245 170 510 640" aria-hidden="true"><path d="M500 180 720 710H628L500 385 372 710H280Z" fill="currentColor"/><path d="M461 476H539V800H461Z" fill="currentColor"/><path d="M255 450H745V476H255Z" fill="#C9A96E"/></svg>
+  {!compact && <span class="brand-type"><span>ANURAG TYAGI</span><small>SOLUTION ARCHITECT &amp; FDE</small></span>}
+</span>

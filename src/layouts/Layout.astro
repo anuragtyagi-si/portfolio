@@ -1,0 +1,82 @@
+---
+import '@fontsource-variable/manrope';
+import '@fontsource/cormorant-garamond/600.css';
+import '../styles/global.css';
+import Brand from '../components/Brand.astro';
+import Icon from '../components/Icon.astro';
+import { person, socials, microcopy } from '../content/site';
+import { existsSync } from 'node:fs';
+interface Props { title?: string; description?: string; }
+const { title = 'Anurag Tyagi — Solution Architect & FDE', description = 'Anurag Tyagi builds modern websites with React, Next.js, Node.js and Astro. Explore selected projects, transparent service rates and published Springer research.' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const resumeReady = existsSync(`public${microcopy.resumePath}`);
+const schema = { '@context': 'https://schema.org', '@type': 'Person', name: person.name, url: `${Astro.site}portfolio/`, jobTitle: person.role, email: person.email, sameAs: [person.github], alumniOf: { '@type': 'CollegeOrUniversity', name: 'Maharaja Agrasen Institute of Technology, Delhi' }, knowsAbout: person.stack };
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0b3d2e" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" type="application/xml" href={`${base}/sitemap-index.xml`} />
+    <link rel="icon" type="image/svg+xml" href={`${base}/brand/favicon.svg`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Anurag Tyagi" />
+    <meta property="og:image" content={new URL(`${base}/brand/og.png`, Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Anurag Tyagi — Solution Architect & FDE. Apex AT identity in emerald and gold." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL(`${base}/brand/og.png`, Astro.site)} />
+    <script is:inline>
+      try { const saved = localStorage.getItem('apex-theme'); document.documentElement.dataset.theme = saved === 'light' || saved === 'dark' ? saved : 'dark'; } catch {}
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header shell">
+      <a class="brand-link" href={`${base}/`}><Brand /></a>
+      <nav aria-label="Main navigation" class="desktop-nav">
+        <a href={`${base}/#work`}>Work</a><a href={`${base}/#services`}>Services</a><a href={`${base}/#about`}>About</a><a href={`${base}/#contact`}>Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle text-button" type="button"><Icon name="SunMoon" /><span><span class="theme-name">Light</span><span class="theme-suffix"> mode</span></span></button>
+        <a class="header-contact" href={`${base}/#contact`}><Icon name="Mail" /><span>Let’s talk</span></a>
+        <details class="mobile-nav"><summary><Icon name="Menu" /><span>Menu</span></summary><nav aria-label="Mobile navigation"><a href={`${base}/#work`}>Work</a><a href={`${base}/#services`}>Services</a><a href={`${base}/#about`}>About</a><a href={`${base}/#contact`}>Contact</a></nav></details>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="shell site-footer">
+      <div><a class="brand-link" href={`${base}/`}><Brand /></a><p>{microcopy.footer}</p></div>
+      <div class="footer-links">{socials.map(social => <a href={social.url}><Icon name={social.icon} />{social.label}</a>)}<a href={`mailto:${person.email}`}><Icon name="Mail" />Email</a>{resumeReady && <a href={`${base}${microcopy.resumePath}`} download><Icon name="Download" />Resume PDF</a>}</div>
+      <p class="copyright">© {new Date().getFullYear()} Anurag Tyagi · <a href={`${base}/sitemap-index.xml`}>Sitemap</a></p>
+    </footer>
+    <script>
+      function syncThemeButton() {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.querySelectorAll<HTMLButtonElement>('.theme-toggle').forEach(button => {
+          const label = button.querySelector('.theme-name'); if (label) label.textContent = `${next[0].toUpperCase()}${next.slice(1)}`;
+        });
+      }
+      syncThemeButton();
+      document.querySelectorAll('.theme-toggle').forEach(button => button.addEventListener('click', () => {
+        const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = theme;
+        try { localStorage.setItem('apex-theme', theme); } catch {}
+        syncThemeButton();
+      }));
+      document.querySelectorAll('.mobile-nav a').forEach(link => link.addEventListener('click', () => { document.querySelector('.mobile-nav')?.removeAttribute('open'); }));
+    </script>
+  </body>
+</html>

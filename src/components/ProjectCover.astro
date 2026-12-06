@@ -1,0 +1,15 @@
+---
+interface Props { path: string; }
+const { path } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const widths = [480, 800, 1280, 1586];
+const srcset = (format: string) => widths.map(width => `${base}${path}-${width}.${format} ${width}w`).join(', ');
+// Cover cropping also scales to height: 285px * 1586/992 = 456px minimum.
+// Native 1586px covers exceed 2x even on the largest 656px one-column card.
+const sizes = '(max-width: 720px) max(460px, calc(100vw - 40px)), (max-width: 1424px) max(460px, calc((100vw - 9vw - 26px) / 2)), 627px';
+---
+<picture class="project-cover">
+  <source type="image/avif" srcset={srcset('avif')} sizes={sizes} />
+  <source type="image/webp" srcset={srcset('webp')} sizes={sizes} />
+  <img src={`${base}${path}-1280.webp`} width="1586" height="992" alt="" loading="lazy" decoding="async" />
+</picture>

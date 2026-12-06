@@ -1,0 +1,48 @@
+/* The only design-token source. Incoming direction packs refine this contract. */
+:root {
+  color-scheme: dark;
+  --emerald: #0b3d2e;
+  --gold: #c9a96e;
+  --cloud: #f0eee9;
+  --lime: #c6ff4a;
+  --bronze: #8a6414;
+  --bg: #0a1210;
+  --surface: #101d18;
+  --surface-raised: #15261f;
+  --text: #f0eee9;
+  --muted: #a8b9ae;
+  --accent: #c6ff4a;
+  --signature: #c9a96e;
+  --line: #2d3c32;
+  --on-accent: #142006;
+  --font-body: 'Manrope Variable', sans-serif;
+  --font-display: 'Manrope Variable', sans-serif;
+  --font-brand: 'Cormorant Garamond', Georgia, serif;
+  --max-width: 1280px;
+  --gutter: clamp(20px, 4.5vw, 72px);
+  --radius: 20px;
+  --section-space: clamp(80px, 10vw, 148px);
+  --text-small: 12px;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f0eee9;
+  --surface: #e6e6dd;
+  --surface-raised: #fffdf7;
+  --text: #152b20;
+  --muted: #4c6154;
+  --accent: #0b3d2e;
+  --signature: #75520e;
+  --line: #c6cdbf;
+  --on-accent: #f0eee9;
+}
+/* The emerald contact panel stays dark in either page theme, including hover/focus. */
+.contact-section {
+  --text: var(--cloud);
+  --muted: #c5d3c9;
+  --accent: var(--lime);
+  --on-accent: #142006;
+  --signature: var(--gold);
+  --surface: #174f39;
+  --line: #739c83;
+}
