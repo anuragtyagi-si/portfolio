@@ -1,0 +1,55 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import Brand from '../components/Brand.astro';
+import { person, projects, services, research } from '../content/site';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Layout>
+  <section class="hero shell" aria-labelledby="hero-title">
+    <div class="hero-topline"><span class="availability"><span class="status-dot"></span>{person.availability}</span><span class="hero-edition">INDEPENDENT DEVELOPER / INDIA</span></div>
+    <div class="hero-grid">
+      <div class="hero-copy"><p class="eyebrow">ANURAG TYAGI <span class="eyebrow-rule"></span> {person.role}</p><h1 id="hero-title">Thoughtful<br />systems.<br /><span>Exceptional</span><br />web experiences.</h1><p class="hero-description">{person.intro}</p><div class="button-row"><a class="button primary" href="#work"><Icon name="Layers3" />Explore my work</a><a class="button secondary" href={`mailto:${person.email}`}><Icon name="Mail" />Let’s build something</a></div></div>
+      <div class="hero-art" aria-label="Apex AT — structure, precision, possibility" role="img"><div class="art-grid"></div><span class="art-coordinate top">APEX / AT — 01</span><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="apex-mark"><Brand compact /></div><span class="art-coordinate bottom">STRUCTURE. PRECISION. POSSIBILITY.</span><span class="art-cross cross-one">+</span><span class="art-cross cross-two">+</span></div>
+    </div>
+    <div class="hero-bottom"><span><Icon name="Code2" /> From architecture to interface.</span><a href="#work">Selected work <Icon name="ArrowDown" /></a></div>
+  </section>
+
+  <div class="stack-strip"><div class="shell stack-inner"><span class="eyebrow">THE BUILD TOOLKIT</span><ul>{person.stack.map(item => <li>{item}</li>)}</ul></div></div>
+
+  <section class="shell section" id="work" aria-labelledby="work-title">
+    <div class="section-heading"><div><p class="eyebrow"><span class="index">01 /</span> SELECTED WORK</p><h2 id="work-title">Not just concepts.<br /><span class="serif">Working software.</span></h2></div><p>A selection of independent builds and work in progress. Real projects, with the details left in.</p></div>
+    <div class="project-grid">
+      {projects.map((project, i) => <article class:list={['project-card', `project-${project.slug}`, { featured: i === 0 }]}>
+        <a class="project-visual" href={`${base}/work/${project.slug}/`} aria-label={`Read the ${project.name} case study`}>
+          {project.image ? <img src={`${base}${project.image}`} alt={`${project.name} website preview`} loading="lazy" width="1200" height="800" /> : <>
+            {i === 0 && <div class="infloop-art"><span class="visual-label">CREATOR ECOSYSTEM</span><span class="loop-glyph">∞</span><span class="infloop-word">infloop</span><span class="visual-caption">One system. One loop.</span></div>}
+            {i === 1 && <div class="udasina-art"><div class="sun-line"></div><span class="visual-label">A DIGITAL HOME FOR</span><span class="udasina-word">Udasina<br /><i>Foundation</i></span><span class="visual-caption">Tradition, thoughtfully presented.</span></div>}
+            {i === 2 && <div class="portfolio-art"><Brand compact /><span class="visual-caption">APEX / PORTFOLIO V3</span></div>}
+          </>}
+          <span class="visual-link"><Icon name="BookOpen" />Case study</span>
+        </a>
+        <div class="project-body"><div class="project-meta"><span>{project.category}</span><span class="project-status">{project.status}</span></div><h3><a href={`${base}/work/${project.slug}/`}>{project.name}<Icon name="ArrowUpRight" size={25} /></a></h3><p>{project.summary}</p><ul class="tags">{project.stack.map(item => <li>{item}</li>)}</ul></div>
+      </article>)}
+      <a class="next-project" href="#contact"><span class="eyebrow">THE NEXT CHAPTER</span><Icon name="Compass" size={40} /><h3>Your idea.<br /><span class="serif">Our next build.</span></h3><span class="inline-link"><Icon name="Mail" />Tell me about it</span></a>
+    </div>
+  </section>
+
+  <section class="section services-section" id="services" aria-labelledby="services-title"><div class="shell">
+    <div class="section-heading"><div><p class="eyebrow"><span class="index">02 /</span> HOW I CAN HELP</p><h2 id="services-title">Good ideas deserve<br /><span class="serif">a solid foundation.</span></h2></div><p>Clear scope. Considered execution.<br />From a focused landing page to your first working product.</p></div>
+    <div class="service-cards">
+      {[services[0], services[2], services[5]].map((service, i) => <article class="service-card"><div class="service-top"><Icon name={i === 0 ? 'Globe' : i === 1 ? 'Layers3' : 'Workflow'} size={28} /><span>0{i + 1}</span></div><h3>{service.name}</h3><p>{service.scope}</p><div class="service-price">{service.inr}<small>INR · direct</small></div><div class="service-usd">{service.usd} USD <span>{service.delivery}</span></div><a href={`mailto:${person.email}?subject=${encodeURIComponent(`Project inquiry: ${service.name}`)}`} class="inline-link"><Icon name="Mail" />Discuss your project</a></article>)}
+    </div>
+    <details class="rate-details"><summary>View the complete rate card <Icon name="Layers3" /></summary><div class="table-scroll" role="region" aria-label="Complete service rate card" tabindex="0"><table><caption>Fixed-project rates · INR direct / USD reference</caption><thead><tr><th scope="col">Service & scope</th><th scope="col">INR · direct</th><th scope="col">USD</th><th scope="col">Typical delivery</th></tr></thead><tbody>{services.map(service => <tr><th scope="row">{service.name}<small>{service.scope}</small></th><td>{service.inr}</td><td>{service.usd}</td><td>{service.delivery}</td></tr>)}</tbody></table></div><div class="rate-notes"><p><strong>Hourly:</strong> ₹1,000/hr ($12/hr). Quick help — debugging, code review, consults: ₹1,500/hr, 1-hour minimum.</p><p><strong>Project terms:</strong> Written scope, 50% upfront (non-refundable), 50% on delivery before source-code/site handover. Fixed quotes include 2 revision rounds; additional rounds are hourly. Maintenance is quoted separately.</p></div></details>
+    <p class="rate-footnote">Every project starts with a conversation. Final scope and quote agreed before work begins.</p>
+  </div></section>
+
+  <section class="shell section" id="about" aria-labelledby="about-title">
+    <div class="about-grid"><div><p class="eyebrow"><span class="index">03 /</span> THE PERSON BEHIND THE BUILD</p><h2 id="about-title">A systems mind.<br /><span class="serif">An eye for detail.</span></h2><p class="about-description">{person.about}</p><p class="education"><Icon name="BookOpen" />{person.education}</p></div><div class="principles"><div><span>01</span><h3>Understand the whole.</h3><p>The goals, the users and the constraints — before the first component.</p></div><div><span>02</span><h3>Make it useful.</h3><p>Clear interfaces, deliberate interactions and a foundation that makes sense.</p></div><div><span>03</span><h3>Care about the finish.</h3><p>The responsive states, the keyboard path and the details between the screens.</p></div></div></div>
+    <article class="research-card"><div class="research-icon"><Icon name="BookOpen" size={32} /></div><div><p class="eyebrow">{research.publisher} / PUBLISHED RESEARCH</p><h3>{research.title}</h3><p>{research.summary}</p></div><a class="button secondary" href={research.doi}><Icon name="ExternalLink" />Read the paper</a></article>
+  </section>
+
+  <section class="github-section shell"><div class="github-symbol"><Icon name="Github" size={50} /></div><div><p class="eyebrow">IN THE OPEN</p><h2>The code is part<br /><span class="serif">of the story.</span></h2><p>Explore my repositories and follow what I’m building next. No vanity counters — just the work.</p></div><a href={person.github} class="button secondary"><Icon name="Github" />Explore GitHub</a></section>
+
+  <section class="contact-section shell section" id="contact" aria-labelledby="contact-title"><div class="contact-top"><span class="availability"><span class="status-dot"></span>{person.availability}</span><span class="eyebrow">LET’S MAKE IT REAL</span></div><h2 id="contact-title">Have something<br /><span class="serif">in mind?</span></h2><div class="contact-bottom"><p>A new website, a product idea, or a tricky technical problem.<br />Tell me what you’re thinking.</p><a class="button primary" href={`mailto:${person.email}`}><Icon name="Mail" />Start a conversation</a></div><a class="email-link" href={`mailto:${person.email}`}>{person.email}<Icon name="ArrowUpRight" size={24} /></a></section>
+</Layout>

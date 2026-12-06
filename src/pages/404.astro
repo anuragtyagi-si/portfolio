@@ -1,0 +1,8 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Layout title="Page not found — Anurag Tyagi" description="This page could not be found. Return to Anurag Tyagi’s portfolio.">
+  <section class="shell section not-found"><p class="eyebrow">404 / A WRONG TURN</p><h1>Let’s get you<br /><span class="serif">back on track.</span></h1><p>The page you’re looking for isn’t here.</p><a class="button primary" href={`${base}/`}><Icon name="Globe" />Back to the portfolio</a></section>
+</Layout>

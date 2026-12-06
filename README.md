@@ -1,0 +1,28 @@
+# Anurag Tyagi / Portfolio v3
+
+Static Astro + Tailwind site. GitHub Pages: https://anuragtyagi-si.github.io/portfolio/
+
+## Develop
+
+Node 24; `npm ci`, then `npm run dev`. Open `/portfolio/` on the displayed port.
+`npm run build` runs Astro's strict checks and builds static output. `npm run preview` serves the build.
+No pre-commit hooks are configured.
+
+## Editing contract
+
+- `src/styles/tokens.css`: all brand, theme, spacing and type tokens.
+- `src/content/site.ts`: identity, honest project copy, rates, research and social URLs.
+- `src/pages/`: homepage and three static case studies.
+- `public/images/`: approved imagery slots. Set a project's `image` to `/images/file.webp` to replace its brand artwork. No generated imagery is currently used.
+- `public/resume/anurag-tyagi-resume-2026.pdf`: reserved for the supplied PDF. The download link appears only when the file exists at build time.
+- `public/brand/`: supplied Apex AT assets, XML ampersands corrected. Header geometry matches the supplied SVG master. OG PNG derives from the supplied dark horizontal PNG.
+
+## Deploy
+
+PRs build but do not deploy. Merges/pushes to `main` build and deploy via GitHub Actions. Pages source must be **GitHub Actions**. No custom domain/CNAME is configured. All internal URLs respect `/portfolio/`.
+
+GitHub Pages **does not apply `_headers`**. The portable header policy is supplied for compatible hosting; HTTPS is enforced by Pages. No analytics, forms, credentials, external scripts or runtime API calls are included. Contact opens the visitor's email client.
+
+## Content sources
+
+The owner's 6 December 2026 brief governs project status, education, stack, research and contact details. Services mirror the supplied Starter Rate Card (INR direct vs USD); the internal floor and conditional first-client discount are not public offers. The Udasina site is **in progress / launching soon**, not launched. The paper's 90% result is research-specific, not a clinical claim. Social URLs supplied directly by Anurag; Upwork/X intentionally absent.
