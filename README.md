@@ -25,6 +25,8 @@ The generated sitemap is linked in each page's head and footer, and `robots.txt`
 
 GitHub Pages **does not apply `_headers`**. The build adds a hash-based Content Security Policy meta tag to each HTML page (no unsafe-inline) and writes a portable header policy for compatible hosts. Frame protection, Permissions-Policy and other response-only headers require a compatible host/proxy; HTTPS is enforced by Pages. No analytics, forms, credentials, external scripts or runtime API calls are included. Contact opens the visitor's email client.
 
+Accepted risks: `npm audit` reports moderate advisories in `css-what` via `svgo`, a build-time dependency of Astro; none of that code ships to visitors, and the only fix offered is a breaking Astro downgrade. Workflow actions are pinned to commit SHAs; update the SHA and the version comment together.
+
 ## Content sources
 
 The owner's 6 December 2026 brief governs project status, education, stack, research and contact details. Services mirror the supplied Starter Rate Card (INR direct vs USD); the internal floor and conditional first-client discount are not public offers. The Udasina site is **in progress / launching soon**, not launched. The paper's 90% result is research-specific, not a clinical claim. Social URLs supplied directly by Anurag; Upwork/X intentionally absent.
