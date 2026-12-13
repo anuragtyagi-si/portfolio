@@ -7,8 +7,21 @@ export const person = {
   availability: 'Available for freelance projects',
   headline: ['I build', 'websites', 'that ship.'],
   headlineAlternates: ['Websites built to ship, not sit.', 'I turn ideas into live websites.', 'Fast builds. Clean code. Live sites.', 'Your next website, shipped properly.'],
-  intro: 'From product interfaces to institutional websites, I build focused digital experiences with modern tools, clear scope, and delivery discipline.',
-  about: 'I’m Anurag Tyagi, a Solution Architect & FDE based in Delhi, India. My work sits between product thinking, interface design, and implementation. I care about clear architecture, fast pages, and shipping something real. I built infloop, a live product demo for influencer campaigns, and I’m currently delivering a 22-page institutional website for Udasina Foundation. My research background includes co-authoring a Springer 2024 paper on machine learning for Parkinson’s disease diagnosis using vocal data.',
+  intro: 'I design and build websites and web products end to end, from the first brief to a live URL — with a clear scope, a modern stack, and care for the details.',
+  aboutLead: 'I’m Anurag — an independent developer in Delhi, India, working as a Solution Architect & FDE.',
+  aboutStory: [
+    { label: 'WHAT I DO', text: 'My work sits where product thinking, interface design, and implementation meet. I care about clear architecture, fast pages, and shipping something real — a working URL rather than a slide.' },
+    { label: 'RIGHT NOW', text: 'infloop, a live product demo for influencer campaigns, is online with its demo API. The 22-page Udasina Foundation website is in progress — launching soon.' },
+    { label: 'BACKGROUND', text: 'I hold a B.Tech from Maharaja Agrasen Institute of Technology, Delhi, and co-authored a Springer 2024 paper on machine learning for Parkinson’s disease diagnosis using vocal data.' },
+  ],
+  glance: [
+    { label: 'Role', value: 'Solution Architect & FDE' },
+    { label: 'Based in', value: 'Delhi, India' },
+    { label: 'Status', value: 'Available for freelance projects' },
+    { label: 'Toolkit', value: 'React, Next.js, Node.js, PostgreSQL, Astro, Three.js' },
+    { label: 'Education', value: 'B.Tech · Maharaja Agrasen Institute of Technology, Delhi' },
+    { label: 'Research', value: 'Springer, 2024 (co-author)' },
+  ],
   education: 'B.Tech · Maharaja Agrasen Institute of Technology, Delhi',
   stack: ['React', 'Next.js', 'Node.js', 'PostgreSQL', 'Astro', 'Three.js'],
 };
@@ -99,4 +112,29 @@ export const microcopy = {
   contact: 'Tell me what you’re building, what it needs to do, and when you want it live. I’ll review the scope and reply with the next practical step.',
   footer: 'Built to ship. Designed with care.',
   resumePath: '/anurag-tyagi-resume-2026.pdf',
+};
+// Inner-page titles, meta descriptions (150–160 characters) and supporting copy.
+export const pages = {
+  work: {
+    title: 'Selected work — Anurag Tyagi',
+    description: 'Selected work by Anurag Tyagi: infloop, a live product demo; the Udasina Foundation website, in progress and launching soon; and this portfolio. Case studies.',
+    lede: 'Three builds, each with its own case study: a live product demo, an institutional website in progress, and the site you’re reading.',
+  },
+  services: {
+    title: 'Services & rates — Anurag Tyagi',
+    description: 'Web development services from Anurag Tyagi with transparent fixed-project rates in INR and USD: landing pages, business websites, e-commerce and web app MVPs.',
+    lede: 'Clear scope. Modern stack. No agency theatre. From a focused landing page to your first working product, with every rate published below.',
+    process: 'Every project follows the same three stages, so you always know what happens next and what it costs.',
+  },
+  about: {
+    title: 'About — Anurag Tyagi, Solution Architect & FDE',
+    description: 'About Anurag Tyagi, a Solution Architect & FDE in Delhi, India: how he works, his toolkit, his B.Tech from MAIT Delhi and co-authored Springer 2024 research.',
+    process: 'The goal, pages, features, and price are agreed in writing before any build starts. Then the work is shared as it takes shape.',
+  },
+  contact: {
+    title: 'Contact — Start a project with Anurag Tyagi',
+    description: 'Start a project with Anurag Tyagi. Email si.anuragtyagi@gmail.com or reach him on GitHub, Fiverr, Freelancer and LinkedIn, and download his resume as a PDF.',
+    brief: ['What you’re building.', 'What it needs to do.', 'When you want it live.'],
+    note: 'I’ll review the scope and reply with the next practical step.',
+  },
 };

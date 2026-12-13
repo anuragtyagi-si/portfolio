@@ -2,8 +2,12 @@
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
 import Brand from '../components/Brand.astro';
-import Screen from '../components/Screen.astro';
-import { person, projects, services, research, process, microcopy } from '../content/site';
+import WorkGrid from '../components/WorkGrid.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import ProcessList from '../components/ProcessList.astro';
+import ResearchCard from '../components/ResearchCard.astro';
+import ContactPanel from '../components/ContactPanel.astro';
+import { person, microcopy } from '../content/site';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <Layout>
@@ -18,36 +22,21 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
   <div class="stack-strip"><div class="shell stack-inner"><span class="eyebrow">THE BUILD TOOLKIT</span><ul>{person.stack.map(item => <li>{item}</li>)}</ul></div></div>
 
-  <section class="shell section" id="work" aria-labelledby="work-title">
+  <section class="shell section" id="work" data-spy="work" aria-labelledby="work-title">
     <div class="section-heading"><div><p class="eyebrow"><span class="index">01 /</span> SELECTED WORK</p><h2 id="work-title">Not just concepts.<br /><span class="serif">Working software.</span></h2></div><p>A selection of independent builds and work in progress. Real projects, with the details left in.</p></div>
-    <div class="project-grid">
-      {projects.map((project, i) => <article class:list={['project-card', `project-${project.slug}`, { featured: i === 0 }]}>
-        <a class="project-visual" href={`${base}/work/${project.slug}/`} tabindex="-1" aria-hidden="true">
-          {project.cover === 'screen'
-            ? <Screen name={project.slug} height={project.screenHeight} sizes={i === 0 ? '(max-width: 899px) 92vw, 760px' : '(max-width: 720px) 92vw, (max-width: 1424px) 46vw, 600px'} address={project.url.replace(/^https:\/\//, '').replace(/\/$/, '')} />
-            : <div class="portfolio-art"><Brand compact /><span class="visual-caption">APEX / PORTFOLIO V3</span></div>}
-        </a>
-        <div class="project-body"><div class="project-meta"><span>{project.category}</span><span class="project-status">{project.status}</span></div><h3>{project.name}</h3><p>{project.summary}</p><ul class="tags">{project.stack.map(item => <li>{item}</li>)}</ul><a class="inline-link card-link" href={`${base}/work/${project.slug}/`}><Icon name="BookOpen" />Open case study<span class="sr-only">: {project.name}</span></a></div>
-      </article>)}
-      <a class="next-project" href="#contact"><span><span class="eyebrow">THE NEXT CHAPTER</span><h3>Your idea. <span class="serif">My next build.</span></h3></span><span class="inline-link"><Icon name="Mail" />Tell me about it</span></a>
-    </div>
+    <WorkGrid cta />
   </section>
 
-  <section class="section services-section" id="services" aria-labelledby="services-title"><div class="shell">
+  <section class="section services-section" id="services" data-spy="services" aria-labelledby="services-title"><div class="shell">
     <div class="section-heading"><div><p class="eyebrow"><span class="index">02 /</span> HOW I CAN HELP</p><h2 id="services-title">Good ideas deserve<br /><span class="serif">a solid foundation.</span></h2></div><p>{microcopy.services}<br />From a focused landing page to your first working product.</p></div>
-    <div class="service-cards">
-      {[services[0], services[2], services[5]].map((service, i) => <article class="service-card"><div class="service-top"><Icon name={i === 0 ? 'Globe' : i === 1 ? 'Layers3' : 'Workflow'} size={28} /><span>0{i + 1}</span></div><h3>{service.name}</h3><p>{service.scope}</p><div class="service-price">{service.inr}<small>INR · direct clients</small></div><div class="service-usd">{service.usd} USD <span>{service.delivery}</span></div><a href={`mailto:${person.email}?subject=${encodeURIComponent(`Project inquiry: ${service.name}`)}`} class="inline-link"><Icon name="Mail" />Discuss your project</a></article>)}
-    </div>
-    <details class="rate-details"><summary>View the complete rate card <Icon name="ChevronDown" /></summary><div class="table-scroll" role="region" aria-label="Complete service rate card" tabindex="0"><table><caption>Fixed-project rates · INR for direct clients / USD for reference</caption><thead><tr><th scope="col">Service & scope</th><th scope="col">INR · direct clients</th><th scope="col">USD</th><th scope="col">Typical delivery</th></tr></thead><tbody>{services.map(service => <tr><th scope="row">{service.name}<small>{service.scope}</small></th><td>{service.inr}</td><td>{service.usd}</td><td>{service.delivery}</td></tr>)}</tbody></table></div><div class="rate-notes"><p><strong>Hourly:</strong> ₹1,000/hr ($12/hr). Quick help — debugging, code review, consults: ₹1,500/hr, 1-hour minimum.</p><p><strong>Project terms:</strong> Written scope, 50% upfront (non-refundable), 50% on delivery before source-code/site handover. Fixed quotes include 2 revision rounds; additional rounds are hourly. Maintenance is quoted separately.</p></div></details>
-    <p class="rate-footnote">Every project starts with a conversation. Final scope and quote agreed before work begins.</p>
+    <ServiceCards />
+    <a class="inline-link section-more" href={`${base}/services/`}><Icon name="Layers3" />All services and the full rate card</a>
   </div></section>
 
-  <section class="shell section" id="about" aria-labelledby="about-title">
-    <div class="about-grid"><div><p class="eyebrow"><span class="index">03 /</span> THE PERSON BEHIND THE BUILD</p><h2 id="about-title">A systems mind.<br /><span class="serif">An eye for detail.</span></h2><p class="about-description">{person.about}</p><p class="education"><Icon name="BookOpen" />{person.education}</p></div><div class="principles" role="group" aria-label="My process">{process.map((step, i) => <div><span>0{i + 1}</span><h3>{step.title}</h3><p>{step.text}</p></div>)}</div></div>
-    <article class="research-card"><div class="research-icon"><Icon name="BookOpen" size={32} /></div><div><p class="eyebrow">{research.publisher} / PUBLISHED RESEARCH</p><h3>{research.title}</h3><p>{research.summary}</p></div><a class="button secondary" href={research.doi}><Icon name="ExternalLink" />Read the paper</a></article>
+  <section class="shell section" id="about" data-spy="about" aria-labelledby="about-title">
+    <div class="about-grid"><div><p class="eyebrow"><span class="index">03 /</span> THE PERSON BEHIND THE BUILD</p><h2 id="about-title">A systems mind.<br /><span class="serif">An eye for detail.</span></h2><p class="about-lead">{person.aboutLead}</p><p class="about-description">{person.aboutStory[0].text}</p><a class="inline-link section-more" href={`${base}/about/`}><Icon name="User" />More about me</a></div><ProcessList /></div>
+    <ResearchCard />
   </section>
 
-  <section class="github-section shell"><div class="github-symbol"><Icon name="Github" size={50} /></div><div><p class="eyebrow">IN THE OPEN</p><h2>The code is part<br /><span class="serif">of the story.</span></h2><p>Explore my repositories and follow what I’m building next. No vanity counters — just the work.</p></div><a href={person.github} class="button secondary"><Icon name="Github" />Explore GitHub</a></section>
-
-  <section class="contact-section shell section" id="contact" aria-labelledby="contact-title"><div class="contact-top"><span class="availability"><span class="status-dot"></span>{person.availability}</span><span class="eyebrow">LET’S MAKE IT REAL</span></div><h2 id="contact-title">{microcopy.contactHeadline[0]}<br /><span class="serif">{microcopy.contactHeadline[1]}</span></h2><div class="contact-bottom"><p>{microcopy.contact}</p><div class="button-row"><a class="button primary" href={`mailto:${person.email}`}><Icon name="Mail" />{microcopy.primary}</a><a class="button secondary" href={`${base}${microcopy.resumePath}`} download><Icon name="Download" />{microcopy.resume}</a></div></div><a class="email-link" href={`mailto:${person.email}`}>{person.email}<Icon name="ArrowUpRight" size={24} /></a></section>
+  <ContactPanel />
 </Layout>

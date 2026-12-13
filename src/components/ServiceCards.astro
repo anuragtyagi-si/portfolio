@@ -1,0 +1,7 @@
+---
+import Icon from './Icon.astro';
+import { person, services } from '../content/site';
+---
+<div class="service-cards">
+  {[services[0], services[2], services[5]].map((service, i) => <article class="service-card"><div class="service-top"><Icon name={i === 0 ? 'Globe' : i === 1 ? 'Layers3' : 'Workflow'} size={28} /><span>0{i + 1}</span></div><h3>{service.name}</h3><p>{service.scope}</p><div class="service-price">{service.inr}<small>INR · direct clients</small></div><div class="service-usd">{service.usd} USD <span>{service.delivery}</span></div><a href={`mailto:${person.email}?subject=${encodeURIComponent(`Project inquiry: ${service.name}`)}`} class="inline-link"><Icon name="Mail" />Discuss your project</a></article>)}
+</div>

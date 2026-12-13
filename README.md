@@ -34,3 +34,13 @@ The supplied ChatGPT pack informs the hero, About, case studies, services introd
 ## Dark-first by design
 
 Dark is the default theme as a brand choice, not a system-preference fallback: the Apex AT identity is built on emerald and gold over a near-black ground, so first-time visitors always see that version. The light theme is a fully supported alternative, chosen with the header toggle and remembered in `localStorage`. Artwork panels (hero arch, Apex cover, capture grounds, contact panel) stay dark in both themes through scoped tokens in `src/styles/tokens.css`.
+
+## Pages and navigation
+
+Home, Work (`/work/` plus one case study per project), Services (`/services/`, full rate card), About (`/about/`) and Contact (`/contact/`). Shared sections are components in `src/components/`; page titles, descriptions and copy live in `src/content/site.ts`.
+
+The header is sticky with a blurred backdrop. Navigation links go to pages; on Home, the link for the section in view is also marked while scrolling.
+
+## Motion and cursor
+
+`src/styles/atelier.css` and `src/scripts/atelier.ts` add the pointer-driven tilt/parallax and the emerald-and-gold cursor theme. Both apply only to fine pointers (no touch), the motion is off under `prefers-reduced-motion`, and the native cursor is restyled, never hidden. Signal Lime is reserved for the availability dot and focus rings.

@@ -1,0 +1,8 @@
+---
+import Icon from './Icon.astro';
+import { services } from '../content/site';
+interface Props { open?: boolean; }
+const { open = false } = Astro.props;
+---
+<details class="rate-details" open={open}><summary>View the complete rate card <Icon name="ChevronDown" /></summary><div class="table-scroll" role="region" aria-label="Complete service rate card" tabindex="0"><table><caption>Fixed-project rates · INR for direct clients / USD for reference</caption><thead><tr><th scope="col">Service & scope</th><th scope="col">INR · direct clients</th><th scope="col">USD</th><th scope="col">Typical delivery</th></tr></thead><tbody>{services.map(service => <tr><th scope="row">{service.name}<small>{service.scope}</small></th><td>{service.inr}</td><td>{service.usd}</td><td>{service.delivery}</td></tr>)}</tbody></table></div><div class="rate-notes"><p><strong>Hourly:</strong> ₹1,000/hr ($12/hr). Quick help — debugging, code review, consults: ₹1,500/hr, 1-hour minimum.</p><p><strong>Project terms:</strong> Written scope, 50% upfront (non-refundable), 50% on delivery before source-code/site handover. Fixed quotes include 2 revision rounds; additional rounds are hourly. Maintenance is quoted separately.</p></div></details>
+<p class="rate-footnote">Every project starts with a conversation. Final scope and quote agreed before work begins.</p>

@@ -1,0 +1,5 @@
+---
+import Icon from './Icon.astro';
+import { research } from '../content/site';
+---
+<article class="research-card"><div class="research-icon"><Icon name="BookOpen" size={32} /></div><div><p class="eyebrow">{research.publisher} / PUBLISHED RESEARCH</p><h3>{research.title}</h3><p>{research.summary}</p></div><a class="button secondary" href={research.doi}><Icon name="ExternalLink" />Read the paper</a></article>

@@ -1,0 +1,4 @@
+---
+import { process } from '../content/site';
+---
+<div class="principles" role="group" aria-label="My process">{process.map((step, i) => <div><span>0{i + 1}</span><h3>{step.title}</h3><p>{step.text}</p></div>)}</div>

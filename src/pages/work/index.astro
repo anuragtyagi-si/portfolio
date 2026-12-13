@@ -1,0 +1,12 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import WorkGrid from '../../components/WorkGrid.astro';
+import ContactPanel from '../../components/ContactPanel.astro';
+import { pages } from '../../content/site';
+---
+<Layout title={pages.work.title} description={pages.work.description}>
+  <PageHero plate="01" label="SELECTED WORK" title={['Not just concepts.', 'Working software.']} lede={pages.work.lede} />
+  <section class="shell section tight" aria-labelledby="cases-title"><h2 id="cases-title" class="sr-only">Case studies</h2><WorkGrid /></section>
+  <ContactPanel />
+</Layout>

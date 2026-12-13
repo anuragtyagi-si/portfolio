@@ -1,0 +1,10 @@
+---
+interface Props { plate: string; label: string; title: [string, string]; lede: string; }
+const { plate, label, title, lede } = Astro.props;
+---
+<section class="shell page-hero" data-plate={plate} aria-labelledby="page-title">
+  <p class="eyebrow"><span class="index">{plate} /</span> {label}</p>
+  <h1 id="page-title">{title[0]}<br /><span class="serif">{title[1]}</span></h1>
+  <p class="page-lede">{lede}</p>
+  <slot />
+</section>

@@ -15,6 +15,9 @@
   --signature: #c9a96e;
   --line: #2d3c32;
   --on-accent: #142006;
+  --primary: #f0eee9;
+  --on-primary: #0a1210;
+  --glow: #0b3d2e59;
   --font-body: 'Manrope Variable', sans-serif;
   --font-display: 'Manrope Variable', sans-serif;
   --font-brand: 'Cormorant Garamond', Georgia, serif;
@@ -35,6 +38,9 @@
   --signature: #75520e;
   --line: #c6cdbf;
   --on-accent: #f0eee9;
+  --primary: #0b3d2e;
+  --on-primary: #f0eee9;
+  --glow: #0b3d2e14;
 }
 /* The emerald contact panel stays dark in either page theme, including hover/focus. */
 .contact-section {
@@ -42,6 +48,8 @@
   --muted: #c5d3c9;
   --accent: var(--lime);
   --on-accent: #142006;
+  --primary: var(--cloud);
+  --on-primary: #0a1210;
   --signature: var(--gold);
   --surface: #174f39;
   --line: #739c83;

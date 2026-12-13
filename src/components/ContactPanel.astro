@@ -1,0 +1,8 @@
+---
+import Icon from './Icon.astro';
+import { person, microcopy } from '../content/site';
+interface Props { level?: 'h1' | 'h2'; }
+const { level: Heading = 'h2' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<section class="contact-section shell section" id="contact" data-spy="contact" aria-labelledby="contact-title"><div class="contact-top"><span class="availability"><span class="status-dot"></span>{person.availability}</span><span class="eyebrow">LET’S MAKE IT REAL</span></div><Heading id="contact-title" class="contact-title">{microcopy.contactHeadline[0]}<br /><span class="serif">{microcopy.contactHeadline[1]}</span></Heading><div class="contact-bottom"><p>{microcopy.contact}</p><div class="button-row"><a class="button primary" href={`mailto:${person.email}`}><Icon name="Mail" />{microcopy.primary}</a><a class="button secondary" href={`${base}${microcopy.resumePath}`} download><Icon name="Download" />{microcopy.resume}</a></div></div><a class="email-link" href={`mailto:${person.email}`}>{person.email}<Icon name="ArrowUpRight" size={24} /></a></section>

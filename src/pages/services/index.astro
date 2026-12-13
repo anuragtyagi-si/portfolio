@@ -1,0 +1,16 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ServiceCards from '../../components/ServiceCards.astro';
+import RateCard from '../../components/RateCard.astro';
+import ProcessList from '../../components/ProcessList.astro';
+import ContactPanel from '../../components/ContactPanel.astro';
+import { pages } from '../../content/site';
+---
+<Layout title={pages.services.title} description={pages.services.description}>
+  <PageHero plate="02" label="SERVICES & RATES" title={['Good ideas deserve', 'a solid foundation.']} lede={pages.services.lede} />
+  <section class="shell section tight" aria-labelledby="starting-title"><h2 id="starting-title" class="sub-heading">Three common starting points</h2><ServiceCards /></section>
+  <section class="section services-section" aria-labelledby="rates-title"><div class="shell"><p class="eyebrow"><span class="index">A /</span> THE RATE CARD</p><h2 id="rates-title" class="sub-heading">Every service, <span class="serif">priced in the open.</span></h2><RateCard open /></div></section>
+  <section class="shell section" aria-labelledby="process-title"><div class="about-grid"><div><p class="eyebrow"><span class="index">B /</span> HOW A PROJECT RUNS</p><h2 id="process-title">Three stages.<br /><span class="serif">No surprises.</span></h2><p class="about-description">{pages.services.process}</p></div><ProcessList /></div></section>
+  <ContactPanel />
+</Layout>

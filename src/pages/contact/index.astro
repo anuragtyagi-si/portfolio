@@ -1,0 +1,25 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import ContactPanel from '../../components/ContactPanel.astro';
+import { person, socials, microcopy, pages } from '../../content/site';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const handle = (url: string) => url.replace(/^https:\/\/(www\.)?/, '');
+---
+<Layout title={pages.contact.title} description={pages.contact.description}>
+  <div class="contact-page">
+    <ContactPanel level="h1" />
+    <section class="shell section tight" aria-labelledby="channels-title">
+      <div class="about-grid">
+        <div><p class="eyebrow"><span class="index">A /</span> WHERE TO FIND ME</p><h2 id="channels-title" class="sub-heading">Pick the channel <span class="serif">that suits you.</span></h2>
+          <ul class="channels">
+            <li><a href={`mailto:${person.email}`}><Icon name="Mail" size={20} /><span><strong>Email</strong><small>{person.email}</small></span></a></li>
+            {socials.map(social => <li><a href={social.url}><Icon name={social.icon} size={20} /><span><strong>{social.label}</strong><small>{handle(social.url)}</small></span></a></li>)}
+            <li><a href={`${base}${microcopy.resumePath}`} download><Icon name="Download" size={20} /><span><strong>Resume</strong><small>PDF download</small></span></a></li>
+          </ul>
+        </div>
+        <aside class="glance" aria-labelledby="brief-title"><h2 id="brief-title" class="eyebrow">A USEFUL FIRST MESSAGE</h2><ul class="fact-list">{pages.contact.brief.map(item => <li><Icon name="Check" />{item}</li>)}</ul><p class="glance-note">{pages.contact.note}</p></aside>
+      </div>
+    </section>
+  </div>
+</Layout>
