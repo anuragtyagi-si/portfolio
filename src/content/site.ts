@@ -29,7 +29,7 @@ export const socials = [
   { label: 'GitHub', url: person.github, icon: 'Github' },
   { label: 'Fiverr', url: 'https://www.fiverr.com/anuragtyagi_si', icon: 'ExternalLink' },
   { label: 'Freelancer', url: 'https://www.freelancer.com/u/buildbold', icon: 'ExternalLink' },
-  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/anuragtyagi', icon: 'ExternalLink' },
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/anurag-tyagi-7009302aa', icon: 'ExternalLink' },
 ] as const;
 export const projects = [
   {
