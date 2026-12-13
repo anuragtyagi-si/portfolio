@@ -8,7 +8,7 @@ import ContactPanel from '../../components/ContactPanel.astro';
 import { person, pages } from '../../content/site';
 ---
 <Layout title={pages.about.title} description={pages.about.description}>
-  <PageHero plate="03" label="THE PERSON BEHIND THE BUILD" title={['A systems mind.', 'An eye for detail.']} lede={person.aboutLead} />
+  <PageHero plate="03" label="THE PERSON BEHIND THE BUILD" title={['Architecture first.', 'Craft throughout.']} lede={person.aboutLead} />
   <section class="shell section tight" aria-labelledby="story-title">
     <div class="about-grid">
       <div class="story"><h2 id="story-title" class="sr-only">My story</h2>{person.aboutStory.map(part => <div class="story-part"><p class="eyebrow">{part.label}</p><p>{part.text}</p></div>)}</div>

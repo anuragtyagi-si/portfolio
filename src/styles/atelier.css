@@ -58,7 +58,7 @@ html{scroll-padding-top:96px}
 .contact-page .contact-section{margin-top:clamp(28px,4vw,56px)}
 .contact-section .contact-title{font-size:clamp(36px,5.5vw,78px);margin-top:44px;font-weight:550;line-height:1.08;letter-spacing:-.055em}
 .footer-nav{display:flex;flex-wrap:wrap;gap:0 22px;width:100%;padding-top:8px;border-top:1px solid var(--line);font-size:12px}
-.footer-nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);transition:color .2s}
+.footer-nav a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;color:var(--muted);transition:color .2s}
 @media(max-width:1000px){.glance dl>div{grid-template-columns:84px 1fr}}
 @media(max-width:720px){.channels{grid-template-columns:1fr}.contact-section .contact-title{font-size:clamp(32px,7vw,50px)}.sub-heading{margin-bottom:22px}.glance{padding:24px}}
 
@@ -93,3 +93,6 @@ html{scroll-padding-top:96px}
   html{cursor:url('../assets/cursor-default.svg') 4 3,auto}
   a,button,summary,.rate-details>summary,.mobile-nav>summary{cursor:url('../assets/cursor-pointer.svg') 4 3,pointer}
 }
+@media(min-width:721px) and (max-width:1119.98px){.channels{grid-template-columns:1fr}}
+.scroll-cue{display:none;align-items:center;gap:8px;margin:0;padding:14px 22px 0;font-size:var(--text-small);color:var(--muted)}.scroll-cue svg{color:var(--signature)}
+@media(max-width:720px){.scroll-cue{display:flex}}

@@ -11,7 +11,7 @@ export const person = {
   aboutLead: 'I’m Anurag — an independent developer in Delhi, India, working as a Solution Architect & FDE.',
   aboutStory: [
     { label: 'WHAT I DO', text: 'My work sits where product thinking, interface design, and implementation meet. I care about clear architecture, fast pages, and shipping something real — a working URL rather than a slide.' },
-    { label: 'RIGHT NOW', text: 'infloop, a live product demo for influencer campaigns, is online with its demo API. The 22-page Udasina Foundation website is in progress — launching soon.' },
+    { label: 'RIGHT NOW', text: 'infloop, a live product demo for influencer campaigns, is online with its demo API. The multi-page Udasina Foundation institutional website is in progress — launching soon.' },
     { label: 'BACKGROUND', text: 'I hold a B.Tech from Maharaja Agrasen Institute of Technology, Delhi, and co-authored a Springer 2024 paper on machine learning for Parkinson’s disease diagnosis using vocal data.' },
   ],
   glance: [
@@ -51,9 +51,9 @@ export const projects = [
   },
   {
     slug: 'udasina', number: '02', name: 'Udasina Foundation', category: 'Web design & development · Foundation', status: 'In progress — launching soon',
-    summary: 'A 22-page digital home for research, knowledge, and conscious living.',
+    summary: 'A multi-page digital home for research, knowledge, and conscious living.',
     metaSuffix: 'Udasina Foundation website preview: in progress, launching soon. Built by Anurag Tyagi.',
-    detail: 'A 22-page institutional website for Udasina Foundation’s research, publications, and services — in progress, launching soon.',
+    detail: 'A multi-page institutional website for Udasina Foundation’s research, publications, and services — in progress, launching soon.',
     stack: ['Astro', 'Tailwind CSS', 'TypeScript'],
     url: 'https://anuragtyagi-si.github.io/udasina-foundation-website/', repo: 'https://github.com/anuragtyagi-si/udasina-foundation-website',
     api: '', cover: 'screen',
@@ -61,10 +61,10 @@ export const projects = [
     screenCaption: 'Captured from the preview. In progress — launching soon.', screenHeight: 940,
     story: [
       { title: 'Brief', text: 'Udasina Foundation needed a credible institutional website for its research pillars, forthcoming ANANTA content, publications, and products and services.' },
-      { title: 'Approach', text: 'A 22-page static site built with Astro and Tailwind CSS, organised around dedicated pillar pages and a warm navy, gold, and teal design system.' },
+      { title: 'Approach', text: 'A multi-page static site built with Astro and Tailwind CSS, organised around dedicated pillar pages and a warm navy, gold, and teal design system.' },
       { title: 'Result', text: 'The preview is live; its home page scores 100 in Lighthouse for accessibility, best practices, and SEO. The project is in progress — launching soon; it has not launched.' },
     ],
-    facts: ['22-page institutional website architecture.', 'Research pillars, ANANTA, Publications, and Products & Services.', 'Preview live. In progress — launching soon; not yet launched.'],
+    facts: ['Multi-page institutional website architecture.', 'Research pillars, ANANTA, Publications, and Products & Services.', 'Preview live. In progress — launching soon; not yet launched.'],
   },
   {
     slug: 'portfolio', number: '03', name: 'Apex / Portfolio v3', category: 'Design system · Personal website', status: 'You’re here',
@@ -118,12 +118,12 @@ export const pages = {
   work: {
     title: 'Selected work — Anurag Tyagi',
     description: 'Selected work by Anurag Tyagi: infloop, a live product demo; the Udasina Foundation website, in progress and launching soon; and this portfolio. Case studies.',
-    lede: 'Three builds, each with its own case study: a live product demo, an institutional website in progress, and the site you’re reading.',
+    lede: 'Each one has its own case study: a live product demo, an institutional website in progress, and the site you’re reading.',
   },
   services: {
     title: 'Services & rates — Anurag Tyagi',
     description: 'Web development services from Anurag Tyagi with transparent fixed-project rates in INR and USD: landing pages, business websites, e-commerce and web app MVPs.',
-    lede: 'Clear scope. Modern stack. No agency theatre. From a focused landing page to your first working product, with every rate published below.',
+    lede: 'A modern stack and no agency theatre. From a focused landing page to your first working product, with every rate published below.',
     process: 'Every project follows the same three stages, so you always know what happens next and what it costs.',
   },
   about: {
