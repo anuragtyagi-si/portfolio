@@ -11,7 +11,7 @@ export const person = {
   aboutLead: 'I’m Anurag — an independent developer in Delhi, India, working as a Solution Architect & FDE.',
   aboutStory: [
     { label: 'WHAT I DO', text: 'My work sits where product thinking, interface design, and implementation meet. I care about clear architecture, fast pages, and shipping something real — a working URL rather than a slide.' },
-    { label: 'RIGHT NOW', text: 'infloop, a live product demo for influencer campaigns, is online with its demo API. The multi-page Udasina Foundation institutional website is in progress — launching soon.' },
+    { label: 'RIGHT NOW', text: 'infloop, a live product demo for influencer campaigns, is online with its demo API. The 24-page Udasina Foundation website is live at udasinafoundation.org, with official email and a tested enquiry form.' },
     { label: 'BACKGROUND', text: 'I hold a B.Tech from Maharaja Agrasen Institute of Technology, Delhi, and co-authored a Springer 2024 paper on machine learning for Parkinson’s disease diagnosis using vocal data.' },
   ],
   glance: [
@@ -50,21 +50,21 @@ export const projects = [
     facts: ['Interactive Three.js F1-track-style hero loop.', 'Demo API with sign-up, email verification, login and campaign dashboard.', 'Frontend on GitHub Pages; demo API and PostgreSQL on Render. Product campaign tiers are not freelance development rates.'],
   },
   {
-    slug: 'udasina', number: '02', name: 'Udasina Foundation', category: 'Web design & development · Foundation', status: 'In progress — launching soon',
-    summary: 'A multi-page digital home for research, knowledge, and conscious living.',
-    metaSuffix: 'Udasina Foundation website preview: in progress, launching soon. Built by Anurag Tyagi.',
-    detail: 'A multi-page institutional website for Udasina Foundation’s research, publications, and services — in progress, launching soon.',
+    slug: 'udasina', number: '02', name: 'Udasina Foundation', category: 'Web design & development · Foundation', status: 'Live',
+    summary: 'A 24-page research-foundation website, designed and shipped end to end: 13 research pillars, ANANTA programme page, webinars, publications and products enquiry pages, Get Involved and contact.',
+    metaSuffix: 'Udasina Foundation website, live at udasinafoundation.org. Built by Anurag Tyagi.',
+    detail: 'Delivered with custom domain, SSL, Cloudflare security hardening, official email (info@udasinafoundation.org) and a tested contact form that delivers enquiries straight to the foundation inbox.',
     stack: ['Astro', 'Tailwind CSS', 'TypeScript'],
-    url: 'https://anuragtyagi-si.github.io/udasina-foundation-website/', repo: 'https://github.com/anuragtyagi-si/udasina-foundation-website',
+    url: 'https://udasinafoundation.org/', repo: 'https://github.com/anuragtyagi-si/udasina-foundation-website',
     api: '', cover: 'screen',
-    screenAlt: 'Udasina Foundation preview home page: the headline “Awaken Within. Transform the World.” over a research laboratory photograph.',
-    screenCaption: 'Captured from the preview. In progress — launching soon.', screenHeight: 940,
+    screenAlt: 'Udasina Foundation live home page: the headline “Awaken Within. Transform the World.” over a research laboratory photograph.',
+    screenCaption: 'Live at udasinafoundation.org.', screenHeight: 940,
     story: [
       { title: 'Brief', text: 'Udasina Foundation needed a credible institutional website for its research pillars, forthcoming ANANTA content, publications, and products and services.' },
       { title: 'Approach', text: 'A multi-page static site built with Astro and Tailwind CSS, organised around dedicated pillar pages and a warm navy, gold, and teal design system.' },
-      { title: 'Result', text: 'The preview is live; its home page scores 100 in Lighthouse for accessibility, best practices, and SEO. The project is in progress — launching soon; it has not launched.' },
+      { title: 'Result', text: 'Live at udasinafoundation.org with custom domain, SSL, Cloudflare security hardening, official email and a tested contact form delivering enquiries to the foundation inbox.' },
     ],
-    facts: ['Multi-page institutional website architecture.', 'Research pillars, ANANTA, Publications, and Products & Services.', 'Preview live. In progress — launching soon; not yet launched.'],
+    facts: ['24-page institutional website: 13 research pillars, ANANTA, webinars, publications and products enquiry pages.', 'Custom domain, SSL and Cloudflare security hardening.', 'Official email (info@udasinafoundation.org) and a tested contact form.'],
   },
   {
     slug: 'portfolio', number: '03', name: 'Apex / Portfolio v3', category: 'Design system · Personal website', status: 'You’re here',
@@ -117,8 +117,8 @@ export const microcopy = {
 export const pages = {
   work: {
     title: 'Selected work — Anurag Tyagi',
-    description: 'Selected work by Anurag Tyagi: infloop, a live product demo; the Udasina Foundation website, in progress and launching soon; and this portfolio. Case studies.',
-    lede: 'Each one has its own case study: a live product demo, an institutional website in progress, and the site you’re reading.',
+    description: 'Selected work by Anurag Tyagi: infloop, a live product demo; the Udasina Foundation website, live at udasinafoundation.org; and this portfolio. Case studies.',
+    lede: 'Each one has its own case study: a live product demo, a live institutional website, and the site you’re reading.',
   },
   services: {
     title: 'Services & rates — Anurag Tyagi',
