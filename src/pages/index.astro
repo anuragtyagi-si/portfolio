@@ -1,13 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
-import Brand from '../components/Brand.astro';
 import WorkGrid from '../components/WorkGrid.astro';
 import ServiceCards from '../components/ServiceCards.astro';
 import ProcessList from '../components/ProcessList.astro';
 import ResearchCard from '../components/ResearchCard.astro';
 import ContactPanel from '../components/ContactPanel.astro';
 import { person, microcopy } from '../content/site';
+import { avatarData } from '../assets/avatar-data';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <Layout>
@@ -15,7 +15,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <div class="hero-topline"><span class="availability"><span class="status-dot"></span>{person.availability}</span><span class="hero-edition">INDEPENDENT DEVELOPER / INDIA</span></div>
     <div class="hero-grid">
       <div class="hero-copy"><p class="eyebrow"><span>ANURAG TYAGI</span><span class="eyebrow-rule"></span><span>{person.role}</span></p><h1 id="hero-title">{person.headline[0]}<br />{person.headline[1]}<br /><span>{person.headline[2]}</span></h1><p class="hero-description">{person.intro}</p><div class="button-row"><a class="button primary" href={`mailto:${person.email}`}><Icon name="Mail" />{microcopy.primary}</a><a class="button secondary" href="#work"><Icon name="Compass" />{microcopy.secondary}</a><a class="button secondary" href={`${base}${microcopy.resumePath}`} download><Icon name="Download" />{microcopy.resume}</a></div></div>
-      <div class="hero-art" aria-label="Apex AT — structure, precision, possibility" role="img"><div class="art-grid"></div><span class="art-coordinate top">APEX / AT — 01</span><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="apex-mark"><Brand compact /></div><span class="art-coordinate bottom">STRUCTURE. PRECISION. POSSIBILITY.</span><span class="art-cross cross-one">+</span><span class="art-cross cross-two">+</span></div>
+      <div class="hero-art" aria-label="Apex AT avatar character with emerald crystal and gold geometry" role="img"><div class="art-grid"></div><img class="hero-avatar" src={avatarData} alt="" width="900" height="900" fetchpriority="high" /><div class="hero-3d" aria-hidden="true"></div><span class="orb orb-a" aria-hidden="true"></span><span class="orb orb-b" aria-hidden="true"></span><div class="hero-shade"></div><span class="art-coordinate top">APEX / AT — 01</span><span class="art-coordinate bottom">STRUCTURE. PRECISION. POSSIBILITY.</span><span class="art-cross cross-one">+</span><span class="art-cross cross-two">+</span></div>
     </div>
     <div class="hero-bottom"><span><Icon name="Code2" /> From architecture to interface.</span><a href="#work">Selected work <Icon name="ArrowDown" /></a></div>
   </section>
@@ -40,3 +40,5 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
   <ContactPanel />
 </Layout>
+
+<script>import '../scripts/hero3d';</script>
