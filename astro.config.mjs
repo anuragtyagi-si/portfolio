@@ -2,10 +2,12 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-// SITE_URL / BASE_PATH exist only so the Pages workflow can keep serving github.io/portfolio/ until DNS for the custom domain is live.
+// Custom domain anuragtyagi.tech is live (DNS -> GitHub Pages), so the site
+// builds for the domain root. The old SITE_URL/BASE_PATH workflow env that
+// kept github.io/portfolio/ working is intentionally no longer honoured.
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://anuragtyagi.tech',
-  base: process.env.BASE_PATH || '/',
+  site: 'https://anuragtyagi.tech',
+  base: '/',
   output: 'static',
   trailingSlash: 'always',
   build: { inlineStylesheets: 'never' },
