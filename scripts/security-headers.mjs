@@ -8,7 +8,7 @@ async function htmlFiles(dir) {
   return groups.flat();
 }
 const allHashes = new Set();
-const policy = hashes => `default-src 'self'; script-src 'self' ${[...hashes].join(' ')}; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests`;
+const policy = hashes => `default-src 'self'; script-src 'self' ${[...hashes].join(' ')} https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests`;
 for (const file of await htmlFiles('dist')) {
   let html = await readFile(file, 'utf8');
   const hashes = new Set();
