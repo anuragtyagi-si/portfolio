@@ -917,6 +917,19 @@ html{scrollbar-color:#0b6b4f #f3efe4}
         Download Resume
       </a>
     </div>
+    <div class="icon-lab reveal">
+      <p>SVG Icon Lab — click each icon</p>
+      <div class="icon-row">
+        <a class="ai-btn ai-dl" href="/anurag-tyagi-resume-2026.pdf" download aria-label="Download resume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="arr"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/></g><path class="chk" d="m6.5 13 4 4 7-8"/><path d="M4 21h16"/></svg><span class="lbl">Download</span></a>
+        <a class="ai-btn ai-inf" href="https://anuragtyagi-si.github.io/infloops-studio/" target="_blank" rel="noopener" aria-label="Visit infloops.studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"/></svg><span class="lbl">infloops</span></a>
+        <button class="ai-btn ai-spark" type="button" aria-label="Sparkle"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="core" d="M12 3l1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8Z"/><g class="ray" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></g></svg><span class="lbl">Sparkle</span></button>
+        <a class="ai-btn ai-ext" href="/buildbold-labs/" aria-label="Visit BuildBold.Labs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><g class="arr"><path d="M20 4 11 13"/></g><path d="M19 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/></svg><span class="lbl">Labs</span></a>
+        <a class="ai-btn ai-pencil" href="https://mail.google.com/mail/?view=cm&fs=1&to=si.anuragtyagi@gmail.com" target="_blank" rel="noopener" aria-label="Write an email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L8 20l-5 1 1-5Z"/><path class="line" d="M3 22h13"/></svg><span class="lbl">Write</span></a>
+        <button class="ai-btn ai-play" type="button" aria-pressed="false" aria-label="Play pause toggle"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="tri" d="M8 5v14l11-7Z"/><rect class="bar" x="6" y="5" width="4" height="14" rx="1"/><rect class="bar" x="14" y="5" width="4" height="14" rx="1"/></svg><span class="lbl">Play</span></button>
+        <button class="ai-btn ai-star" type="button" aria-label="Star"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7l-5.4 2.9 1.1-6L3.2 9.4l6.1-.8Z"/></svg><span class="lbl">Star</span></button>
+        <button class="ai-btn ai-copy" type="button" data-copy="si.anuragtyagi@gmail.com" aria-label="Copy email address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="docs"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></g><path class="chk" d="m8 13 3.5 3.5L18 10"/></svg><span class="lbl">Copy email</span></button>
+      </div>
+    </div>
   </div>
 </section>
 </main>
@@ -1528,6 +1541,60 @@ if(lt&&!lt.dataset.split){lt.dataset.split=1;
  parts.forEach(function(p){for(var i=0;i<p[0].length;i++){var s=document.createElement('span');s.className='lt-ch '+p[1];s.textContent=p[0][i]===' '?'\u00a0':p[0][i];lt.appendChild(s)}});
 }
 })();
+</script>
+
+<style id="svg-icon-lab">
+.icon-lab{margin-top:2.6rem}
+.icon-lab p{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:1rem}
+.icon-row{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem}
+.ai-btn{width:58px;height:58px;display:grid;place-items:center;border-radius:16px;border:2px solid rgba(243,239,228,.35);background:rgba(243,239,228,.06);color:var(--paper);cursor:pointer;text-decoration:none;transition:transform .35s cubic-bezier(.34,1.56,.64,1),border-color .25s,background .25s}
+.ai-btn:hover,.ai-btn:focus-visible{transform:translateY(-4px) rotate(-2deg);border-color:var(--gold);background:rgba(201,162,39,.14);outline:none}
+.ai-btn:active{transform:translateY(1px) scale(.94)}
+.ai-btn svg{width:27px;height:27px;overflow:visible}
+.ai-btn .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* download bounce + check morph */
+.ai-dl .arr{transition:transform .3s}.ai-dl:hover .arr{animation:aiBounce .7s cubic-bezier(.34,1.56,.64,1)}
+.ai-dl .chk{stroke-dasharray:14;stroke-dashoffset:14;opacity:0}
+.ai-dl.played .arr{opacity:0}.ai-dl.played .chk{opacity:1;animation:aiDraw .5s .1s forwards}
+@keyframes aiBounce{0%,100%{transform:translateY(0)}40%{transform:translateY(3px)}70%{transform:translateY(-2px)}}
+@keyframes aiDraw{to{stroke-dashoffset:0}}
+/* infinity draw */
+.ai-inf path{stroke-dasharray:64;stroke-dashoffset:0}
+.ai-inf:hover path,.ai-inf.played path{animation:aiInf 1.2s ease}
+@keyframes aiInf{from{stroke-dashoffset:64}to{stroke-dashoffset:0}}
+/* sparkle burst */
+.ai-spark .core{transform-origin:center;transition:transform .3s}
+.ai-spark:hover .core{transform:scale(1.25) rotate(20deg)}
+.ai-spark .ray{opacity:0;transform-origin:center}
+.ai-spark.played .ray{animation:aiRay .6s ease-out}
+@keyframes aiRay{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.5)}}
+/* external arrow */
+.ai-ext .arr{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.ai-ext:hover .arr{transform:translate(2.5px,-2.5px)}
+/* pencil draw */
+.ai-pencil .line{stroke-dasharray:16;stroke-dashoffset:16}
+.ai-pencil:hover .line,.ai-pencil.played .line{animation:aiDraw .6s forwards}
+.ai-pencil:hover svg{animation:aiWig .5s}
+@keyframes aiWig{25%{transform:rotate(-6deg)}75%{transform:rotate(5deg)}}
+/* play/pause morph */
+.ai-play .bar{transition:transform .35s cubic-bezier(.34,1.56,.64,1),opacity .2s;transform-origin:center}
+.ai-play .tri{transition:opacity .2s,transform .35s;transform-origin:center}
+.ai-play[aria-pressed="true"] .tri{opacity:0;transform:scale(.5)}
+.ai-play[aria-pressed="false"] .bar{opacity:0;transform:scaleY(.4)}
+/* star pop */
+.ai-star path{transform-origin:center;transition:transform .35s cubic-bezier(.34,1.8,.64,1),fill .25s}
+.ai-star:hover path{transform:scale(1.18) rotate(12deg)}
+.ai-star.played path{fill:var(--gold);animation:aiPop .55s cubic-bezier(.34,1.8,.64,1)}
+@keyframes aiPop{40%{transform:scale(1.45) rotate(24deg)}}
+/* copy check */
+.ai-copy .chk{stroke-dasharray:14;stroke-dashoffset:14;opacity:0}
+.ai-copy.played .docs{opacity:.25}.ai-copy.played .chk{opacity:1;animation:aiDraw .45s forwards}
+.ai-copy:hover .docs{transform:translate(-1px,-1px)}.ai-copy .docs{transition:transform .3s,opacity .3s}
+@media(prefers-reduced-motion:reduce){.ai-btn,.ai-btn *{animation:none!important;transition:none!important}}
+</style>
+
+<script id="svg-icon-lab-js">
+(function(){document.querySelectorAll('.ai-btn').forEach(function(b){b.addEventListener('click',function(){b.classList.remove('played');void b.offsetWidth;b.classList.add('played');if(b.classList.contains('ai-play'))b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');if(b.dataset&&b.dataset.copy&&navigator.clipboard)navigator.clipboard.writeText(b.dataset.copy).catch(function(){});setTimeout(function(){if(!b.classList.contains('ai-star'))b.classList.remove('played')},1600)} )})})();
 </script>
 </body>
 </html>
