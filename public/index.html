@@ -1717,15 +1717,15 @@ if('IntersectionObserver' in window){
 .rate .rate-badge{z-index:2}
 /* no outline/ring per user 18 Dec 2026 */
 .rate-featured::before{display:none!important;content:none!important}
-/* featured: light pastel rainbow-bubblegum glow sweep, runs on its own, no outline */
+/* featured: vibrant cheerful light glow — lime, blue, blossom, merchant yellow, bubblegum; always-on, no outline */
 .rate-featured::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:0;pointer-events:none;
   background:
-    radial-gradient(65% 50% at 15% 8%,rgba(255,182,217,.60),transparent 70%),
-    radial-gradient(60% 50% at 90% 95%,rgba(196,181,253,.52),transparent 70%),
+    radial-gradient(65% 50% at 15% 8%,rgba(255,105,180,.55),transparent 70%),
+    radial-gradient(60% 50% at 90% 95%,rgba(56,189,248,.50),transparent 70%),
     conic-gradient(from var(--angle) at 50% 42%,
-      rgba(255,182,217,.68) 0deg,rgba(255,214,232,.60) 55deg,rgba(255,205,170,.56) 105deg,
-      rgba(253,240,171,.54) 155deg,rgba(167,243,208,.56) 205deg,rgba(165,220,252,.58) 255deg,
-      rgba(196,181,253,.62) 305deg,rgba(255,182,217,.68) 360deg);
+      rgba(255,105,180,.66) 0deg,rgba(255,143,199,.62) 50deg,rgba(255,193,7,.60) 105deg,
+      rgba(245,179,1,.58) 150deg,rgba(163,230,53,.60) 200deg,rgba(132,204,22,.55) 240deg,
+      rgba(56,189,248,.62) 290deg,rgba(125,211,252,.58) 325deg,rgba(255,105,180,.66) 360deg);
   opacity:.92;
   animation:spin-angle 12s linear infinite,rainbow-pulse 5s ease-in-out infinite alternate}
 @keyframes rainbow-pulse{from{opacity:.80}to{opacity:.96}}
