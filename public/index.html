@@ -1709,5 +1709,48 @@ if('IntersectionObserver' in window){
 }else{labels.forEach(run)}
 })();
 </script>
+
+<style id="bubblegum-glow-css">
+/* ===== ambient bubblegum glow 18 Dec 2026: always-on, no hover/touch ===== */
+.rate{isolation:isolate}
+.rate>*:not(.rate-badge){position:relative;z-index:1}
+.rate .rate-badge{z-index:2}
+/* featured: bubblegum border ring (was gold/emerald) */
+@supports (background:conic-gradient(from var(--angle),red,blue)){
+  .rate-featured::before{z-index:0;padding:3px;pointer-events:none;
+    background:conic-gradient(from var(--angle),#ff69b4,#ffb6d9,#ff1493,#ffc7e3,#ff69b4);
+    -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+    mask-composite:exclude;animation:spin-angle 9s linear infinite}
+}
+/* featured: ambient inner glow, runs on its own */
+.rate-featured::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(60% 45% at 18% 12%,rgba(255,182,217,.30),transparent 70%),
+    radial-gradient(55% 45% at 88% 88%,rgba(255,105,180,.24),transparent 70%),
+    conic-gradient(from var(--angle) at 50% 42%,transparent 0deg,rgba(255,105,180,.18) 70deg,rgba(255,199,227,.10) 150deg,transparent 220deg,rgba(255,20,147,.14) 300deg,transparent 360deg);
+  opacity:.55;
+  animation:spin-angle 11s linear infinite,bubblegum-pulse 5s ease-in-out infinite alternate}
+@keyframes bubblegum-pulse{from{opacity:.42}to{opacity:.68}}
+.rate-featured.glow-paused::after,.rate-featured.glow-paused::before{animation-play-state:paused}
+/* other rate cards: faint ambient sheen so no card depends on hover */
+.rate:not(.rate-featured)::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:0;pointer-events:none;
+  background:radial-gradient(55% 40% at 85% 8%,rgba(18,163,122,.14),transparent 70%),
+             radial-gradient(50% 40% at 10% 95%,rgba(199,154,43,.16),transparent 70%);
+  opacity:.6;animation:bubblegum-pulse 7s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){
+  .rate-featured::after,.rate-featured::before,.rate:not(.rate-featured)::after{animation:none}
+  .rate-featured::after{opacity:.6}
+}
+</style>
+<script id="bubblegum-glow-js">
+/* pause ambient glow only while card is off-screen; never needs hover/touch */
+(function(){
+ var card=document.querySelector('.rate-featured');if(!card||!('IntersectionObserver' in window))return;
+ new IntersectionObserver(function(es){es.forEach(function(e){
+   card.classList.toggle('glow-paused',!e.isIntersecting);
+ })},{threshold:.05}).observe(card);
+})();
+</script>
 </body>
 </html>
