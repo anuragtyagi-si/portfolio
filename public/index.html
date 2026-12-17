@@ -1717,18 +1717,18 @@ if('IntersectionObserver' in window){
 .rate .rate-badge{z-index:2}
 /* no outline/ring per user 18 Dec 2026 */
 .rate-featured::before{display:none!important;content:none!important}
-/* featured: big rainbow-bubblegum conic sweep across whole card, runs on its own */
+/* featured: light pastel rainbow-bubblegum glow sweep, runs on its own, no outline */
 .rate-featured::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:0;pointer-events:none;
   background:
-    radial-gradient(65% 50% at 15% 8%,rgba(255,105,180,.62),transparent 70%),
-    radial-gradient(60% 50% at 90% 95%,rgba(155,93,229,.52),transparent 70%),
+    radial-gradient(65% 50% at 15% 8%,rgba(255,182,217,.60),transparent 70%),
+    radial-gradient(60% 50% at 90% 95%,rgba(196,181,253,.52),transparent 70%),
     conic-gradient(from var(--angle) at 50% 42%,
-      rgba(255,105,180,.72) 0deg,rgba(255,20,147,.62) 55deg,rgba(255,140,66,.55) 105deg,
-      rgba(255,217,61,.50) 155deg,rgba(107,203,119,.52) 205deg,rgba(77,150,255,.55) 255deg,
-      rgba(155,93,229,.62) 305deg,rgba(255,105,180,.72) 360deg);
+      rgba(255,182,217,.68) 0deg,rgba(255,214,232,.60) 55deg,rgba(255,205,170,.56) 105deg,
+      rgba(253,240,171,.54) 155deg,rgba(167,243,208,.56) 205deg,rgba(165,220,252,.58) 255deg,
+      rgba(196,181,253,.62) 305deg,rgba(255,182,217,.68) 360deg);
   opacity:.92;
   animation:spin-angle 12s linear infinite,rainbow-pulse 5s ease-in-out infinite alternate}
-@keyframes rainbow-pulse{from{opacity:.82}to{opacity:1}}
+@keyframes rainbow-pulse{from{opacity:.80}to{opacity:.96}}
 .rate-featured.glow-paused::after,.rate-featured.glow-paused::before{animation-play-state:paused}
 /* other rate cards: faint ambient sheen so no card depends on hover */
 .rate:not(.rate-featured)::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:0;pointer-events:none;
