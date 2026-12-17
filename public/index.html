@@ -429,10 +429,7 @@ html{scrollbar-color:#0b6b4f #f3efe4}
         <li><a href="#about">About</a></li>
       </ul>
     </nav>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      <span>Menu</span>
-    </button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span><span class="menu-label" aria-hidden="true"><span class="ml-open">Menu</span><span class="ml-close">Close</span></span></button>
     <div class="nav-cta">
       <a class="btn btn-ghost" href="/anurag-tyagi-resume-2026.pdf" download>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
@@ -1243,7 +1240,7 @@ header{background:rgba(243,239,228,.96);backdrop-filter:blur(18px) saturate(1.2)
 (function(){"use strict";
  var btn=document.querySelector(".menu-btn"),menu=document.getElementById("mobile-menu");
  if(!btn||!menu)return;
- var lbl=btn.querySelector("span");function setBtn(open){btn.setAttribute("aria-expanded",String(open));btn.setAttribute("aria-label",open?"Close menu":"Open menu");if(lbl)lbl.textContent=open?"\u00d7 Close":"Menu";}function close(){menu.hidden=true;setBtn(false);}
+ var lbl=btn.querySelector("span");function setBtn(open){btn.setAttribute("aria-expanded",String(open));btn.setAttribute("aria-label",open?"Close menu":"Open menu");btn.classList.toggle("is-open",open);menu.classList.toggle("is-open",open);}function close(){menu.hidden=true;menu.classList.remove("is-open");setBtn(false);}
  btn.addEventListener("click",function(){
    var open=menu.hidden; menu.hidden=!open;
    setBtn(open);
@@ -1596,5 +1593,34 @@ if(lt&&!lt.dataset.split){lt.dataset.split=1;
 <script id="svg-icon-lab-js">
 (function(){document.querySelectorAll('.ai-btn').forEach(function(b){b.addEventListener('click',function(){b.classList.remove('played');void b.offsetWidth;b.classList.add('played');if(b.classList.contains('ai-play'))b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');if(b.dataset&&b.dataset.copy&&navigator.clipboard)navigator.clipboard.writeText(b.dataset.copy).catch(function(){});setTimeout(function(){if(!b.classList.contains('ai-star'))b.classList.remove('played')},1600)} )})})();
 </script>
+
+<style>
+/* ===== menu button redesign 18 Dec 2026 ===== */
+.menu-btn{gap:.5rem;min-height:44px;min-width:0;padding:.5rem .9rem;font-size:.9rem;line-height:1;
+  box-shadow:3px 3px 0 var(--gold);transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease,background .25s ease;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.menu-btn:active{transform:scale(.93);box-shadow:1px 1px 0 var(--gold)}
+.menu-btn.is-open{background:var(--mint)}
+.menu-icon{position:relative;width:18px;height:14px;flex:none}
+.menu-icon span{position:absolute;left:0;width:100%;height:2.4px;border-radius:99px;background:currentColor;
+  transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .25s ease}
+.menu-icon span:nth-child(1){top:0}.menu-icon span:nth-child(2){top:5.8px}.menu-icon span:nth-child(3){top:11.6px}
+.menu-btn.is-open .menu-icon span:nth-child(1){transform:translateY(5.8px) rotate(45deg)}
+.menu-btn.is-open .menu-icon span:nth-child(2){transform:scaleX(0);opacity:0}
+.menu-btn.is-open .menu-icon span:nth-child(3){transform:translateY(-5.8px) rotate(-45deg)}
+.menu-label{display:grid;overflow:hidden}
+.menu-label>span{grid-area:1/1;transition:transform .4s cubic-bezier(.34,1.56,.64,1),opacity .3s ease}
+.menu-label .ml-close{transform:translateY(120%);opacity:0}
+.menu-btn.is-open .ml-open{transform:translateY(-120%);opacity:0}
+.menu-btn.is-open .ml-close{transform:translateY(0);opacity:1}
+@keyframes menu-item-in{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.mobile-menu.is-open a{animation:menu-item-in .45s cubic-bezier(.22,1,.36,1) both}
+.mobile-menu.is-open a:nth-child(2){animation-delay:.05s}.mobile-menu.is-open a:nth-child(3){animation-delay:.1s}
+.mobile-menu.is-open a:nth-child(4){animation-delay:.15s}.mobile-menu.is-open a:nth-child(5){animation-delay:.2s}
+.mobile-menu.is-open a:nth-child(6){animation-delay:.25s}.mobile-menu.is-open a:nth-child(7){animation-delay:.3s}
+.mobile-menu.is-open a:nth-child(8){animation-delay:.35s}
+@media (prefers-reduced-motion:reduce){.menu-btn,.menu-icon span,.menu-label>span{transition:none}
+  .mobile-menu.is-open a{animation:none}}
+</style>
 </body>
 </html>

@@ -297,7 +297,7 @@ footer p{line-height:1.7;font-weight:600;color:#d9d3c2;max-width:520px;margin-to
     <a href="#loop"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"/></svg>The loop</a>
     <a href="#people"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16.5 15.2c2.6.2 4.4 1.7 5 4.3"/></svg>People</a>
   </div>
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span><span class="menu-label" aria-hidden="true"><span class="ml-open">Menu</span><span class="ml-close">Close</span></span></button>
   <a class="btn nav-hello" href="https://mail.google.com/mail/?view=cm&fs=1&to=si.anuragtyagi@gmail.com&su=BuildBold.Labs%20%E2%80%94%20hello&body=Hi%20Anurag%2C%0A%0AI%27m%20interested%20in%3A%20BuildBold.Labs%20%E2%80%94%20hello.%0A%0AMy%20project%3A%0A-%20What%20I%20need%3A%0A-%20Timeline%3A%0A-%20Budget%20range%3A%0A%0AThanks%21" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>Say hello</a>
 </nav>
 <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile" hidden>
@@ -568,9 +568,9 @@ section[id]{scroll-margin-top:24px}
 (function(){"use strict";
  var btn=document.querySelector(".menu-btn"),menu=document.getElementById("mobile-menu");
  if(!btn||!menu)return;
- function close(){menu.hidden=true;btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");}
+ function close(){menu.hidden=true;btn.classList.remove("is-open");menu.classList.remove("is-open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");}
  btn.addEventListener("click",function(){var open=menu.hidden;menu.hidden=!open;
-   btn.setAttribute("aria-expanded",String(open));btn.setAttribute("aria-label",open?"Close menu":"Open menu");});
+   btn.classList.toggle("is-open",open);menu.classList.toggle("is-open",open);btn.setAttribute("aria-expanded",String(open));btn.setAttribute("aria-label",open?"Close menu":"Open menu");});
  menu.querySelectorAll("a").forEach(function(a){a.addEventListener("click",close);});
  document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
  addEventListener("resize",function(){if(innerWidth>680)close();},{passive:true});
@@ -799,6 +799,35 @@ document.addEventListener('click',function(e){
 .brand-mark,.logo-mark{box-shadow:0 5px 0 rgba(0,0,0,.85),0 7px 0 1.5px var(--yellow,#ffd60a);transform:translateY(-2px);transition:transform .12s cubic-bezier(.34,1.56,.64,1),box-shadow .12s}
 a:hover .brand-mark,a:hover .logo-mark{transform:translateY(-4px) rotate(-3deg)}
 a:active .brand-mark,a:active .logo-mark{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.85)}
+</style>
+
+<style>
+/* ===== menu button redesign 18 Dec 2026 ===== */
+.menu-btn{gap:.5rem;min-height:44px;min-width:0;padding:.5rem .9rem;font-size:.9rem;line-height:1;
+  box-shadow:3px 3px 0 var(--ink);transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease,background .25s ease;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.menu-btn:active{transform:scale(.93);box-shadow:1px 1px 0 var(--ink)}
+.menu-btn.is-open{background:var(--yellow)}
+.menu-icon{position:relative;width:18px;height:14px;flex:none}
+.menu-icon span{position:absolute;left:0;width:100%;height:2.4px;border-radius:99px;background:currentColor;
+  transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .25s ease}
+.menu-icon span:nth-child(1){top:0}.menu-icon span:nth-child(2){top:5.8px}.menu-icon span:nth-child(3){top:11.6px}
+.menu-btn.is-open .menu-icon span:nth-child(1){transform:translateY(5.8px) rotate(45deg)}
+.menu-btn.is-open .menu-icon span:nth-child(2){transform:scaleX(0);opacity:0}
+.menu-btn.is-open .menu-icon span:nth-child(3){transform:translateY(-5.8px) rotate(-45deg)}
+.menu-label{display:grid;overflow:hidden}
+.menu-label>span{grid-area:1/1;transition:transform .4s cubic-bezier(.34,1.56,.64,1),opacity .3s ease}
+.menu-label .ml-close{transform:translateY(120%);opacity:0}
+.menu-btn.is-open .ml-open{transform:translateY(-120%);opacity:0}
+.menu-btn.is-open .ml-close{transform:translateY(0);opacity:1}
+@keyframes menu-item-in{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.mobile-menu.is-open a{animation:menu-item-in .45s cubic-bezier(.22,1,.36,1) both}
+.mobile-menu.is-open a:nth-child(2){animation-delay:.05s}.mobile-menu.is-open a:nth-child(3){animation-delay:.1s}
+.mobile-menu.is-open a:nth-child(4){animation-delay:.15s}.mobile-menu.is-open a:nth-child(5){animation-delay:.2s}
+.mobile-menu.is-open a:nth-child(6){animation-delay:.25s}.mobile-menu.is-open a:nth-child(7){animation-delay:.3s}
+.mobile-menu.is-open a:nth-child(8){animation-delay:.35s}
+@media (prefers-reduced-motion:reduce){.menu-btn,.menu-icon span,.menu-label>span{transition:none}
+  .mobile-menu.is-open a{animation:none}}
 </style>
 </body>
 </html>
