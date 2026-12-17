@@ -275,7 +275,11 @@ header{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--pape
 .rate-featured li svg{color:var(--pine)}
 .rate-badge{position:absolute;top:-1rem;right:1.4rem;background:var(--pine);color:var(--gold-soft);
   font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
-  padding:.45rem .9rem;border-radius:999px;transform:rotate(3deg)}
+  padding:.45rem .9rem;border-radius:999px;transform:rotate(3deg);transform-origin:50% 100%;
+  box-shadow:0 10px 22px -10px rgba(12,23,18,.55);will-change:transform;
+  animation:badge-float 3.2s ease-in-out infinite}
+@keyframes badge-float{0%,100%{transform:rotate(3deg) translateY(0)}30%{transform:rotate(1.2deg) translateY(-5px)}55%{transform:rotate(4.6deg) translateY(-2px)}75%{transform:rotate(2.2deg) translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.rate-badge{animation:none}}
 @supports (background:conic-gradient(from var(--angle),red,blue)){
   .rate-featured::before{content:"";position:absolute;inset:-3px;border-radius:inherit;z-index:-1;
     background:conic-gradient(from var(--angle),var(--gold),var(--emerald-bright),var(--gold-soft),var(--gold));
@@ -1669,7 +1673,7 @@ labels.forEach(function(el){
 function run(el){
  if(el._mistDone)return;el._mistDone=true;
  el.classList.add('mist-live');
- var chars=el._mistChars,n=chars.length,start=Date.now(),DUR=2550;
+ var chars=el._mistChars,n=chars.length,start=Date.now(),DUR=1200;
  function frame(){
   var raw=Math.min(1,(Date.now()-start)/DUR),p=raw*raw*(3-2*raw),resolved=Math.floor(p*n);
   chars.forEach(function(s,i){
@@ -1677,7 +1681,7 @@ function run(el){
    if(c===' '||i<resolved){s.textContent=c;s.classList.add('done')}
    else{s.textContent=GLYPHS[Math.floor(Math.random()*GLYPHS.length)];s.classList.remove('done')}
   });
-  if(raw<1)setTimeout(frame,95);
+  if(raw<1)setTimeout(frame,50);
   else{chars.forEach(function(s){s.textContent=s.dataset.ch;s.classList.add('done')});
    el.classList.remove('mist-live');el.classList.add('mist-settled','in')}
  }
