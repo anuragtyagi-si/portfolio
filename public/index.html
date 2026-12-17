@@ -1084,7 +1084,8 @@ a.btn-light{color:var(--paper)} a.btn-light:hover{color:var(--pine)}
 100%{background-position:100% 70%,0% 90%,70% 0%,30% 10%;box-shadow:inset 0 0 30px rgba(240,171,252,.55),0 0 36px rgba(249,168,212,.4)}}
 @keyframes lensRing{0%{border-color:rgba(96,165,250,.9)}33%{border-color:rgba(236,72,153,.75)}66%{border-color:rgba(167,139,250,.9)}100%{border-color:rgba(217,70,239,.75)}}
 @media(prefers-reduced-motion:reduce){#cursor-lens.lens-on,#cursor-lens.lens-on::before{animation:none}}
-body.has-lens,body.has-lens a,body.has-lens button{cursor:none}
+@media(hover:hover) and (pointer:fine){html.has-lens,html.has-lens body,html.has-lens *,html.has-lens *::before,html.has-lens *::after{cursor:none!important}}
+@media(prefers-reduced-motion:reduce),(hover:none),(pointer:coarse){html.has-lens,html.has-lens *{cursor:auto!important}}
 .marquee-track{animation:none}
 @media(prefers-reduced-motion:reduce){#cursor-lens{display:none}}
 </style>
@@ -1100,9 +1101,9 @@ ready(function(){
  /* ---- zoom-lens cursor (desktop fine pointer) ---- */
  if(fine){
    var lens=document.getElementById("cursor-lens"),lx=innerWidth/2,ly=innerHeight/2,tx=lx,ty=ly;
-   document.body.classList.add("has-lens");
-   addEventListener("pointermove",function(e){tx=e.clientX;ty=e.clientY;lens.style.opacity="1";},{passive:true});
-   document.addEventListener("mouseleave",function(){lens.style.opacity="0";});
+   document.documentElement.classList.add("has-lens");document.body.classList.add("has-lens");
+   addEventListener("pointermove",function(e){tx=e.clientX;ty=e.clientY;lens.style.opacity="1";document.documentElement.classList.add("has-lens");document.body.classList.add("has-lens");},{passive:true});
+   document.addEventListener("mouseleave",function(){lens.style.opacity="0";document.documentElement.classList.remove("has-lens");document.body.classList.remove("has-lens");});
    (function loop(){if(!document.hidden){lx+=(tx-lx)*.2;ly+=(ty-ly)*.2;lens.style.transform="translate3d("+lx+"px,"+ly+"px,0) translate(-50%,-50%)";}requestAnimationFrame(loop);})();
    document.querySelectorAll("a,button,h1,h2,h3,.btn,.rate,.project,.skill-tags li").forEach(function(el){
      el.addEventListener("pointerenter",function(){lens.classList.add("lens-on");});
