@@ -1717,20 +1717,24 @@ if('IntersectionObserver' in window){
 .rate .rate-badge{z-index:2}
 /* no outline/ring per user 18 Dec 2026 */
 .rate-featured::before{display:none!important;content:none!important}
-/* featured: premium cool light glow — designer-bot palette 18 Dec 2026: champagne + ivory-gold anchor the gold card,
-   soft sage + powder blue-grey cool the warmth, blush + lilac-grey whisper accents. Restraint = premium,
-   frozen frame still looks premium, always-on ambient, no outline, no hover/touch. */
+/* featured: CHEERFUL glow with soul — designer-bot redo 18 Dec 2026. User rejected faded premium.
+   Saturated-but-light life: bubblegum pink, coral peach, sunny merchant yellow, fresh mint-lime,
+   sky blue. Rich layered depth + glowing centre, lively slow rotation, gold harmony, no outline. */
 .rate-featured::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:0;pointer-events:none;
   background:
-    radial-gradient(70% 52% at 12% 6%,rgba(232,191,198,.62),transparent 72%),
-    radial-gradient(62% 52% at 92% 96%,rgba(147,180,199,.60),transparent 72%),
+    radial-gradient(58% 42% at 50% 38%,rgba(255,244,190,.85),rgba(255,210,63,.28) 55%,transparent 78%),
+    radial-gradient(72% 55% at 8% 4%,rgba(255,111,181,.78),transparent 70%),
+    radial-gradient(66% 55% at 96% 12%,rgba(79,195,247,.72),transparent 70%),
+    radial-gradient(70% 58% at 92% 98%,rgba(126,224,129,.75),transparent 72%),
+    radial-gradient(64% 52% at 6% 96%,rgba(255,138,92,.74),transparent 70%),
     conic-gradient(from var(--angle) at 50% 42%,
-      rgba(247,231,206,.62) 0deg,rgba(232,191,198,.64) 55deg,rgba(183,168,201,.62) 110deg,
-      rgba(147,180,199,.66) 165deg,rgba(157,184,154,.66) 220deg,rgba(255,248,236,.60) 275deg,
-      rgba(232,213,168,.62) 325deg,rgba(247,231,206,.62) 360deg);
-  opacity:.88;
-  animation:spin-angle 16s linear infinite,rainbow-pulse 6s ease-in-out infinite alternate}
-@keyframes rainbow-pulse{from{opacity:.78}to{opacity:.92}}
+      rgba(255,111,181,.66) 0deg,rgba(255,138,92,.64) 52deg,rgba(255,210,63,.68) 108deg,
+      rgba(168,224,99,.64) 162deg,rgba(94,234,190,.60) 205deg,rgba(79,195,247,.66) 258deg,
+      rgba(167,139,250,.58) 308deg,rgba(255,111,181,.66) 360deg);
+  opacity:.92;
+  animation:spin-angle 11s linear infinite,rainbow-pulse 4.5s ease-in-out infinite alternate}
+.rate-featured .rate-badge{box-shadow:0 10px 28px rgba(255,111,181,.45)}
+@keyframes rainbow-pulse{from{opacity:.88}to{opacity:1}}
 .rate-featured.glow-paused::after,.rate-featured.glow-paused::before{animation-play-state:paused}
 /* other rate cards: faint ambient sheen so no card depends on hover */
 .rate:not(.rate-featured)::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:0;pointer-events:none;
