@@ -635,7 +635,7 @@ section{content-visibility:visible!important;contain-intrinsic-size:none!importa
 .labs-cursor,.labs-cursor-dot{position:fixed;left:0;top:0;pointer-events:none;z-index:9997;border-radius:50%;display:none}
 .labs-cursor{width:36px;height:36px;border:2.5px solid #111;background:rgba(255,213,0,.14);transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s,border-color .25s;align-items:center;justify-content:center}
 .labs-cursor span{font:900 12px/1 monospace;letter-spacing:.08em;color:#111;text-shadow:0 1px 0 rgba(255,255,255,.65);opacity:0;transition:opacity .2s}
-.labs-cursor.is-hover{width:68px;height:68px;background:rgba(255,93,143,.42);border-color:#ff5d00}
+.labs-cursor.is-hover{width:68px;height:68px;background:rgba(255,93,143,.18);border-color:#ff5d00}
 .labs-cursor.is-hover span{opacity:1}
 .labs-cursor.is-press{width:28px;height:28px;background:rgba(255,213,0,.65)}
 .labs-cursor-dot{width:7px;height:7px;background:#ff5d00;transform:translate(-50%,-50%)}
@@ -665,14 +665,14 @@ document.documentElement.addEventListener('mouseleave',function(){document.docum
 </script>
 
 <style id="whimsy-click-css">
-.whim-p{position:fixed;z-index:2147483000;pointer-events:none;font-weight:900;line-height:1;text-align:center;transform:translate(-50%,-50%);animation:whim-burst 850ms cubic-bezier(.22,1,.36,1) forwards}
-@keyframes whim-burst{0%{transform:translate(-50%,-50%) translate(0,0) scale(1) rotate(0deg);opacity:1}55%{opacity:1}100%{transform:translate(-50%,-50%) translate(var(--dx),var(--dy)) scale(.65) rotate(170deg);opacity:.6}}
-.whim-ring{position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none;border-radius:50%;border:4px solid currentColor;will-change:transform,opacity}
+.whim-p{position:fixed;z-index:2147483647;pointer-events:none;font-weight:900;line-height:1;text-align:center;text-shadow:0 0 3px #fff,0 0 3px #fff,1px 1px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff;transform:translate(-50%,-50%);animation:whim-burst 1200ms cubic-bezier(.22,1,.36,1) forwards}
+@keyframes whim-burst{0%{transform:translate(-50%,-50%) translate(var(--sx,0px),var(--sy,0px)) scale(1.15) rotate(0deg);opacity:1}70%{opacity:1}100%{transform:translate(-50%,-50%) translate(var(--dx),var(--dy)) scale(.9) rotate(170deg);opacity:0}}
+.whim-ring{position:fixed;left:0;top:0;z-index:2147483646;pointer-events:none;border-radius:50%;border:4px solid currentColor;will-change:transform,opacity}
 @media(prefers-reduced-motion:reduce){.whim-p,.whim-ring{display:none!important}}
 </style>
 <script id="whimsy-click-js">
 (function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var COLORS=['#ff5d00','#ffd500','#ff5d8f','#111111','#22c55e'];
+var COLORS=['#ff5d00','#ffd500','#ff2e88','#8338ec','#00bbf9','#06d6a0'];
 document.addEventListener('pointerdown',function(e){
  var t=e.target&&e.target.closest?e.target.closest('a,button,[role="button"],.card,.rate-card,.project-card,.chip,.sticker,.art-chip'):null;
  if(!t)return;
@@ -687,15 +687,15 @@ document.addEventListener('pointerdown',function(e){
  ],{duration:800,easing:'cubic-bezier(.22,1,.36,1)'}).onfinish=function(){ring.remove()};
  for(var i=0;i<16;i++){
   var s=document.createElement('span');var star=i%2===0;
-  var sz=star?20+Math.random()*2:16;
+  var sz=24+Math.random()*6;
   var col=COLORS[i%COLORS.length];
-  var a=(i/16)*Math.PI*2+Math.random()*.35,d=70+Math.random()*50;
+  var a=(i/16)*Math.PI*2+Math.random()*.35,d=110+Math.random()*60;
   s.className='whim-p';
   if(star)s.textContent='\u2605';
-  s.style.cssText='left:'+e.clientX+'px;top:'+e.clientY+'px;width:'+sz+'px;height:'+sz+'px;font-size:'+sz+'px;color:'+col+';background:'+(star?'transparent':col)+';border-radius:'+(star?'0':'50%')+';opacity:1;--dx:'+(Math.cos(a)*d).toFixed(1)+'px;--dy:'+(Math.sin(a)*d-16).toFixed(1)+'px';
+  s.style.cssText='left:'+e.clientX+'px;top:'+e.clientY+'px;width:'+sz+'px;height:'+sz+'px;font-size:'+sz+'px;color:'+col+';background:'+(star?'transparent':col)+';border-radius:'+(star?'0':'50%')+';box-shadow:'+(star?'none':'0 0 0 2px #fff')+';opacity:1;--sx:'+(Math.cos(a)*30).toFixed(1)+'px;--sy:'+(Math.sin(a)*30).toFixed(1)+'px;--dx:'+(Math.cos(a)*d).toFixed(1)+'px;--dy:'+(Math.sin(a)*d-16).toFixed(1)+'px';
   document.body.appendChild(s);
   s.addEventListener('animationend',function(){this.remove()});
-  setTimeout(function(el){el.remove()},1100,s);
+  setTimeout(function(el){el.remove()},1450,s);
  }
 },{passive:true});})();
 </script>
