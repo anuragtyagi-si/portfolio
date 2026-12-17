@@ -66,7 +66,7 @@
   --pad:clamp(20px,5vw,56px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{overflow-x:clip;scroll-behavior:smooth}
+html{overflow-x:clip;scroll-behavior:auto}
 html.lenis-on{scroll-behavior:auto}
 body{
   overflow-x:clip;background:var(--cream);color:var(--ink);
@@ -455,8 +455,6 @@ footer p{line-height:1.7;font-weight:600;color:#d9d3c2;max-width:520px;margin-to
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
 <script>
 /* Motion layer — progressive enhancement only.
    Content is fully visible with JS off, if a CDN fails, or with reduced motion. */
@@ -469,20 +467,10 @@ footer p{line-height:1.7;font-weight:600;color:#d9d3c2;max-width:520px;margin-to
     if (!window.gsap) return; /* CDN failed: page stays static and readable */
     var gsap = window.gsap;
     var hasST = !!window.ScrollTrigger;
-    var hasSplit = !!window.SplitText;
     if (hasST) gsap.registerPlugin(window.ScrollTrigger);
-    if (hasSplit) gsap.registerPlugin(window.SplitText);
 
-    /* ---- Lenis smooth scroll, wired into ScrollTrigger ---- */
+    /* native scroll only: no Lenis (lerp felt unresponsive) */
     var lenis = null;
-    var saveData = navigator.connection && navigator.connection.saveData;
-    if (false && window.Lenis && hasST && window.matchMedia("(pointer: fine)").matches && !saveData) {
-      lenis = new window.Lenis({ lerp: 0.09, wheelMultiplier: 0.95, syncTouch: false });
-      document.documentElement.classList.add("lenis-on");
-      lenis.on("scroll", window.ScrollTrigger.update);
-      gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
-      
-    }
 
     /* ---- anchor links: Lenis-aware, keyboard focus follows ---- */
     document.querySelectorAll('a[href^="#"]').forEach(function (a) {
@@ -500,21 +488,11 @@ footer p{line-height:1.7;font-weight:600;color:#d9d3c2;max-width:520px;margin-to
       });
     });
 
-    /* ---- hero: SplitText char cascade (falls back to line rise) ---- */
-    var lines = gsap.utils.toArray("#hero-title .h-line");
-    if (hasSplit) {
-      var split = new window.SplitText(lines, { type: "chars", charsClass: "h-char" });
-      gsap.from(split.chars, {
-        yPercent: 115, rotate: 4, opacity: 0, duration: 0.95,
-        ease: "expo.out", stagger: 0.028, delay: 0.08,
-        clearProps: "transform,opacity"
-      });
-    } else {
-      gsap.from(lines, {
-        y: 70, opacity: 0, duration: 0.9, ease: "expo.out",
-        stagger: 0.1, delay: 0.08, clearProps: "transform,opacity"
-      });
-    }
+    /* ---- hero: line rise (no SplitText: char layers cost raster) ---- */
+    gsap.from(lines, {
+      y: 70, opacity: 0, duration: 0.9, ease: "expo.out",
+      stagger: 0.1, delay: 0.08, clearProps: "transform,opacity"
+    });
     gsap.from(".hero .reveal", {
       y: 34, opacity: 0, duration: 0.85, ease: "power3.out",
       stagger: 0.11, delay: 0.45, clearProps: "transform,opacity"
@@ -536,43 +514,11 @@ footer p{line-height:1.7;font-weight:600;color:#d9d3c2;max-width:520px;margin-to
       }
     });
 
-    /* ---- giant CTA headline settles in with scroll ---- */
-    gsap.fromTo(".giant h2", { scale: 0.94, y: 40 }, {
-      scale: 1, y: 0, ease: "none",
-      scrollTrigger: { trigger: ".giant", start: "top 92%", end: "top 38%", scrub: 0.6 }
-    });
+    /* giant CTA: once-only reveal, no scrub (scrub = per-frame work) */
+    gsap.from(".giant h2", { y: 40, opacity: 0, duration: 0.8, ease: "power3.out",
+      clearProps: "transform,opacity",
+      scrollTrigger: { trigger: ".giant", start: "top 88%", once: true } });
 
-    /* ---- progress bar fallback where scroll-driven CSS is unsupported ---- */
-    var supportsScrollTimeline = window.CSS && CSS.supports &&
-      CSS.supports("animation-timeline: scroll()");
-    if (!supportsScrollTimeline) {
-      gsap.to(".progress", {
-        scaleX: 1, ease: "none",
-        scrollTrigger: { start: 0, end: "max", scrub: 0.3 }
-      });
-    }
-
-    /* ---- magnetic buttons (fine pointers only) ---- */
-    if (window.matchMedia("(pointer: fine)").matches) {
-      document.querySelectorAll(".magnetic").forEach(function (btn) {
-        var xTo = gsap.quickTo(btn, "x", { duration: 0.35, ease: "power3.out" });
-        var yTo = gsap.quickTo(btn, "y", { duration: 0.35, ease: "power3.out" });
-        btn.addEventListener("pointermove", function (e) {
-          var r = btn.getBoundingClientRect();
-          xTo((e.clientX - r.left - r.width / 2) * 0.18);
-          yTo((e.clientY - r.top - r.height / 2) * 0.28);
-        });
-        btn.addEventListener("pointerleave", function () { xTo(0); yTo(0); });
-      });
-    }
-
-    /* ---- sticker idle float (rotation from CSS is preserved by GSAP) ---- */
-    /* sticker float removed for perf */
-
-    window.addEventListener("load", function () { window.ScrollTrigger.refresh(); });
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(function () { window.ScrollTrigger.refresh(); });
-    }
   }
 
   if (document.readyState === "loading") {
@@ -636,33 +582,18 @@ section{content-visibility:auto;contain-intrinsic-size:auto 600px}
 .block,.h-node{transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .3s ease}
 @media(prefers-reduced-motion:reduce){.hero-ring,.marquee .track{animation:none!important}}
 </style>
-<script>
-(function(){
- /* pause infinite animations off-screen */
- var io=new IntersectionObserver(function(es){es.forEach(function(e){
-   e.target.classList.toggle('paused-anim',!e.isIntersecting);});},{rootMargin:'80px'});
- document.querySelectorAll('.marquee,.hero').forEach(function(el){io.observe(el);});
- /* restore GSAP lag smoothing (was 0 = jumpy under load) + stop infinite sticker tweens off-screen */
- var tries=0;(function wait(){
-   if(window.gsap){window.gsap.ticker.lagSmoothing(500,33);
-     if(window.ScrollTrigger){window.ScrollTrigger.create({trigger:'.hero',start:'top bottom',end:'bottom top',
-       onToggle:function(self){if(!self.isActive)window.gsap.globalTimeline.getChildren().forEach(function(t){if(t.repeat&&t.repeat()===-1)t.pause();});
-         else window.gsap.globalTimeline.getChildren().forEach(function(t){if(t.repeat&&t.repeat()===-1)t.resume();});}});}
-   } else if(tries++<40)setTimeout(wait,200);
- })();
-})();
-</script>
 <style>.sticker{transition:transform .4s cubic-bezier(.34,1.8,.4,1)}.sticker:hover{transform:rotate(-4deg) scale(1.06)!important}@media(prefers-reduced-motion:reduce){.sticker{transition:none}}</style>
 <style>
-/* deep perf pass 2026-12-17 night: native scroll, no infinite repaint */
+/* debugging pass 2026-12-17 night: root-cause removal, native scroll */
+section{content-visibility:visible!important;contain-intrinsic-size:none!important}
 .hero-ring{animation:none!important;will-change:auto!important}
-.marquee .track{animation-duration:38s}
-.progress{animation:none!important}
+.progress{display:none!important}
 .house-star{animation:none!important}
-*{scroll-behavior:auto}
-.btn{transition:transform .35s cubic-bezier(.34,1.8,.4,1),box-shadow .25s ease}
+.btn,.block,.h-node{will-change:auto!important;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
 .btn:hover{transform:translate(-2px,-3px) rotate(-.6deg) scale(1.02)}
 .btn:active{transform:scale(.96)}
+.marquee{contain:layout paint}
+.marquee .track{animation-duration:38s;will-change:transform;transform:translate3d(0,0,0)}
 .sticker{transition:transform .45s cubic-bezier(.34,1.9,.4,1)}
 .sticker:hover{transform:rotate(-6deg) scale(1.08)!important}
 @media(prefers-reduced-motion:reduce){.marquee .track{animation:none}}
