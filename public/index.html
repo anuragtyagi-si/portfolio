@@ -959,7 +959,7 @@ html{scrollbar-color:#0b6b4f #f3efe4}
     var saveData = navigator.connection && navigator.connection.saveData;
     var finePointer = window.matchMedia("(pointer: fine)").matches;
     if (window.Lenis && finePointer && !saveData) {
-      lenis = new window.Lenis({ lerp: 0.09, wheelMultiplier: 0.95, smoothWheel: true, syncTouch: false });
+      lenis = window.__lenis = new window.Lenis({ lerp: 0.09, wheelMultiplier: 0.95, smoothWheel: true, syncTouch: false });
       if (hasST) lenis.on("scroll", window.ScrollTrigger.update);
       gsap.ticker.add(function(time){ lenis.raf(time * 1000); });
       gsap.ticker.lagSmoothing(0);
@@ -1354,7 +1354,54 @@ document.addEventListener('click',function(e){
 .to-top:hover{transform:translateY(-3px) rotate(-6deg)}
 @media(prefers-reduced-motion:reduce){.to-top{transition:none}}
 </style>
-<button class="to-top" aria-label="Back to top" title="Back to top">\u2191</button>
+<button class="to-top" aria-label="Back to top" title="Back to top">↑</button>
 <script>(function(){var b=document.querySelector('.to-top');addEventListener('scroll',function(){b.classList.toggle('show',scrollY>700)},{passive:true});b.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'})});})();</script>
+
+<style>
+/* whimsical visible pass + back-to-top fix 2026-12-17 night */
+.to-top{z-index:999!important;pointer-events:none}
+.to-top.show{pointer-events:auto!important}
+.sticker{transition:transform .45s cubic-bezier(.34,1.9,.4,1)}
+.sticker:hover{transform:rotate(-7deg) scale(1.09)!important}
+.btn,.btn-solid{transition:transform .4s cubic-bezier(.34,1.8,.4,1),box-shadow .3s ease}
+.btn:hover,.btn-solid:hover{transform:translateY(-3px) rotate(-.6deg) scale(1.03)}
+.btn:active,.btn-solid:active{transform:scale(.96)}
+.marquee-track span{display:inline-block;animation:bob 2.2s ease-in-out infinite alternate}
+.marquee-track span:nth-child(odd){animation-delay:.5s}
+@keyframes bob{from{transform:translateY(0) rotate(-.5deg)}to{transform:translateY(-5px) rotate(.5deg)}}
+h2{position:relative}
+.sparkle{font-size:22px!important}
+footer .giant-word,footer h2{transition:letter-spacing .5s cubic-bezier(.34,1.6,.4,1)}
+footer:hover h2{letter-spacing:.02em}
+@media(prefers-reduced-motion:reduce){.marquee-track span{animation:none}.sticker,.btn{transition:none}}
+</style>
+<script>
+/* back-to-top fix: Lenis-aware, rAF-throttled, always clickable when shown */
+(function(){var b=document.querySelector('.to-top');if(!b)return;
+ var tick=false;
+ function upd(){b.classList.toggle('show',(window.scrollY||0)>600);tick=false;}
+ addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});upd();
+ b.addEventListener('click',function(){
+   if(window.__lenis&&window.__lenis.scrollTo){window.__lenis.scrollTo(0,{duration:1.1});}
+   else{window.scrollTo({top:0,behavior:'smooth'});}
+ });})();
+/* whimsical: magnetic spring buttons + card shine tilt (desktop) */
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ if(matchMedia('(pointer:fine)').matches){
+  document.querySelectorAll('.btn,.btn-solid').forEach(function(el){
+   el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();
+    el.style.transform='translate('+((e.clientX-r.left-r.width/2)*.14)+'px,'+((e.clientY-r.top-r.height/2)*.22-3)+'px) scale(1.03)';});
+   el.addEventListener('pointerleave',function(){el.style.transform='';});
+  });
+ }
+ /* bigger sparkle burst on CTA */
+ document.addEventListener('click',function(e){
+  var t=e.target.closest&&e.target.closest('.btn,.btn-solid');if(!t)return;
+  for(var i=0;i<7;i++){var sp=document.createElement('span');sp.className='sparkle';sp.textContent='\u2726';
+   sp.style.left=(e.clientX+(i-3)*18)+'px';sp.style.top=(e.clientY-6)+'px';sp.style.animationDelay=(i*45)+'ms';
+   document.body.appendChild(sp);setTimeout(function(x){x.remove()},1000,sp);}
+ });
+})();
+</script>
 </body>
 </html>
