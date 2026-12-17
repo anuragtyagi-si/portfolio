@@ -741,5 +741,12 @@ document.addEventListener('click',function(e){
  else if(a.tagName==='BUTTON')track('button_click',{label:label});
 },{passive:true});})();
 </script>
+
+<style id="gc-redesign">
+.marquee .track i{font-style:normal}
+.brand-mark,.logo-mark{box-shadow:0 5px 0 rgba(0,0,0,.85),0 7px 0 1.5px var(--yellow,#ffd60a);transform:translateY(-2px);transition:transform .12s cubic-bezier(.34,1.56,.64,1),box-shadow .12s}
+a:hover .brand-mark,a:hover .logo-mark{transform:translateY(-4px) rotate(-3deg)}
+a:active .brand-mark,a:active .logo-mark{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.85)}
+</style>
 </body>
 </html>

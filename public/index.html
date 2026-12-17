@@ -530,12 +530,7 @@ html{scrollbar-color:#0b6b4f #f3efe4}
   </div>
 </section>
 
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <span>Websites That Ship <i>&#10022;</i> React <i>&#10022;</i> Next.js <i>&#10022;</i> Design <i>&#10022;</i> Cloud <i>&#10022;</i> DevOps <i>&#10022;</i> AI Workflows <i>&#10022;</i></span>
-    <span>Websites That Ship <i>&#10022;</i> React <i>&#10022;</i> Next.js <i>&#10022;</i> Design <i>&#10022;</i> Cloud <i>&#10022;</i> DevOps <i>&#10022;</i> AI Workflows <i>&#10022;</i></span>
-  </div>
-</div>
+<div class="marquee-wrap"><div class="marquee" aria-hidden="true"><div class="marquee-track"><span class="">Websites That Ship <i>&#10022;</i></span><span class="w-outline">React <i>&#10022;</i></span><span class="">Next.js <i>&#10022;</i></span><span class="w-outline">Design <i>&#10022;</i></span><span class="">Cloud <i>&#10022;</i></span><span class="w-outline">DevOps <i>&#10022;</i></span><span class="">AI Workflows <i>&#10022;</i></span><span class="">Websites That Ship <i>&#10022;</i></span><span class="w-outline">React <i>&#10022;</i></span><span class="">Next.js <i>&#10022;</i></span><span class="w-outline">Design <i>&#10022;</i></span><span class="">Cloud <i>&#10022;</i></span><span class="w-outline">DevOps <i>&#10022;</i></span><span class="">AI Workflows <i>&#10022;</i></span></div></div><div class="marquee-2" aria-hidden="true"><div class="marquee-track"><span class="">AI Workflows <i>&#10022;</i></span><span class="w-outline">DevOps <i>&#10022;</i></span><span class="">Cloud <i>&#10022;</i></span><span class="w-outline">Design <i>&#10022;</i></span><span class="">Next.js <i>&#10022;</i></span><span class="w-outline">React <i>&#10022;</i></span><span class="">Websites That Ship <i>&#10022;</i></span><span class="">AI Workflows <i>&#10022;</i></span><span class="w-outline">DevOps <i>&#10022;</i></span><span class="">Cloud <i>&#10022;</i></span><span class="w-outline">Design <i>&#10022;</i></span><span class="">Next.js <i>&#10022;</i></span><span class="w-outline">React <i>&#10022;</i></span><span class="">Websites That Ship <i>&#10022;</i></span></div></div></div>
 
 <!-- ================= FEATURED WORK ================= -->
 <section class="work" id="work">
@@ -777,7 +772,7 @@ html{scrollbar-color:#0b6b4f #f3efe4}
 <!-- ================= SKILLS ================= -->
 <section class="skills" id="skills">
   <div class="wrap">
-    <p class="kinetic reveal" aria-hidden="true">Design <span class="k-gold">&#10022;</span> <span class="k-outline">Build</span> <span class="k-gold">&#10022;</span> Ship</p>
+    <p class="kinetic reveal" aria-hidden="true"><span class="kw">Design</span> <span class="k-gold">&#10022;</span> <span class="kw k-outline">Build</span> <span class="k-gold">&#10022;</span> <span class="kw">Ship</span></p>
     <div class="sec-head reveal">
       <div>
         <p class="label">( Skills &amp; Expertise )</p>
@@ -1433,6 +1428,106 @@ document.addEventListener('click',function(e){
  else if(/^https?:\/\//.test(href)&&href.indexOf(location.host)===-1)track('outbound_click',{label:label,href:href});
  else if(a.tagName==='BUTTON')track('button_click',{label:label});
 },{passive:true});})();
+</script>
+
+<style id="gc-redesign">
+/* ===== GC-inspired redesign 17Dec: keycap logo, dual marquee, kinetic, talk ===== */
+.brand-mark{position:relative;border-radius:.65rem;background:linear-gradient(160deg,#123b2e,#081f18);color:var(--gold);
+ box-shadow:0 5px 0 #04120d,0 7px 0 1.5px var(--gold),0 12px 18px -8px rgba(8,31,24,.55),inset 0 1.5px 0 rgba(255,255,255,.28),inset 0 -3px 6px rgba(0,0,0,.45);
+ transform:translateY(-2px);transition:transform .12s cubic-bezier(.34,1.56,.64,1),box-shadow .12s}
+.brand:hover .brand-mark{transform:translateY(-4px) rotate(-3deg);box-shadow:0 8px 0 #04120d,0 10px 0 1.5px var(--gold),0 18px 24px -10px rgba(8,31,24,.6),inset 0 1.5px 0 rgba(255,255,255,.35),inset 0 -3px 6px rgba(0,0,0,.45)}
+.brand:active .brand-mark,.brand.key-pressed .brand-mark{transform:translateY(3px) rotate(0);box-shadow:0 1px 0 #04120d,0 2px 0 1.5px var(--gold),0 4px 8px -4px rgba(8,31,24,.5),inset 0 1px 0 rgba(255,255,255,.15),inset 0 -1px 3px rgba(0,0,0,.5)}
+.brand-mark::after{content:"esc";position:absolute;top:2px;left:5px;font-family:var(--mono);font-size:.42rem;letter-spacing:.08em;color:rgba(243,239,228,.55);text-transform:lowercase}
+.key-spark{position:fixed;z-index:2147483646;pointer-events:none;color:var(--gold);font-weight:900;text-shadow:0 0 8px rgba(201,162,39,.9);animation:key-spark .7s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes key-spark{0%{transform:translate(-50%,-50%) scale(.4) rotate(0);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.15) rotate(160deg);opacity:0}}
+/* dual marquee */
+.marquee-wrap{margin-block:1.4rem;transform:rotate(-1.1deg) scale(1.02)}
+.marquee{transform:none;margin-block:0}
+.marquee-2{background:var(--paper);color:var(--pine);border-block:2px solid var(--pine);overflow:hidden;padding:.55rem 0}
+.marquee-2 .marquee-track{animation:marquee-move-r 30s linear infinite}
+@keyframes marquee-move-r{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.marquee-2 span{font-size:clamp(1rem,2.2vw,1.45rem)}
+.marquee .w-outline{color:transparent;-webkit-text-stroke:1.5px var(--paper)}
+.marquee-2 .w-outline{color:transparent;-webkit-text-stroke:1.5px var(--emerald)}
+.marquee i,.marquee-2 i{display:inline-block;animation:star-spin 3.2s linear infinite}
+@keyframes star-spin{to{transform:rotate(360deg)}}
+.marquee-track span{animation:none}
+/* kinetic DESIGN BUILD SHIP */
+.kinetic{overflow:hidden;padding-block:.4rem}
+.kinetic .kw{display:inline-block;will-change:transform}
+.kinetic .k-gold{display:inline-block;will-change:transform}
+.kinetic .k-outline{transition:color .5s}
+.kinetic.lit .k-outline{color:var(--emerald)}
+/* LET'S TALK */
+.lets-talk a .lt-ch{display:inline-block;will-change:transform;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.lets-talk a:hover .lt-ch{transform:translateY(-.06em) rotate(-2deg)}
+.lets-talk a:hover .lt-ch:nth-child(even){transform:translateY(.04em) rotate(2deg)}
+/* labels hand underline */
+.label{position:relative;display:inline-block}
+.label::after{content:"";position:absolute;left:0;bottom:-6px;height:3px;width:100%;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--emerald));transform:scaleX(0);transform-origin:0 50%;transition:transform .8s cubic-bezier(.22,1,.36,1) .15s}
+.reveal.in .label::after,.label.in::after{transform:scaleX(1)}
+@media(max-width:560px){.nav-cta{display:none}.brand{font-size:.95rem}}
+@media(prefers-reduced-motion:reduce){.marquee i,.marquee-2 i{animation:none}.brand-mark{transition:none}}
+</style>
+
+<script id="gc-redesign-js">
+(function(){
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* --- keyboard key click sound + sparkle --- */
+var brand=document.querySelector('.brand');
+var actx=null;
+function keyClick(){
+ try{
+  actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+  if(actx.state==='suspended')actx.resume();
+  var t=actx.currentTime;
+  // mechanical thock: filtered noise burst + body knock
+  var dur=0.07,buf=actx.createBuffer(1,actx.sampleRate*dur,actx.sampleRate),d=buf.getChannelData(0);
+  for(var i=0;i<d.length;i++){d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2.2)}
+  var src=actx.createBufferSource();src.buffer=buf;
+  var bp=actx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=2400;bp.Q.value=1.1;
+  var g=actx.createGain();g.gain.setValueAtTime(0.5,t);g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+  src.connect(bp);bp.connect(g);g.connect(actx.destination);src.start(t);
+  var osc=actx.createOscillator();osc.type='sine';osc.frequency.setValueAtTime(190,t);osc.frequency.exponentialRampToValueAtTime(90,t+0.06);
+  var g2=actx.createGain();g2.gain.setValueAtTime(0.22,t);g2.gain.exponentialRampToValueAtTime(0.001,t+0.07);
+  osc.connect(g2);g2.connect(actx.destination);osc.start(t);osc.stop(t+0.08);
+ }catch(e){}
+}
+if(brand){
+ brand.addEventListener('pointerdown',function(){
+   brand.classList.add('key-pressed');keyClick();
+   if(!reduce){var r=brand.querySelector('.brand-mark').getBoundingClientRect();
+    for(var i=0;i<8;i++){var s=document.createElement('span');s.className='key-spark';s.textContent='\u2726';
+     var a=(i/8)*Math.PI*2,d=34+Math.random()*26;
+     s.style.cssText='left:'+(r.left+r.width/2)+'px;top:'+(r.top+r.height/2)+'px;font-size:'+(11+Math.random()*7)+'px;--dx:'+(Math.cos(a)*d)+'px;--dy:'+(Math.sin(a)*d-14)+'px';
+     document.body.appendChild(s);setTimeout(function(el){el.remove()},750,s);}}
+ });
+ ['pointerup','pointerleave'].forEach(function(ev){brand.addEventListener(ev,function(){brand.classList.remove('key-pressed')})});
+}
+/* --- kinetic scroll scrub --- */
+var kin=document.querySelector('.kinetic');
+if(kin&&!reduce){
+ var words=kin.querySelectorAll('.kw'),stars=kin.querySelectorAll('.k-gold'),ticking=false;
+ function upd(){ticking=false;var r=kin.getBoundingClientRect(),vh=innerHeight;
+  var p=Math.min(1,Math.max(0,(vh-r.top)/(vh+r.height)));
+  words.forEach(function(w,i){var dir=i%2?-1:1;w.style.transform='translateX('+((p-.5)*dir*70)+'px) rotate('+((p-.5)*dir*2)+'deg)'});
+  stars.forEach(function(s,i){s.style.transform='rotate('+(p*540*(i?-1:1))+'deg) scale('+(0.8+p*0.7)+')'});
+  kin.classList.toggle('lit',p>0.45&&p<0.9);}
+ addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(upd)}},{passive:true});upd();
+}
+/* --- LET'S TALK chars --- */
+var lt=document.querySelector('.lets-talk a');
+if(lt&&!lt.dataset.split){lt.dataset.split=1;
+ lt.childNodes.forEach(function(n){});
+ var html='';lt.childNodes.forEach(function(n){
+   var txt=n.textContent,cls=n.nodeType===1?' class="'+n.className+'"':'';
+   for(var i=0;i<txt.length;i++){html+='<span class="lt-ch"'+(cls?'':'')+'>'+(txt[i]===' '?'&nbsp;':txt[i])+'</span>'}
+ });
+ // rebuild preserving outline span grouping simply:
+ lt.innerHTML='';var parts=[["Let\u2019s ",''],['Talk','outline-gold']];
+ parts.forEach(function(p){for(var i=0;i<p[0].length;i++){var s=document.createElement('span');s.className='lt-ch '+p[1];s.textContent=p[0][i]===' '?'\u00a0':p[0][i];lt.appendChild(s)}});
+}
+})();
 </script>
 </body>
 </html>
