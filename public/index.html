@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Anurag Tyagi — I Build Websites That Ship | BuildBold.Labs</title>
 <meta name="description" content="Anurag Tyagi is a founder-developer building fast, premium websites with React and Next.js. Founder of infloops.studio under the BuildBold.Labs brand umbrella. B.Tech, MAIT Delhi; 2024 Springer co-author.">
@@ -1218,15 +1218,21 @@ header{background:rgba(243,239,228,.96);backdrop-filter:blur(18px) saturate(1.2)
 })();
 </script>
 <style>
-/* ===== signature animation 17 Dec 2026 ===== */
+/* ===== signature animation 17 Dec 2026 (placement fix) ===== */
+html,body,.hero{background:#f3efe4!important}
+:root{color-scheme:light}
+.hero h1,.hero .hero-promise{color:#101613!important}
+.hero .outline-text{color:transparent!important;-webkit-text-stroke:2px #101613}
+.hero .hero-sub{color:#1c2620!important}
+.hero{padding-bottom:calc(clamp(2rem,5vw,3.5rem) + 4.5rem)}
 .hero .wrap{position:relative;z-index:1}
-.sig-wrap{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:clip;display:flex;align-items:center;justify-content:center}
-.sig-svg{width:min(1250px,118vw);max-width:none;height:auto;opacity:.46;transform:rotate(-6deg) translateY(4%);overflow:visible}
+.sig-wrap{position:absolute;left:50%;top:15%;transform:translateX(-50%);width:min(1200px,96vw);z-index:0;pointer-events:none;overflow:visible}
+.sig-svg{width:100%;max-width:none;height:auto;opacity:.4;transform:rotate(-4deg);overflow:visible}
 .sig-font{font-family:"Great Vibes",cursive;font-size:300px;fill:rgba(199,154,43,.10);letter-spacing:.02em}
-.sig-sound{position:absolute;right:var(--pad);bottom:1rem;z-index:3;display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.55rem .95rem;border-radius:999px;border:1.5px solid var(--line);background:rgba(251,248,239,.9);color:var(--ink);font:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+.sig-sound{position:absolute;right:var(--pad);bottom:1rem;z-index:3;display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.55rem .95rem;border-radius:999px;border:1.5px solid var(--line);background:rgba(251,248,239,.94);color:var(--ink);font:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
 .sig-sound svg{width:1rem;height:1rem;color:var(--emerald)}
 .sig-sound[aria-pressed="false"]{opacity:.65}
-@media(max-width:760px){.sig-svg{width:150vw;opacity:.38;transform:rotate(-7deg) translateY(10%)}.sig-sound{right:1rem;bottom:.7rem;font-size:.8rem;padding:.5rem .8rem}}
+@media(max-width:760px){.sig-wrap{top:12%;width:104vw}.sig-svg{opacity:.38;transform:rotate(-4deg)}.sig-sound{right:1rem;bottom:.8rem;font-size:.8rem;padding:.5rem .8rem}}
 @media(prefers-reduced-motion:reduce){.sig-pencil{display:none}.sig-sound{display:none}}
 </style>
 <script>
@@ -1290,9 +1296,9 @@ function start(){
  gsap.to(state,{p:1,duration:3.2,delay:0.9,ease:"power1.inOut",onUpdate:render,
   onComplete:function(){drawing=false;render();
    if(window.ScrollTrigger){gsap.registerPlugin(window.ScrollTrigger);
-    var tl=gsap.timeline({scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1.1,
+    var tl=gsap.timeline({scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:0.6,
       onUpdate:function(self){drawing=Math.abs(self.getVelocity())>40;render();}}});
-    tl.to(state,{p:0.18,duration:0.45,ease:"none",onUpdate:render})
+    tl.to(state,{p:0.04,duration:0.45,ease:"none",onUpdate:render})
       .to(state,{p:1,duration:0.55,ease:"none",onUpdate:render});
    }
   }});
