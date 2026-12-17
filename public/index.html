@@ -1280,7 +1280,7 @@ function fadeTo(target,ms){
 }
 function setSound(on){
  if(!audioEl||!unlocked)return;
- if(on){if(audioEl.paused){audioEl.play().catch(function(){});}fadeTo(0.55,120);}
+ if(on){if(audioEl.paused){audioEl.play().catch(function(){});}fadeTo(0.5,160);}
  else fadeTo(0,140);
 }
 function silence(){drawing=false;setSound(false);}
@@ -1349,18 +1349,17 @@ document.addEventListener('click',function(e){
 </script>
 
 <style>
-.to-top{position:fixed;right:18px;bottom:18px;z-index:55;width:52px;height:52px;border-radius:50%;border:2px solid #101613;background:#f6c453;color:#101613;font-size:20px;font-weight:900;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(16px) scale(.8);transition:all .45s cubic-bezier(.34,1.8,.4,1);box-shadow:4px 4px 0 #101613}
-.to-top.show{opacity:1;pointer-events:auto;transform:none}
-.to-top:hover{transform:translateY(-3px) rotate(-6deg)}
-@media(prefers-reduced-motion:reduce){.to-top{transition:none}}
+/* floating back-to-top: own class (footer link keeps .to-top, no clash) */
+.back-top-btn{position:fixed;right:calc(24px + env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:999;width:52px;height:52px;padding:0;margin:0;border-radius:50%;border:2px solid #101613;background:#f6c453;color:#101613;display:grid;place-items:center;font-size:22px;font-weight:900;line-height:1;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(16px);transition:opacity .35s ease,transform .45s cubic-bezier(.34,1.8,.4,1);box-shadow:0 10px 24px rgba(16,22,19,.28),4px 4px 0 #101613}
+.back-top-btn.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.back-top-btn:hover{transform:translateY(-3px)}
+.back-top-btn:active{transform:translateY(0) scale(.94)}
+@media(prefers-reduced-motion:reduce){.back-top-btn{transition:opacity .2s ease}}
 </style>
-<button class="to-top" aria-label="Back to top" title="Back to top">↑</button>
-<script>(function(){var b=document.querySelector('.to-top');addEventListener('scroll',function(){b.classList.toggle('show',scrollY>700)},{passive:true});b.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'})});})();</script>
+<button class="back-top-btn" type="button" aria-label="Back to top" title="Back to top">&#8593;</button>
 
 <style>
 /* whimsical visible pass + back-to-top fix 2026-12-17 night */
-.to-top{z-index:999!important;pointer-events:none}
-.to-top.show{pointer-events:auto!important}
 .sticker{transition:transform .45s cubic-bezier(.34,1.9,.4,1)}
 .sticker:hover{transform:rotate(-7deg) scale(1.09)!important}
 .btn,.btn-solid{transition:transform .4s cubic-bezier(.34,1.8,.4,1),box-shadow .3s ease}
@@ -1377,7 +1376,7 @@ footer:hover h2{letter-spacing:.02em}
 </style>
 <script>
 /* back-to-top fix: Lenis-aware, rAF-throttled, always clickable when shown */
-(function(){var b=document.querySelector('.to-top');if(!b)return;
+(function(){var b=document.querySelector('.back-top-btn');if(!b)return;
  var tick=false;
  function upd(){b.classList.toggle('show',(window.scrollY||0)>600);tick=false;}
  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});upd();
