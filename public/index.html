@@ -1377,5 +1377,37 @@ a,button{-webkit-tap-highlight-color:transparent}
 .btn{will-change:transform}
 @media(prefers-reduced-motion:reduce){.reveal{transition:none}}
 </style>
+
+<style id="whimsy-click-css">
+.whim-p{position:fixed;z-index:9999;pointer-events:none;border-radius:50%;will-change:transform,opacity}
+.whim-star{position:fixed;z-index:9999;pointer-events:none;font-weight:900;line-height:1;will-change:transform,opacity}
+.whim-ring{position:fixed;z-index:9998;pointer-events:none;border-radius:50%;border:3px solid currentColor;will-change:transform,opacity}
+@media(prefers-reduced-motion:reduce){.whim-p,.whim-star,.whim-ring{display:none!important}}
+</style>
+
+<script id="whimsy-click-js">
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var COLORS=['#c9a227','#0e6b4f','#ff5d8f','#7c5cff','#22b8cf'];
+document.addEventListener('pointerdown',function(e){
+ var t=e.target.closest('a,button,[role="button"],.card,.rate-card,.project-card,.chip,.sticker,.art-chip');
+ if(!t)return;
+ try{t.animate([{transform:'scale(.94)'},{transform:'scale(1.045)'},{transform:'scale(1)'}],{duration:420,easing:'cubic-bezier(.34,1.56,.64,1)'})}catch(_){}
+ var ring=document.createElement('span');ring.className='whim-ring';
+ ring.style.cssText='left:'+(e.clientX-14)+'px;top:'+(e.clientY-14)+'px;width:28px;height:28px;color:'+COLORS[0];
+ document.body.appendChild(ring);
+ ring.animate([{transform:'scale(.4)',opacity:.9},{transform:'scale(2.6)',opacity:0}],{duration:520,easing:'cubic-bezier(.22,1,.36,1)'}).onfinish=function(){ring.remove()};
+ for(var i=0;i<12;i++){(function(i){
+  var s=document.createElement('span');var star=i%3===0;
+  s.className=star?'whim-star':'whim-p';if(star)s.textContent='\u2605';
+  var sz=star?13+Math.random()*8:6+Math.random()*7;
+  s.style.cssText='left:'+e.clientX+'px;top:'+e.clientY+'px;width:'+sz+'px;height:'+sz+'px;font-size:'+sz+'px;color:'+COLORS[i%COLORS.length]+';background:'+(star?'transparent':COLORS[i%COLORS.length]);
+  document.body.appendChild(s);
+  var a=(i/12)*Math.PI*2+Math.random()*.5,d=42+Math.random()*58;
+  s.animate([{transform:'translate(-50%,-50%) scale(1) rotate(0deg)',opacity:1},
+   {transform:'translate(calc(-50% + '+(Math.cos(a)*d)+'px),calc(-50% + '+(Math.sin(a)*d-18)+'px)) scale(.2) rotate('+(120+Math.random()*180)+'deg)',opacity:0}],
+   {duration:620+Math.random()*260,easing:'cubic-bezier(.22,1,.36,1)'}).onfinish=function(){s.remove()};
+ })(i)}
+},{passive:true});})();
+</script>
 </body>
 </html>
