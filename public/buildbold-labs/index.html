@@ -625,5 +625,37 @@ section[id]{scroll-margin-top:24px}
  addEventListener("resize",function(){if(innerWidth>680)close();},{passive:true});
 })();
 </script>
-</body>
+
+<style>
+/* perf fix 2026-12-17: ring spins via compositor transform, not conic repaint */
+.hero-ring{animation:ring-rotate 24s linear infinite!important;will-change:transform}
+@keyframes ring-rotate{to{transform:rotate(360deg)}}
+@supports (animation-timeline: view()){.hero-ring{animation:ring-rotate 24s linear infinite!important}}
+.marquee .track{will-change:auto}
+.btn{will-change:auto}
+section{content-visibility:auto;contain-intrinsic-size:auto 600px}
+.house-star{contain:paint}
+.paused-anim,.paused-anim .track{animation-play-state:paused!important}
+::selection{background:#ffd21f;color:#101613}
+:focus-visible{outline:3px dashed #ff7a1a;outline-offset:3px}
+.block,.h-node{transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .3s ease}
+@media(prefers-reduced-motion:reduce){.hero-ring,.marquee .track{animation:none!important}}
+</style>
+<script>
+(function(){
+ /* pause infinite animations off-screen */
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+   e.target.classList.toggle('paused-anim',!e.isIntersecting);});},{rootMargin:'80px'});
+ document.querySelectorAll('.marquee,.hero').forEach(function(el){io.observe(el);});
+ /* restore GSAP lag smoothing (was 0 = jumpy under load) + stop infinite sticker tweens off-screen */
+ var tries=0;(function wait(){
+   if(window.gsap){window.gsap.ticker.lagSmoothing(500,33);
+     if(window.ScrollTrigger){window.ScrollTrigger.create({trigger:'.hero',start:'top bottom',end:'bottom top',
+       onToggle:function(self){if(!self.isActive)window.gsap.globalTimeline.getChildren().forEach(function(t){if(t.repeat&&t.repeat()===-1)t.pause();});
+         else window.gsap.globalTimeline.getChildren().forEach(function(t){if(t.repeat&&t.repeat()===-1)t.resume();});}});}
+   } else if(tries++<40)setTimeout(wait,200);
+ })();
+})();
+</script>
+<style>.sticker{transition:transform .4s cubic-bezier(.34,1.8,.4,1)}.sticker:hover{transform:rotate(-4deg) scale(1.06)!important}@media(prefers-reduced-motion:reduce){.sticker{transition:none}}</style></body>
 </html>
