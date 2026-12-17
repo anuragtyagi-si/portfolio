@@ -1147,7 +1147,7 @@ ready(function(){
    }
    /* hero entrance flight */
    setTimeout(function(){
-     fly(-170,innerHeight*.16,innerWidth*.72,innerHeight*.10,3.4,function(){
+     fly(-170,innerHeight*.16,Math.min(innerWidth*.84,innerWidth-170),innerHeight*.24,3.4,function(){
        gsap.to(canvas,{opacity:1,duration:.4});
        gsap.to(canvas,{y:"+=16",duration:1.8,ease:"sine.inOut",yoyo:true,repeat:3});
        setTimeout(schedule,5200);
