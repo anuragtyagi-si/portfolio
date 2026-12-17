@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8faUNrRVczvsxJccMGocdOvpcHqM9piR2xS3L2WbE8k=' 'sha256-GKyrMiqsA7wTFfvOUppiZmzC6yGTSHEtUqk1yPmm7eM=' 'sha256-E/BejE/9IpnN6aWZWksnlwdvh3qj3fAdv1ZMERCJ/Yg=' 'sha256-VtGa/CWK9+1c6lqvuMEJZ1/aFfdpmYkffDWzhWjvxg0=' 'sha256-12S33fnyEu/REm3TnDD1TGg5anJ5qbuwW8t9D0qSd2E=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Anurag Tyagi — I Build Websites That Ship | BuildBold.Labs</title>
 <meta name="description" content="Anurag Tyagi is a founder-developer building fast, premium websites with React and Next.js. Founder of infloops.studio under the BuildBold.Labs brand umbrella. B.Tech, MAIT Delhi; 2024 Springer co-author.">
@@ -1245,7 +1245,21 @@ var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var lens=paths.map(function(p){return p.getTotalLength();});
 var total=lens.reduce(function(a,b){return a+b;},0);
 var state={p:reduce?1:0};
-var soundOn=true,audio=null,gain=null,drawing=false;
+var soundOn=true,audio=null,gain=null,drawing=false,lastP=state.p,lastMove=0,soundTimer=null;
+function setGain(on){
+ if(!gain||!audio)return;
+ var g=(on&&soundOn)?0.014+Math.random()*0.008:0;
+ gain.gain.setTargetAtTime(g,audio.currentTime,on?0.05:0.03);
+}
+function silence(){drawing=false;setGain(false);}
+function noteMove(){
+ var now=performance.now();
+ if(Math.abs(state.p-lastP)>0.0004){lastP=state.p;lastMove=now;drawing=true;setGain(true);}
+ if(soundTimer)clearTimeout(soundTimer);
+ soundTimer=setTimeout(function(){
+   if(performance.now()-lastMove>=120)silence();
+ },140);
+}
 function render(){
  var target=state.p*total,acc=0,tip=null;
  paths.forEach(function(path,i){
@@ -1260,10 +1274,7 @@ function render(){
    pencil.setAttribute("transform","translate("+tip.x+" "+tip.y+")");
    pencil.setAttribute("opacity",drawing?"1":"0.85");
  }
- if(gain&&audio){
-   var g=(soundOn&&drawing)?0.014+Math.random()*0.008:0;
-   gain.gain.setTargetAtTime(g,audio.currentTime,0.06);
- }
+ noteMove();
 }
 function initAudio(){
  if(audio||reduce)return;
@@ -1285,19 +1296,19 @@ if(btn)btn.addEventListener("click",function(){
  soundOn=!soundOn;initAudio();if(audio&&audio.state==="suspended")audio.resume();
  btn.setAttribute("aria-pressed",String(soundOn));
  btn.querySelector("span").textContent="Pencil sound: "+(soundOn?"On":"Off");
- render();
+ if(!soundOn)setGain(false);
 });
-render();
+document.addEventListener("visibilitychange",function(){if(document.hidden)silence();});
+render();silence();
 if(reduce)return;
 function start(){
  if(!window.gsap){state.p=1;render();return;}
  var gsap=window.gsap;
- drawing=true;
- gsap.to(state,{p:1,duration:3.2,delay:0.9,ease:"power1.inOut",onUpdate:render,
-  onComplete:function(){drawing=false;render();
+ gsap.to(state,{p:1,duration:3.2,delay:0.9,ease:"power1.inOut",onStart:function(){lastP=state.p;},onUpdate:render,
+  onComplete:function(){silence();render();
    if(window.ScrollTrigger){gsap.registerPlugin(window.ScrollTrigger);
     var tl=gsap.timeline({scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:0.6,
-      onUpdate:function(self){drawing=Math.abs(self.getVelocity())>40;render();}}});
+      onLeave:silence,onLeaveBack:silence,onScrubComplete:silence}});
     tl.to(state,{p:0.04,duration:0.45,ease:"none",onUpdate:render})
       .to(state,{p:1,duration:0.55,ease:"none",onUpdate:render});
    }
