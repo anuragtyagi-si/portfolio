@@ -1630,5 +1630,64 @@ if(lt&&!lt.dataset.split){lt.dataset.split=1;
 @media (prefers-reduced-motion:reduce){.menu-btn,.menu-icon span,.menu-label>span{transition:none}
   .mobile-menu.is-open a{animation:none}}
 </style>
+
+<style id="mist-label-css">
+.label{position:relative}
+.label .mist-wrap{position:relative;display:inline-block}
+.label .mist-ch{display:inline-block;white-space:pre}
+.label.mist-live .mist-ch{color:var(--emerald);text-shadow:0 0 8px rgba(14,107,79,.55),0 0 18px rgba(201,162,39,.45);filter:blur(.6px)}
+.label.mist-live .mist-ch.done{color:inherit;text-shadow:0 0 10px rgba(201,162,39,.35);filter:none;transition:color .3s ease,text-shadow .6s ease,filter .3s ease}
+.label::before{box-shadow:0 0 0 0 rgba(201,162,39,.0)}
+.label.mist-live::before{animation:mist-dot 1s ease-in-out infinite alternate}
+@keyframes mist-dot{from{box-shadow:0 0 4px 1px rgba(14,107,79,.35)}to{box-shadow:0 0 12px 3px rgba(201,162,39,.55)}}
+.label .mist-glow{position:absolute;inset:-14px -18px;pointer-events:none;border-radius:999px;opacity:0;
+ background:radial-gradient(60% 120% at 30% 50%,rgba(14,107,79,.20),transparent 70%),radial-gradient(50% 120% at 72% 50%,rgba(201,162,39,.22),transparent 70%);
+ filter:blur(10px);transition:opacity .5s ease}
+.label.mist-live .mist-glow{opacity:1;animation:mist-drift 2.6s ease-in-out infinite alternate}
+.label.mist-settled .mist-glow{opacity:.35}
+@keyframes mist-drift{from{transform:translateX(-8px) scaleX(.96)}to{transform:translateX(10px) scaleX(1.04)}}
+.label.mist-settled .mist-ch{color:transparent!important;text-shadow:none}
+.label.mist-settled .mist-wrap{background:linear-gradient(100deg,currentColor 42%,var(--gold) 50%,var(--emerald) 56%,currentColor 64%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;animation:mist-shimmer 7s ease-in-out infinite}
+@keyframes mist-shimmer{0%,72%{background-position:120% 0}88%,100%{background-position:-120% 0}}
+@media(prefers-reduced-motion:reduce){.label .mist-glow{display:none}.label.mist-settled .mist-ch{color:transparent!important;text-shadow:none}
+.label.mist-settled .mist-wrap{animation:none;background:none}}
+</style>
+<script id="mist-label-js">
+(function(){
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var GLYPHS='01∞✦<>/\\|#*+=~§';
+var labels=document.querySelectorAll('p.label');
+labels.forEach(function(el){
+ var text=el.textContent.trim();
+ el.setAttribute('aria-label',text);
+ var wrap=document.createElement('span');wrap.className='mist-wrap';wrap.setAttribute('aria-hidden','true');
+ var glow=document.createElement('span');glow.className='mist-glow';glow.setAttribute('aria-hidden','true');
+ text.split('').forEach(function(c){var s=document.createElement('span');s.className='mist-ch';s.dataset.ch=c;s.textContent=c;wrap.appendChild(s)});
+ el.textContent='';el.appendChild(glow);el.appendChild(wrap);
+ el._mistChars=wrap.querySelectorAll('.mist-ch');
+});
+function run(el){
+ if(el._mistDone)return;el._mistDone=true;
+ el.classList.add('mist-live');
+ var chars=el._mistChars,n=chars.length,start=Date.now(),DUR=1050;
+ function frame(){
+  var p=Math.min(1,(Date.now()-start)/DUR),resolved=Math.floor(p*n);
+  chars.forEach(function(s,i){
+   var c=s.dataset.ch;
+   if(c===' '||i<resolved){s.textContent=c;s.classList.add('done')}
+   else{s.textContent=GLYPHS[Math.floor(Math.random()*GLYPHS.length)];s.classList.remove('done')}
+  });
+  if(p<1)setTimeout(frame,33);
+  else{chars.forEach(function(s){s.textContent=s.dataset.ch;s.classList.add('done')});
+   el.classList.remove('mist-live');el.classList.add('mist-settled','in')}
+ }
+ frame();
+}
+if('IntersectionObserver' in window){
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run(e.target);io.unobserve(e.target)}})},{threshold:.35});
+ labels.forEach(function(el){io.observe(el)});
+}else{labels.forEach(run)}
+})();
+</script>
 </body>
 </html>
