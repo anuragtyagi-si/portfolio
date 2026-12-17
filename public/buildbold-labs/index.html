@@ -292,7 +292,13 @@ footer p{line-height:1.7;font-weight:600;color:#d9d3c2;max-width:520px;margin-to
     <a href="#loop"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"/></svg>The loop</a>
     <a href="#people"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16.5 15.2c2.6.2 4.4 1.7 5 4.3"/></svg>People</a>
   </div>
-  <a class="btn" href="mailto:si.anuragtyagi@gmail.com?subject=BuildBold.Labs%20—%20hello"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>Say hello</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+  <a class="btn nav-hello" href="mailto:si.anuragtyagi@gmail.com?subject=BuildBold.Labs%20—%20hello"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>Say hello</a>
+</nav>
+<nav class="mobile-menu" id="mobile-menu" aria-label="Mobile" hidden>
+  <a href="#house">The house</a><a href="#loop">The loop</a><a href="#people">People</a>
+  <a href="mailto:si.anuragtyagi@gmail.com?subject=BuildBold.Labs%20—%20hello">Say hello</a>
+  <a href="../">Anurag Tyagi portfolio</a>
 </nav>
 
 <main id="main">
@@ -464,8 +470,9 @@ footer p{line-height:1.7;font-weight:600;color:#d9d3c2;max-width:520px;margin-to
 
     /* ---- Lenis smooth scroll, wired into ScrollTrigger ---- */
     var lenis = null;
-    if (window.Lenis && hasST) {
-      lenis = new window.Lenis({ lerp: 0.11, wheelMultiplier: 1 });
+    var saveData = navigator.connection && navigator.connection.saveData;
+    if (window.Lenis && hasST && window.matchMedia("(pointer: fine)").matches && !saveData) {
+      lenis = new window.Lenis({ lerp: 0.09, wheelMultiplier: 0.95, syncTouch: false });
       document.documentElement.classList.add("lenis-on");
       lenis.on("scroll", window.ScrollTrigger.update);
       gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
@@ -573,6 +580,44 @@ footer p{line-height:1.7;font-weight:600;color:#d9d3c2;max-width:520px;margin-to
   } else {
     init();
   }
+})();
+</script>
+
+<style>
+/* ===== smoothness + mobile pass 17 Dec 2026 ===== */
+html,body{overflow-x:clip}
+img,svg,video{max-width:100%}
+section[id]{scroll-margin-top:24px}
+.menu-btn{display:none;align-items:center;gap:8px;min-height:52px;min-width:52px;padding:12px 20px;
+  border:3px solid var(--ink);border-radius:999px;background:var(--white);color:var(--ink);
+  font:inherit;font-weight:900;font-size:15px;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+.mobile-menu{display:none}
+@media(max-width:680px){
+  .menu-btn{display:inline-flex}
+  nav .nav-hello{display:none}
+  .mobile-menu{display:grid;gap:8px;padding:6px var(--pad) 22px}
+  .mobile-menu[hidden]{display:none}
+  .mobile-menu a{display:flex;align-items:center;min-height:54px;padding:12px 18px;border:3px solid var(--ink);
+    border-radius:16px;background:var(--white);font-weight:900;font-size:17px;text-decoration:none;
+    box-shadow:4px 4px 0 var(--ink)}
+  .mobile-menu a:active{background:var(--yellow)}
+  .btn{will-change:auto}
+  h2.mega{font-size:clamp(38px,12vw,64px)}
+  .lead{font-size:16.5px}
+  footer a{display:inline-flex;align-items:center;min-height:44px}
+}
+@media(hover:none){.btn:hover,.block:hover,.person:hover{transform:none;box-shadow:5px 5px 0 var(--orange)}}
+</style>
+<script>
+(function(){"use strict";
+ var btn=document.querySelector(".menu-btn"),menu=document.getElementById("mobile-menu");
+ if(!btn||!menu)return;
+ function close(){menu.hidden=true;btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");}
+ btn.addEventListener("click",function(){var open=menu.hidden;menu.hidden=!open;
+   btn.setAttribute("aria-expanded",String(open));btn.setAttribute("aria-label",open?"Close menu":"Open menu");});
+ menu.querySelectorAll("a").forEach(function(a){a.addEventListener("click",close);});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
+ addEventListener("resize",function(){if(innerWidth>680)close();},{passive:true});
 })();
 </script>
 </body>
