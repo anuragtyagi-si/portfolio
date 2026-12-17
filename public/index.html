@@ -21,7 +21,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c1712'/%3E%3Ctext x='32' y='42' font-family='Arial Black,Arial' font-size='26' font-weight='900' fill='%23c79a2b' text-anchor='middle'%3EAT%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=Great+Vibes&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -436,6 +436,38 @@ footer{background:var(--pine);color:rgba(243,239,228,.72);border-top:1px solid v
 <main id="main">
 <!-- ================= HERO ================= -->
 <section class="hero" id="top">
+<div class="sig-wrap" aria-hidden="true">
+<svg class="sig-svg" viewBox="0 0 1200 440" preserveAspectRatio="xMidYMid meet" focusable="false">
+<defs>
+<linearGradient id="sigRainbow" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#f2a7bb"/><stop offset=".22" stop-color="#f6c177"/>
+<stop offset=".45" stop-color="#a8d8a8"/><stop offset=".68" stop-color="#8ecae6"/>
+<stop offset=".86" stop-color="#b8a9e8"/><stop offset="1" stop-color="#f2a7bb"/>
+</linearGradient>
+</defs>
+<text class="sig-font" x="600" y="315" text-anchor="middle">Anurag</text>
+<g class="sig-strokes" fill="none" stroke="url(#sigRainbow)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<path class="sig-path" d="M70 330 C150 90 230 40 255 70 C280 100 180 330 150 350 C130 362 210 250 300 225 C340 214 360 235 330 262 C310 276 270 278 255 262"/>
+<path class="sig-path" d="M330 262 C360 200 390 180 405 205 C420 230 395 320 385 335 C400 285 440 195 475 200 C505 204 480 320 470 340"/>
+<path class="sig-path" d="M500 215 C485 290 480 340 510 342 C545 344 575 250 590 215 C575 290 570 345 600 340 C625 336 650 280 665 240"/>
+<path class="sig-path" d="M665 240 C680 200 700 185 712 205 C722 222 705 300 700 338 C715 275 745 200 790 195 C820 192 825 220 800 238"/>
+<path class="sig-path" d="M845 215 C810 200 770 250 775 300 C780 345 830 350 860 315 C885 286 895 235 890 210 C885 275 880 335 905 340 C925 344 945 310 960 275"/>
+<path class="sig-path" d="M1010 215 C975 195 935 250 940 300 C945 348 995 352 1025 315 C1050 284 1060 235 1055 210 C1050 300 1035 390 985 405 C945 417 915 390 935 365 C955 340 1030 345 1120 300"/>
+<path class="sig-path sig-flourish" d="M110 382 C420 414 860 408 1145 328"/>
+</g>
+<g class="sig-pencil" opacity="0">
+<g transform="rotate(38)">
+<rect x="-7" y="-92" width="14" height="66" rx="3" fill="#c79a2b"/>
+<rect x="-7" y="-92" width="14" height="12" rx="3" fill="#f2a7bb"/>
+<path d="M-7 -26 L0 0 L7 -26 Z" fill="#f3e2c2"/>
+<path d="M-2.6 -9 L0 0 L2.6 -9 Z" fill="#101613"/>
+</g></g>
+</svg>
+</div>
+<button class="sig-sound" type="button" aria-pressed="true" aria-label="Toggle pencil sound">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+<span>Pencil sound: On</span>
+</button>
   <div class="wrap">
     <div class="hero-top">
       <p class="label">( Portfolio — Founder-Developer )</p>
@@ -1183,6 +1215,89 @@ header{background:rgba(243,239,228,.96);backdrop-filter:blur(18px) saturate(1.2)
  menu.querySelectorAll("a").forEach(function(a){a.addEventListener("click",close);});
  document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
  addEventListener("resize",function(){if(innerWidth>1020)close();},{passive:true});
+})();
+</script>
+<style>
+/* ===== signature animation 17 Dec 2026 ===== */
+.hero .wrap{position:relative;z-index:1}
+.sig-wrap{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:clip;display:flex;align-items:center;justify-content:center}
+.sig-svg{width:min(1250px,118vw);max-width:none;height:auto;opacity:.46;transform:rotate(-6deg) translateY(4%);overflow:visible}
+.sig-font{font-family:"Great Vibes",cursive;font-size:300px;fill:rgba(199,154,43,.10);letter-spacing:.02em}
+.sig-sound{position:absolute;right:var(--pad);bottom:1rem;z-index:3;display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.55rem .95rem;border-radius:999px;border:1.5px solid var(--line);background:rgba(251,248,239,.9);color:var(--ink);font:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+.sig-sound svg{width:1rem;height:1rem;color:var(--emerald)}
+.sig-sound[aria-pressed="false"]{opacity:.65}
+@media(max-width:760px){.sig-svg{width:150vw;opacity:.38;transform:rotate(-7deg) translateY(10%)}.sig-sound{right:1rem;bottom:.7rem;font-size:.8rem;padding:.5rem .8rem}}
+@media(prefers-reduced-motion:reduce){.sig-pencil{display:none}.sig-sound{display:none}}
+</style>
+<script>
+(function(){"use strict";
+var paths=[].slice.call(document.querySelectorAll(".sig-path"));
+var pencil=document.querySelector(".sig-pencil");
+var btn=document.querySelector(".sig-sound");
+if(!paths.length)return;
+var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var lens=paths.map(function(p){return p.getTotalLength();});
+var total=lens.reduce(function(a,b){return a+b;},0);
+var state={p:reduce?1:0};
+var soundOn=true,audio=null,gain=null,drawing=false;
+function render(){
+ var target=state.p*total,acc=0,tip=null;
+ paths.forEach(function(path,i){
+   var local=Math.max(0,Math.min(lens[i],target-acc));
+   path.style.strokeDasharray=lens[i];
+   path.style.strokeDashoffset=lens[i]-local;
+   if(local>0&&local<lens[i])tip=path.getPointAtLength(local);
+   else if(local>=lens[i]&&i===paths.length-1)tip=path.getPointAtLength(lens[i]);
+   acc+=lens[i];
+ });
+ if(pencil&&tip&&!reduce){
+   pencil.setAttribute("transform","translate("+tip.x+" "+tip.y+")");
+   pencil.setAttribute("opacity",drawing?"1":"0.85");
+ }
+ if(gain&&audio){
+   var g=(soundOn&&drawing)?0.014+Math.random()*0.008:0;
+   gain.gain.setTargetAtTime(g,audio.currentTime,0.06);
+ }
+}
+function initAudio(){
+ if(audio||reduce)return;
+ try{
+  audio=new (window.AudioContext||window.webkitAudioContext)();
+  var len=audio.sampleRate*2,buf=audio.createBuffer(1,len,audio.sampleRate),d=buf.getChannelData(0),last=0;
+  for(var i=0;i<len;i++){var w=Math.random()*2-1;last=(last+0.02*w)/1.02;d[i]=last*3.2;}
+  var src=audio.createBufferSource();src.buffer=buf;src.loop=true;
+  var bp=audio.createBiquadFilter();bp.type="bandpass";bp.frequency.value=2200;bp.Q.value=0.7;
+  var hp=audio.createBiquadFilter();hp.type="highpass";hp.frequency.value=900;
+  gain=audio.createGain();gain.gain.value=0;
+  src.connect(bp);bp.connect(hp);hp.connect(gain);gain.connect(audio.destination);src.start();
+ }catch(e){audio=null;}
+}
+["pointerdown","keydown","touchstart","wheel"].forEach(function(ev){
+ addEventListener(ev,function(){initAudio();if(audio&&audio.state==="suspended")audio.resume();},{passive:true});
+});
+if(btn)btn.addEventListener("click",function(){
+ soundOn=!soundOn;initAudio();if(audio&&audio.state==="suspended")audio.resume();
+ btn.setAttribute("aria-pressed",String(soundOn));
+ btn.querySelector("span").textContent="Pencil sound: "+(soundOn?"On":"Off");
+ render();
+});
+render();
+if(reduce)return;
+function start(){
+ if(!window.gsap){state.p=1;render();return;}
+ var gsap=window.gsap;
+ drawing=true;
+ gsap.to(state,{p:1,duration:3.2,delay:0.9,ease:"power1.inOut",onUpdate:render,
+  onComplete:function(){drawing=false;render();
+   if(window.ScrollTrigger){gsap.registerPlugin(window.ScrollTrigger);
+    var tl=gsap.timeline({scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1.1,
+      onUpdate:function(self){drawing=Math.abs(self.getVelocity())>40;render();}}});
+    tl.to(state,{p:0.18,duration:0.45,ease:"none",onUpdate:render})
+      .to(state,{p:1,duration:0.55,ease:"none",onUpdate:render});
+   }
+  }});
+}
+var tries=0;(function wait(){if(window.gsap)start();else if(tries++<40)setTimeout(wait,150);else{state.p=1;render();}})();
 })();
 </script>
 </body>
