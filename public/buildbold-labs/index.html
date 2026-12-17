@@ -686,39 +686,91 @@ document.documentElement.addEventListener('mouseleave',function(){document.docum
 </script>
 
 <style id="whimsy-click-css">
-.whim-p{position:fixed;z-index:2147483647;pointer-events:none;font-weight:900;line-height:1;text-align:center;text-shadow:0 0 3px #fff,0 0 3px #fff,1px 1px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff;transform:translate(-50%,-50%);animation:whim-burst 800ms cubic-bezier(.22,1,.36,1) forwards}
-@keyframes whim-burst{0%{transform:translate(-50%,-50%) translate(var(--sx,0px),var(--sy,0px)) scale(1.15) rotate(0deg);opacity:1}60%{opacity:1}100%{transform:translate(-50%,-50%) translate(var(--dx),var(--dy)) scale(.9) rotate(170deg);opacity:0}}
-.whim-ring{position:fixed;left:0;top:0;z-index:2147483646;pointer-events:none;border-radius:50%;border:4px solid currentColor;will-change:transform,opacity}
-@media(prefers-reduced-motion:reduce){.whim-p,.whim-ring{display:none!important}}
+/* Labs party-popper whimsy: confetti ribbons + stars in labs palette */
+.whim-p{position:fixed;z-index:2147483647;pointer-events:none;font-weight:900;line-height:1;text-align:center;transform:translate(-50%,-50%);animation:whim-pop 900ms cubic-bezier(.22,1,.36,1) forwards}
+.whim-ribbon{border:1.5px solid #101613;border-radius:2px;box-shadow:2px 2px 0 rgba(16,22,19,.85)}
+.whim-star{text-shadow:1px 1px 0 #101613}
+@keyframes whim-pop{0%{transform:translate(-50%,-50%) translate(0,0) scale(.6) rotate(0deg);opacity:1}55%{opacity:1}100%{transform:translate(-50%,-50%) translate(var(--dx),calc(var(--dy) + 34px)) scale(1) rotate(var(--rot,260deg));opacity:0}}
+.whim-ring{position:fixed;left:0;top:0;z-index:2147483646;pointer-events:none;border-radius:50%;border:3px dashed currentColor;will-change:transform,opacity}
+.logo-tudah{animation:logo-tudah 650ms cubic-bezier(.34,1.56,.64,1)}
+@keyframes logo-tudah{0%{transform:scale(1) rotate(0)}30%{transform:scale(1.14) rotate(-3deg)}55%{transform:scale(.96) rotate(2deg)}100%{transform:scale(1) rotate(0)}}
+@media(prefers-reduced-motion:reduce){.whim-p,.whim-ring{display:none!important}.logo-tudah{animation:none}}
 </style>
 <script id="whimsy-click-js">
-(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var COLORS=['#ff5d00','#ffd500','#ff2e88','#8338ec','#00bbf9','#06d6a0'];
+(function(){
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var COLORS=['#ff5d00','#ffd60a','#ff5d8f','#101613','#fff7e0'];
+var ctx=null;
+function audio(){try{if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();return ctx}catch(_){return null}}
+/* Soft sweet party-popper pop: tiny noise burst + sine pop, click-only */
+function popSound(){var ac=audio();if(!ac)return;var t=ac.currentTime;
+ var g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.14,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.22);g.connect(ac.destination);
+ var o=ac.createOscillator();o.type='sine';o.frequency.setValueAtTime(620,t);o.frequency.exponentialRampToValueAtTime(190,t+.16);o.connect(g);o.start(t);o.stop(t+.24);
+ var len=ac.sampleRate*.09,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);
+ for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+ var src=ac.createBufferSource();src.buffer=buf;
+ var bp=ac.createBiquadFilter();bp.type='bandpass';bp.Q.value=.9;bp.frequency.setValueAtTime(2600,t);bp.frequency.exponentialRampToValueAtTime(900,t+.09);
+ var ng=ac.createGain();ng.gain.setValueAtTime(.07,t);ng.gain.exponentialRampToValueAtTime(.0001,t+.1);
+ src.connect(bp);bp.connect(ng);ng.connect(ac.destination);src.start(t);}
+/* Futuristic sweet "tudah" two-note chime for the logo */
+function tudahSound(){var ac=audio();if(!ac)return;var t=ac.currentTime;
+ [[659.25,0],[987.77,.13],[1318.5,.13]].forEach(function(n){
+  var o=ac.createOscillator();o.type='sine';o.frequency.value=n[0];
+  var o2=ac.createOscillator();o2.type='triangle';o2.frequency.value=n[0]*2;
+  var g=ac.createGain();var s=t+n[1];
+  g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.12,s+.03);g.gain.exponentialRampToValueAtTime(.0001,s+.75);
+  var g2=ac.createGain();g2.gain.value=.18;
+  o.connect(g);o2.connect(g2);g2.connect(g);g.connect(ac.destination);
+  o.start(s);o2.start(s);o.stop(s+.8);o2.stop(s+.8);});}
+function burst(x,y,big){
+ if(reduce)return;
+ var ring=document.createElement('span');ring.className='whim-ring';
+ var rs=big?120:84;
+ ring.style.cssText='width:'+rs+'px;height:'+rs+'px;color:'+(big?'#ff5d8f':'#ff5d00')+';transform:translate('+(x-rs/2)+'px,'+(y-rs/2)+'px) scale(.15) rotate(0deg);opacity:.95';
+ document.body.appendChild(ring);
+ ring.animate([
+  {transform:'translate('+(x-rs/2)+'px,'+(y-rs/2)+'px) scale(.15) rotate(0deg)',opacity:.95},
+  {transform:'translate('+(x-rs/2)+'px,'+(y-rs/2)+'px) scale(1) rotate(70deg)',opacity:0}
+ ],{duration:big?900:750,easing:'cubic-bezier(.22,1,.36,1)'}).onfinish=function(){ring.remove()};
+ var n=big?22:15;
+ for(var i=0;i<n;i++){
+  var s=document.createElement('span');
+  var kind=i%3; /* 0 ribbon, 1 star, 2 dot */
+  var col=COLORS[i%COLORS.length];
+  var a=(i/n)*Math.PI*2+Math.random()*.4,d=(big?75:58)+Math.random()*38;
+  s.className='whim-p '+(kind===0?'whim-ribbon':kind===1?'whim-star':'');
+  var w,h,extra='';
+  if(kind===0){w=5+Math.random()*3;h=11+Math.random()*6;extra='background:'+col}
+  else if(kind===1){w=h=13+Math.random()*4;s.textContent='\u2605';extra='color:'+col+';font-size:'+w+'px'}
+  else{w=h=7+Math.random()*3;extra='background:'+col+';border-radius:50%;border:1.5px solid #101613'}
+  s.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px;'+extra+';--dx:'+(Math.cos(a)*d).toFixed(1)+'px;--dy:'+(Math.sin(a)*d-22).toFixed(1)+'px;--rot:'+(200+Math.random()*220).toFixed(0)+'deg';
+  document.body.appendChild(s);
+  s.addEventListener('animationend',function(){this.remove()});
+  setTimeout(function(el){el.remove()},1150,s);
+ }
+}
 document.addEventListener('pointerdown',function(e){
  var t=e.target&&e.target.closest?e.target.closest('a,button,[role="button"],.card,.rate-card,.project-card,.chip,.sticker,.art-chip'):null;
  if(!t)return;
- try{t.animate([{transform:'scale(.94)'},{transform:'scale(1.045)'},{transform:'scale(1)'}],{duration:450,easing:'cubic-bezier(.34,1.56,.64,1)'})}catch(_){}
- var ring=document.createElement('span');ring.className='whim-ring';
- ring.style.cssText='width:90px;height:90px;color:'+COLORS[0]+';transform:translate('+(e.clientX-45)+'px,'+(e.clientY-45)+'px) scale(.15);opacity:.95';
- document.body.appendChild(ring);
- ring.animate([
-  {transform:'translate('+(e.clientX-45)+'px,'+(e.clientY-45)+'px) scale(.15)',opacity:.95},
-  {transform:'translate('+(e.clientX-45)+'px,'+(e.clientY-45)+'px) scale(.75)',opacity:.85,offset:.55},
-  {transform:'translate('+(e.clientX-45)+'px,'+(e.clientY-45)+'px) scale(1)',opacity:0}
- ],{duration:800,easing:'cubic-bezier(.22,1,.36,1)'}).onfinish=function(){ring.remove()};
- for(var i=0;i<16;i++){
-  var s=document.createElement('span');var star=i%2===0;
-  var sz=12+Math.random()*3;
-  var col=COLORS[i%COLORS.length];
-  var a=(i/16)*Math.PI*2+Math.random()*.35,d=60+Math.random()*30;
-  s.className='whim-p';
-  if(star)s.textContent='\u2605';
-  s.style.cssText='left:'+e.clientX+'px;top:'+e.clientY+'px;width:'+sz+'px;height:'+sz+'px;font-size:'+sz+'px;color:'+col+';background:'+(star?'transparent':col)+';border-radius:'+(star?'0':'50%')+';box-shadow:'+(star?'none':'0 0 0 2px #fff')+';opacity:1;--sx:'+(Math.cos(a)*30).toFixed(1)+'px;--sy:'+(Math.sin(a)*30).toFixed(1)+'px;--dx:'+(Math.cos(a)*d).toFixed(1)+'px;--dy:'+(Math.sin(a)*d-16).toFixed(1)+'px';
-  document.body.appendChild(s);
-  s.addEventListener('animationend',function(){this.remove()});
-  setTimeout(function(el){el.remove()},1050,s);
+ var isLogo=t.classList&&t.classList.contains('logo');
+ if(isLogo){
+  tudahSound();
+  t.classList.remove('logo-tudah');void t.offsetWidth;t.classList.add('logo-tudah');
+  var r=t.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,true);
+ }else{
+  popSound();
+  try{t.animate([{transform:'scale(.95)'},{transform:'scale(1.04)'},{transform:'scale(1)'}],{duration:420,easing:'cubic-bezier(.34,1.56,.64,1)'})}catch(_){}
+  burst(e.clientX,e.clientY,false);
  }
-},{passive:true});})();
+},{passive:true});
+/* Let the tudah chime finish before the logo reloads home */
+document.addEventListener('click',function(e){
+ var t=e.target&&e.target.closest?e.target.closest('a.logo'):null;
+ if(!t)return;
+ e.preventDefault();
+ setTimeout(function(){location.href=t.href},520);
+});
+})();
 </script>
 <script id="analytics-hooks">
 /* First-party analytics hooks (privacy-friendly, no cookies, no external calls).
