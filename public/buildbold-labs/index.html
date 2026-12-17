@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BuildBold.Labs — The mother brand behind infloops.studio</title>
 <meta name="description" content="BuildBold.Labs is the mother brand and brand umbrella under Anurag Tyagi's sole proprietorship — home of infloops.studio, the creator-performance system (Seed, Capture, Prove, Remix) founded 11 Nov 2026, and of the studios, brands and companies built next.">
@@ -697,6 +697,27 @@ document.addEventListener('pointerdown',function(e){
   s.addEventListener('animationend',function(){this.remove()});
   setTimeout(function(el){el.remove()},1100,s);
  }
+},{passive:true});})();
+</script>
+<script id="analytics-hooks">
+/* First-party analytics hooks (privacy-friendly, no cookies, no external calls).
+   Events queue on window.__siteEvents and fire a CustomEvent('site:event').
+   When a GA4/Cloudflare token is added later, forward from this one listener. */
+(function(){window.__siteEvents=window.__siteEvents||[];
+function track(name,data){var ev={event:name,page:location.pathname,ts:Date.now()};if(data)for(var k in data)ev[k]=data[k];
+ window.__siteEvents.push(ev);
+ try{document.dispatchEvent(new CustomEvent('site:event',{detail:ev}))}catch(_){}
+ if(window.dataLayer)window.dataLayer.push(ev);}
+window.__track=track;
+track('page_view',{title:document.title});
+document.addEventListener('click',function(e){
+ var a=e.target&&e.target.closest?e.target.closest('a,button'):null;if(!a)return;
+ var href=a.getAttribute('href')||'';
+ var label=(a.textContent||'').trim().replace(/\s+/g,' ').slice(0,60);
+ if(href.indexOf('mail.google.com')>-1||href.indexOf('mailto:')===0)track('cta_email_click',{label:label});
+ else if(/resume.*\.pdf/i.test(href))track('resume_download',{label:label});
+ else if(/^https?:\/\//.test(href)&&href.indexOf(location.host)===-1)track('outbound_click',{label:label,href:href});
+ else if(a.tagName==='BUTTON')track('button_click',{label:label});
 },{passive:true});})();
 </script>
 </body>
