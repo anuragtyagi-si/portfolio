@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BuildBold.Labs — The mother brand behind infloops.studio</title>
 <meta name="description" content="BuildBold.Labs is the mother brand and brand umbrella under Anurag Tyagi's sole proprietorship — home of infloops.studio, the creator-performance system (Seed, Capture, Prove, Remix) founded 11 Nov 2026, and of the studios, brands and companies built next.">
@@ -314,12 +314,12 @@ footer p{line-height:1.7;font-weight:600;color:#d9d3c2;max-width:520px;margin-to
   <div class="art-blob" aria-hidden="true"></div>
   <svg class="art-loop" aria-hidden="true" viewBox="0 0 400 220" fill="none"><defs><linearGradient id="loopGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5d8f"/><stop offset=".35" stop-color="#ffd60a"/><stop offset=".65" stop-color="#2ecc71"/><stop offset="1" stop-color="#5b8cff"/></linearGradient></defs><path d="M200 110c-28-38-56-57-84-57a57 57 0 1 0 0 114c28 0 56-19 84-57Zm0 0c28 38 56 57 84 57a57 57 0 1 0 0-114c-28 0-56 19-84 57Z" stroke="url(#loopGrad)" stroke-width="17" stroke-linecap="round"/></svg>
   <div class="art-badge"><svg viewBox="0 0 160 160"><defs><path id="badgeCirc" d="M80 80m-58 0a58 58 0 1 1 116 0a58 58 0 1 1-116 0"/></defs><circle cx="80" cy="80" r="78" fill="#101613"/><circle cx="80" cy="80" r="44" fill="#ffd60a"/><text font-size="16.5" font-weight="900" letter-spacing="3.5" fill="#f3efe4"><textPath href="#badgeCirc">BUILDBOLD.LABS ★ BUILD BOLD ★ SHIP REAL ★ </textPath></text><text x="80" y="92" text-anchor="middle" font-size="34" font-weight="900" fill="#101613">∞</text></svg></div>
-  <a class="art-chip chip-a" href="https://anuragtyagi-si.github.io/infloops-studio/" target="_blank" rel="noopener" aria-label="Visit infloops.studio" style="text-decoration:none">infloops.studio</a>
   <span class="art-chip chip-b" aria-hidden="true">Seed · Capture · Prove · Remix</span>
   <span class="art-chip chip-c" aria-hidden="true">Studio 01 · Live</span>
   <span class="art-star star-a" aria-hidden="true">★</span><span class="art-star star-b" aria-hidden="true">✦</span><span class="art-star star-c" aria-hidden="true">★</span>
 </div>
 
+    <a class="art-chip chip-a chip-link" href="https://anuragtyagi-si.github.io/infloops-studio/" target="_blank" rel="noopener" aria-label="Visit infloops.studio" style="text-decoration:none">infloops.studio</a>
     <span class="sticker st-p reveal"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>Build bold ★ Ship real</span>
     <h1 class="mega" id="hero-title" aria-label="We build brands and products that loop.">
       <span class="h-line" aria-hidden="true">We build</span>
@@ -643,9 +643,28 @@ section{content-visibility:visible!important;contain-intrinsic-size:none!importa
 html.has-labs-cursor .labs-cursor{display:flex}html.has-labs-cursor .labs-cursor-dot{display:block}}
 @media(prefers-reduced-motion:reduce),(hover:none),(pointer:coarse){.labs-cursor,.labs-cursor-dot{display:none!important}html.has-labs-cursor,html.has-labs-cursor *{cursor:auto!important}}
 </style>
+<style id="chip-link-infinity-cursor">
+/* chip moved OUT of .hero-art (z0 stacking context sat under h1 z1 box = dead click) */
+.hero .chip-link{position:absolute;z-index:50;pointer-events:auto;cursor:pointer;
+ left:calc(100% - clamp(8px,3.5vw,64px) - min(430px,36vw));
+ top:calc(clamp(70px,9vw,140px) + min(430px,36vw)*0.163);}
+.hero .chip-link:hover{filter:brightness(1.06)}
+@media(max-width:980px){.hero .chip-link{left:6vw;top:calc(96px + 14vw)}}
+/* glowing infinity cursor over infloops chip/links */
+.labs-cursor .inf{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+ font:900 72px/1 Arial,sans-serif;opacity:0;transform:scale(.4) rotate(-18deg);
+ transition:opacity .25s ease,transform .35s cubic-bezier(.34,1.56,.64,1);
+ background:linear-gradient(90deg,#ff2e88,#ff7a1a,#ffd60a,#2ecc71,#00bbf9,#8338ec);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 0 6px rgba(255,46,136,.85)) drop-shadow(0 0 14px rgba(0,187,249,.65));}
+.labs-cursor.is-infinity{width:76px;height:76px;background:rgba(255,93,143,.10);border-color:rgba(255,46,136,.55);
+ box-shadow:0 0 18px rgba(255,46,136,.45),0 0 34px rgba(0,187,249,.30),inset 0 0 16px rgba(255,214,10,.35)}
+.labs-cursor.is-infinity .inf{opacity:1;transform:scale(1) rotate(0deg)}
+.labs-cursor.is-infinity span{opacity:0!important}
+</style>
 <script id="labs-cursor-js">
 (function(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var ring=document.createElement('div');ring.className='labs-cursor';ring.innerHTML='<span>OPEN</span>';
+var ring=document.createElement('div');ring.className='labs-cursor';ring.innerHTML='<span>OPEN</span><i class="inf" aria-hidden="true">\u221e</i>';
 var dot=document.createElement('div');dot.className='labs-cursor-dot';
 document.body.append(ring,dot);
 var mx=innerWidth/2,my=innerHeight/2,x=mx,y=my,raf=null;
@@ -657,6 +676,8 @@ addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;
  document.documentElement.classList.add('has-labs-cursor');
  var t=e.target.closest('a,button,[role="button"],.card,.chip,.art-chip,.sticker');
  ring.classList.toggle('is-hover',!!t);
+ var inf=t&&(t.classList.contains('chip-link')||(t.href&&t.href.indexOf('infloops-studio')>-1));
+ ring.classList.toggle('is-infinity',!!inf); dot.style.opacity=inf?'0':'1';
  if(!raf)raf=requestAnimationFrame(loop)},{passive:true});
 addEventListener('pointerdown',function(){ring.classList.add('is-press')},{passive:true});
 addEventListener('pointerup',function(){ring.classList.remove('is-press')},{passive:true});
