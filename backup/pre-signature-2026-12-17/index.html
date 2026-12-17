@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anurag Tyagi — I Build Websites That Ship | BuildBold.Labs</title>
+<meta name="description" content="Anurag Tyagi is a founder-developer building fast, premium websites with React and Next.js. Founder of infloops.studio under the BuildBold.Labs brand umbrella. B.Tech, MAIT Delhi; 2024 Springer co-author.">
+<link rel="canonical" href="https://anuragtyagi.tech/">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Anurag Tyagi">
+<meta name="theme-color" content="#f3efe4">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Anurag Tyagi">
+<meta property="og:title" content="Anurag Tyagi — I Build Websites That Ship">
+<meta property="og:description" content="Founder-developer of infloops.studio, under BuildBold.Labs. React / Next.js websites, cloud architecture and AI agentic workflows.">
+<meta property="og:url" content="https://anuragtyagi.tech/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Anurag Tyagi — I Build Websites That Ship">
+<meta name="twitter:description" content="Founder-developer of infloops.studio, under BuildBold.Labs. React / Next.js websites, cloud architecture and AI agentic workflows.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c1712'/%3E%3Ctext x='32' y='42' font-family='Arial Black,Arial' font-size='26' font-weight='900' fill='%23c79a2b' text-anchor='middle'%3EAT%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Anurag Tyagi",
+  "url": "https://anuragtyagi.tech/",
+  "email": "mailto:si.anuragtyagi@gmail.com",
+  "jobTitle": "Founder-Developer",
+  "description": "Founder-developer of infloops.studio under the BuildBold.Labs brand umbrella. Builds websites with React and Next.js.",
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "MAIT Delhi" },
+  "worksFor": { "@type": "Organization", "name": "infloops.studio", "url": "https://anuragtyagi-si.github.io/infloops-studio/" },
+  "brand": { "@type": "Brand", "name": "BuildBold.Labs", "url": "https://anuragtyagi.tech/buildbold-labs/" },
+  "sameAs": [
+    "https://github.com/anuragtyagi-si",
+    "https://www.linkedin.com/in/anurag-tyagi-7009302aa"
+  ],
+  "knowsAbout": ["React.js","Next.js","Three.js","TypeScript","JavaScript","Tailwind CSS","Rust","Go","Python","Web3","Blockchain","Cloud Computing","AWS","DevOps","Linux","AI Agentic Workflow"]
+}
+</script>
+<style>
+/* ============ TOKENS ============ */
+@property --angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@property --glow { syntax: "<percentage>"; initial-value: 0%; inherits: false; }
+:root{
+  --paper:#f3efe4; --cream:#fbf8ef; --ink:#101613; --ink-2:#1c2620;
+  --pine:#0c1712; --emerald:#0a5c43; --emerald-bright:#12a37a; --mint:#bfe8d8;
+  --gold:#c79a2b; --gold-soft:#e8cf8f; --line:rgba(16,22,19,.16);
+  --line-light:rgba(243,239,228,.18);
+  --display:"Anton",Impact,sans-serif;
+  --body:"Archivo",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --pad:clamp(1.25rem,5vw,4.5rem);
+  --radius:clamp(1rem,2.5vw,1.75rem);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{
+  font-family:var(--body);background:var(--paper);color:var(--ink);
+  line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip;
+  font-size:clamp(1rem,.95rem + .25vw,1.125rem);
+}
+::selection{background:var(--gold);color:var(--pine)}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.skip-link{position:absolute;left:1rem;top:-4rem;z-index:200;background:var(--pine);color:var(--paper);
+  padding:.7rem 1.1rem;border-radius:0 0 .75rem .75rem;font-weight:700;transition:top .25s var(--ease)}
+.skip-link:focus{top:0}
+/* scroll progress — CSS scroll-driven, progressive enhancement only */
+.progress{position:fixed;inset:0 auto auto 0;height:4px;width:100%;z-index:120;
+  background:linear-gradient(90deg,var(--emerald-bright),var(--gold));
+  transform-origin:0 50%;transform:scaleX(0)}
+@supports (animation-timeline: scroll()){
+  .progress{animation:progress-grow linear both;animation-timeline:scroll(root)}
+  @keyframes progress-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+@view-transition{navigation:auto}
+/* ============ SHARED ============ */
+.wrap{width:min(1440px,100%);margin-inline:auto;padding-inline:var(--pad)}
+.label{font-family:var(--mono);font-size:.82rem;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;display:inline-flex;align-items:center;gap:.6rem}
+.label::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--gold);flex:none}
+.h-display{font-family:var(--display);text-transform:uppercase;line-height:.92;letter-spacing:.005em;font-weight:400}
+.outline-text{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.outline-paper{color:transparent;-webkit-text-stroke:2px var(--paper)}
+.outline-gold{color:transparent;-webkit-text-stroke:2px var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:.6rem;font-weight:700;font-size:.98rem;
+  padding:.9rem 1.5rem;border-radius:999px;border:2px solid var(--ink);text-decoration:none;
+  transition:transform .3s var(--ease),background .3s,color .3s,box-shadow .3s;cursor:pointer;
+  min-height:48px;background:transparent;color:var(--ink)}
+.btn svg{width:1.15rem;height:1.15rem;flex:none}
+.btn:hover{transform:translateY(-3px)}
+.btn:active{transform:translateY(-1px) scale(.98)}
+.btn-solid{background:var(--emerald);border-color:var(--emerald);color:#fff;box-shadow:0 10px 24px -10px rgba(10,92,67,.65)}
+.btn-solid:hover{background:var(--pine);border-color:var(--pine)}
+.btn-gold{background:var(--gold);border-color:var(--gold);color:var(--pine);box-shadow:0 10px 24px -10px rgba(199,154,43,.8)}
+.btn-gold:hover{background:var(--gold-soft)}
+.btn-ghost:hover{background:var(--ink);color:var(--paper)}
+.btn-light{border-color:var(--paper);color:var(--paper)}
+.btn-light:hover{background:var(--paper);color:var(--pine)}
+section{position:relative}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1.25rem;margin-bottom:clamp(2rem,5vw,3.5rem)}
+.sec-title{font-size:clamp(2.6rem,7.5vw,5.5rem);margin-top:.9rem}
+.sec-note{max-width:26rem;color:var(--ink-2);font-size:1rem}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:clamp(2rem,5vw,3rem)}
+.pillar{border:2px solid var(--ink);border-radius:var(--radius);padding:1.4rem;background:var(--cream);
+  transition:transform .35s var(--ease),box-shadow .35s}
+.pillar:hover{transform:translateY(-6px) rotate(-.5deg);box-shadow:6px 6px 0 var(--ink)}
+.pillar .p-num{font-family:var(--mono);font-weight:600;color:var(--emerald);font-size:.85rem}
+.pillar h3{font-family:var(--display);text-transform:uppercase;font-size:1.7rem;font-weight:400;margin:.35rem 0 .4rem}
+.pillar p{font-size:.95rem;color:var(--ink-2)}
+/* ============ HEADER ============ */
+header{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1.5px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.85rem}
+.brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;font-weight:800}
+.brand-mark{width:2.6rem;height:2.6rem;border-radius:.8rem;background:var(--pine);color:var(--gold);
+  display:grid;place-items:center;font-family:var(--display);font-size:1.05rem;letter-spacing:.04em;
+  border:2px solid var(--gold);transition:transform .4s var(--ease)}
+.brand:hover .brand-mark{transform:rotate(-8deg) scale(1.06)}
+.brand small{display:block;font-family:var(--mono);font-weight:500;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--emerald)}
+.nav-links{display:flex;gap:1.6rem;list-style:none}
+.nav-links a{text-decoration:none;font-weight:600;font-size:.95rem;position:relative;padding:.35rem 0}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--gold);
+  transform:scaleX(0);transform-origin:100% 50%;transition:transform .35s var(--ease)}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:0 50%}
+.nav-cta{display:flex;gap:.6rem}
+.nav-cta .btn{padding:.6rem 1.15rem;min-height:44px;font-size:.9rem}
+/* ============ HERO ============ */
+.hero{padding:clamp(2.5rem,7vw,5.5rem) 0 clamp(2rem,5vw,3.5rem);overflow:clip}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(38rem 26rem at 88% -6%,rgba(18,163,122,.20),transparent 62%),
+    radial-gradient(30rem 22rem at -8% 72%,rgba(199,154,43,.22),transparent 60%)}
+.hero .wrap{position:relative}
+.hero-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:clamp(1.5rem,4vw,3rem)}
+.hierarchy{font-family:var(--mono);font-size:.85rem;font-weight:600;letter-spacing:.06em;
+  border:1.5px solid var(--ink);border-radius:999px;padding:.45rem 1rem;background:var(--cream)}
+.hierarchy b{color:var(--emerald)}
+.hierarchy .sep{color:var(--gold);font-weight:700;padding-inline:.15rem}
+.hero h1{font-size:clamp(3.6rem,15.5vw,14.5rem)}
+.hero h1 .line{display:block}
+.hero h1 .dot{color:var(--gold);-webkit-text-stroke:0}
+.hero-promise{font-size:clamp(1.9rem,5.2vw,4rem);margin-top:clamp(1rem,3vw,1.75rem)}
+.hero-promise .ship{color:var(--emerald);position:relative;white-space:nowrap}
+.hero-promise .ship::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.14em;
+  background:var(--gold);border-radius:99px;z-index:-1;opacity:.85}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);
+  align-items:end;margin-top:clamp(1.75rem,4vw,2.75rem)}
+.hero-sub{font-size:clamp(1.05rem,1rem + .4vw,1.25rem);max-width:36rem;color:var(--ink-2)}
+.hero-sub strong{color:var(--ink)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.hero-meta{display:grid;gap:.7rem}
+.meta-chip{display:flex;align-items:center;gap:.8rem;border:1.5px solid var(--line);background:var(--cream);
+  border-radius:1rem;padding:.85rem 1.1rem;font-weight:600;font-size:.95rem;
+  transition:transform .3s var(--ease),border-color .3s}
+.meta-chip:hover{transform:translateX(6px);border-color:var(--emerald)}
+.meta-chip svg{width:1.3rem;height:1.3rem;color:var(--emerald);flex:none}
+.meta-chip small{display:block;font-weight:500;color:var(--ink-2);font-size:.82rem}
+.sticker{position:absolute;right:var(--pad);top:clamp(6rem,14vw,10rem);width:clamp(6.5rem,11vw,9.5rem);
+  aspect-ratio:1;border-radius:50%;background:var(--gold);color:var(--pine);display:grid;place-items:center;
+  text-align:center;font-family:var(--mono);font-weight:600;font-size:.72rem;letter-spacing:.1em;
+  text-transform:uppercase;line-height:1.5;padding:1rem;transform:rotate(10deg);
+  border:2px dashed var(--pine);box-shadow:0 16px 32px -14px rgba(199,154,43,.9);z-index:2}
+.sticker b{font-family:var(--display);font-size:1.35rem;letter-spacing:.03em;display:block}
+/* marquee */
+.marquee{background:var(--emerald);color:var(--paper);overflow:hidden;padding:.95rem 0;
+  border-block:2px solid var(--pine);transform:rotate(-1.1deg) scale(1.02);margin-block:1.2rem}
+.marquee-track{display:flex;width:max-content;animation:marquee-move 26s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{font-family:var(--display);text-transform:uppercase;font-size:clamp(1.3rem,3vw,2rem);
+  padding-inline:1.4rem;white-space:nowrap;display:flex;align-items:center;gap:2.8rem}
+.marquee-track i{font-style:normal;color:var(--gold-soft)}
+@keyframes marquee-move{to{transform:translateX(-50%)}}
+/* ============ FEATURED WORK ============ */
+.work{padding:clamp(3.5rem,8vw,6.5rem) 0}
+.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.25rem,3vw,2rem)}
+.project{border-radius:calc(var(--radius) + .4rem);padding:clamp(1.75rem,4vw,3rem);position:relative;
+  overflow:clip;display:flex;flex-direction:column;gap:1.1rem;isolation:isolate;
+  transition:transform .45s var(--ease),box-shadow .45s}
+.project:hover{transform:translateY(-8px)}
+.project::after{content:attr(data-ghost);position:absolute;right:-.1em;bottom:-.28em;z-index:-1;
+  font-family:var(--display);text-transform:uppercase;font-size:clamp(6rem,14vw,11rem);line-height:1;
+  color:transparent;-webkit-text-stroke:1.5px rgba(243,239,228,.22);pointer-events:none}
+.project-labs{background:linear-gradient(150deg,var(--emerald) 0%,var(--pine) 88%);color:var(--paper);
+  box-shadow:0 30px 60px -30px rgba(10,92,67,.8)}
+.project-infloop{background:var(--pine);color:var(--paper);box-shadow:0 30px 60px -30px rgba(12,23,18,.9)}
+.project .label{color:var(--gold-soft)}
+.project h3{font-size:clamp(2.15rem,4.2vw,3.6rem)}
+.project h3 .accent{color:var(--gold)}
+.project p{color:rgba(243,239,228,.88);max-width:30rem}
+.project .honest{font-family:var(--mono);font-size:.8rem;letter-spacing:.04em;color:var(--mint);
+  border-left:3px solid var(--gold);padding-left:.85rem}
+.chip-row{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none}
+.chip{font-family:var(--mono);font-size:.78rem;font-weight:600;letter-spacing:.05em;
+  border:1.5px solid var(--line-light);border-radius:999px;padding:.38rem .85rem}
+.project .btn{align-self:flex-start;margin-top:auto}
+.loop-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;list-style:none;margin-top:.4rem}
+.loop-steps li{border:1.5px solid var(--line-light);border-radius:1rem;padding:.85rem .8rem;background:rgba(243,239,228,.05)}
+.loop-steps b{font-family:var(--display);text-transform:uppercase;font-weight:400;font-size:1.05rem;display:block;color:var(--gold-soft)}
+.loop-steps span{font-size:.8rem;color:rgba(243,239,228,.8);line-height:1.4;display:block;margin-top:.25rem}
+.team-line{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;font-size:.92rem;color:rgba(243,239,228,.9)}
+.team-line b{color:var(--gold-soft)}
+/* proof strip */
+.proof{background:var(--ink);color:var(--paper);padding:clamp(2.25rem,5vw,3.5rem) 0}
+.proof-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.proof-item{border-top:3px solid var(--gold);padding-top:1rem}
+.proof-item h3{font-family:var(--display);text-transform:uppercase;font-weight:400;font-size:1.45rem;line-height:1.1}
+.proof-item p{font-size:.92rem;color:rgba(243,239,228,.78);margin-top:.45rem}
+.proof-item a{color:var(--gold-soft);font-weight:700;text-underline-offset:3px}
+/* ============ SERVICES ============ */
+.services{padding:clamp(3.5rem,8vw,6.5rem) 0}
+.service-list{border-top:2px solid var(--ink)}
+.service{display:grid;grid-template-columns:7rem minmax(0,1fr) minmax(0,1.1fr);gap:clamp(1rem,3vw,2.5rem);
+  padding:clamp(1.6rem,3.5vw,2.4rem) .75rem;border-bottom:2px solid var(--ink);align-items:start;
+  transition:background .35s,padding-left .35s var(--ease);border-radius:.5rem}
+.service:hover{background:var(--cream);padding-left:1.4rem}
+.service .num{font-family:var(--display);font-size:clamp(2rem,4.5vw,3.2rem);color:transparent;
+  -webkit-text-stroke:2px var(--emerald);line-height:1}
+.service h3{font-size:clamp(1.7rem,3.6vw,2.7rem)}
+.service .kicker{font-family:var(--mono);font-size:.78rem;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--emerald);display:block;margin-bottom:.5rem}
+.service p{color:var(--ink-2);max-width:34rem}
+.service .chip-row{margin-top:1rem}
+.service .chip{border-color:var(--line);color:var(--ink-2)}
+/* ============ RATES ============ */
+.rates{background:var(--pine);color:var(--paper);padding:clamp(3.5rem,8vw,6.5rem) 0;overflow:clip}
+.rates::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(40rem 24rem at 92% 0%,rgba(18,163,122,.28),transparent 60%),
+             radial-gradient(30rem 20rem at 0% 100%,rgba(199,154,43,.18),transparent 60%)}
+.rates .wrap{position:relative}
+.rates .sec-note{color:rgba(243,239,228,.8)}
+.rate-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.1rem,2.5vw,1.75rem);align-items:stretch}
+.rate{background:var(--cream);color:var(--ink);border-radius:calc(var(--radius) + .3rem);
+  padding:clamp(1.6rem,3vw,2.3rem);display:flex;flex-direction:column;gap:1rem;position:relative;
+  transition:transform .45s var(--ease)}
+.rate:hover{transform:translateY(-8px)}
+.rate .tier{font-family:var(--mono);font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  font-size:.8rem;color:var(--emerald);display:flex;justify-content:space-between;align-items:center}
+.rate h3{font-size:clamp(1.8rem,3vw,2.4rem)}
+.rate .price{display:flex;align-items:baseline;gap:.55rem;flex-wrap:wrap}
+.rate .price .from{font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-2)}
+.rate .price .amount{font-family:var(--display);font-size:clamp(3.2rem,6vw,4.6rem);line-height:1;color:var(--emerald)}
+.rate .price .per{font-weight:700;color:var(--ink-2)}
+.rate p{color:var(--ink-2);font-size:.97rem}
+.rate ul{list-style:none;display:grid;gap:.6rem;margin-top:.2rem}
+.rate li{display:flex;gap:.65rem;align-items:start;font-size:.95rem;font-weight:500}
+.rate li svg{width:1.15rem;height:1.15rem;color:var(--emerald);flex:none;margin-top:.15rem}
+.rate .btn{margin-top:auto;justify-content:center}
+.rate-featured{background:var(--gold);color:var(--pine);transform:scale(1.03);
+  box-shadow:0 34px 64px -28px rgba(199,154,43,.85)}
+.rate-featured:hover{transform:scale(1.03) translateY(-8px)}
+.rate-featured .tier,.rate-featured .price .amount{color:var(--pine)}
+.rate-featured p,.rate-featured .price .from,.rate-featured .price .per{color:rgba(12,23,18,.78)}
+.rate-featured li svg{color:var(--pine)}
+.rate-badge{position:absolute;top:-1rem;right:1.4rem;background:var(--pine);color:var(--gold-soft);
+  font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  padding:.45rem .9rem;border-radius:999px;transform:rotate(3deg)}
+@supports (background:conic-gradient(from var(--angle),red,blue)){
+  .rate-featured::before{content:"";position:absolute;inset:-3px;border-radius:inherit;z-index:-1;
+    background:conic-gradient(from var(--angle),var(--gold),var(--emerald-bright),var(--gold-soft),var(--gold));
+    animation:spin-angle 6s linear infinite}
+  @keyframes spin-angle{to{--angle:360deg}}
+}
+.hourly{margin-top:clamp(1.5rem,3vw,2.25rem);border:2px dashed rgba(243,239,228,.45);border-radius:var(--radius);
+  padding:clamp(1.4rem,3vw,2rem);display:flex;flex-wrap:wrap;align-items:center;gap:1.25rem 2.5rem;
+  justify-content:space-between;background:rgba(243,239,228,.04)}
+.hourly .h-price{font-family:var(--display);font-size:clamp(2.6rem,5.5vw,4rem);line-height:1}
+.hourly .h-price span{color:var(--gold)}
+.hourly p{max-width:30rem;color:rgba(243,239,228,.85)}
+.rates-fine{margin-top:1.4rem;font-family:var(--mono);font-size:.8rem;color:rgba(243,239,228,.65);letter-spacing:.03em}
+/* ============ SKILLS ============ */
+.skills{padding:clamp(3.5rem,8vw,6.5rem) 0;overflow:clip}
+.kinetic{font-family:var(--display);text-transform:uppercase;text-align:center;line-height:1;
+  font-size:clamp(1.9rem,6vw,5rem);letter-spacing:.18em;margin-bottom:clamp(2rem,5vw,3.5rem);
+  color:var(--ink);white-space:nowrap}
+.kinetic .k-outline{color:transparent;-webkit-text-stroke:2px var(--emerald)}
+.kinetic .k-gold{color:var(--gold)}
+.skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(1.1rem,2.5vw,1.75rem)}
+.skill-group{border:2px solid var(--ink);border-radius:var(--radius);padding:clamp(1.5rem,3vw,2.2rem);
+  background:var(--cream);transition:transform .4s var(--ease),box-shadow .4s}
+.skill-group:hover{transform:translateY(-6px);box-shadow:7px 7px 0 var(--emerald)}
+.skill-group:nth-child(2):hover{box-shadow:7px 7px 0 var(--gold)}
+.skill-group:nth-child(3):hover{box-shadow:7px 7px 0 var(--gold)}
+.skill-group header{display:flex;align-items:center;gap:.9rem;margin-bottom:1.3rem;position:static;
+  background:none;border:none;backdrop-filter:none}
+.skill-group header .g-icon{width:3rem;height:3rem;border-radius:1rem;background:var(--pine);color:var(--gold);
+  display:grid;place-items:center;flex:none}
+.skill-group header .g-icon svg{width:1.5rem;height:1.5rem}
+.skill-group h3{font-size:clamp(1.5rem,2.8vw,2.1rem)}
+.skill-group .g-sub{font-family:var(--mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--emerald)}
+.skill-tags{display:flex;flex-wrap:wrap;gap:.55rem;list-style:none}
+.skill-tags li{font-weight:700;font-size:.95rem;border:1.5px solid var(--ink);border-radius:999px;
+  padding:.5rem 1rem;background:var(--paper);transition:all .3s var(--ease);cursor:default}
+.skill-tags li:hover{background:var(--emerald);border-color:var(--emerald);color:#fff;transform:translateY(-3px) rotate(-1.5deg)}
+.skill-tags li:nth-child(even):hover{background:var(--gold);border-color:var(--gold);color:var(--pine);transform:translateY(-3px) rotate(1.5deg)}
+.toolbox{margin-top:clamp(2rem,4vw,3rem);background:var(--ink);color:var(--paper);border-radius:var(--radius);
+  padding:clamp(1.6rem,3vw,2.4rem)}
+.toolbox h3{font-size:clamp(1.6rem,3.4vw,2.5rem);margin:.7rem 0 1.2rem}
+.toolbox .label{color:var(--gold-soft)}
+.tool-strip{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none}
+.tool-strip li{font-family:var(--mono);font-weight:600;font-size:.88rem;border:1.5px solid var(--line-light);
+  border-radius:.8rem;padding:.65rem 1.05rem;display:flex;align-items:center;gap:.55rem;
+  transition:all .3s var(--ease)}
+.tool-strip li::before{content:"";width:.5rem;height:.5rem;border-radius:2px;background:var(--gold);transform:rotate(45deg)}
+.tool-strip li:hover{border-color:var(--gold);transform:translateY(-3px);background:rgba(199,154,43,.12)}
+/* ============ ABOUT ============ */
+.about{background:linear-gradient(180deg,var(--cream),#efe6cf);padding:clamp(3.5rem,8vw,6.5rem) 0;
+  border-block:2px solid var(--ink)}
+.about-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.about-copy p{font-size:clamp(1.05rem,1rem + .35vw,1.22rem);color:var(--ink-2);margin-bottom:1.25rem;max-width:38rem}
+.about-copy p strong{color:var(--ink)}
+.about-copy a{color:var(--emerald);font-weight:700;text-underline-offset:3px}
+.about-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+.monogram{background:var(--pine);color:var(--paper);border-radius:calc(var(--radius) + .4rem);
+  padding:clamp(1.8rem,3.5vw,2.6rem);position:relative;overflow:clip;
+  box-shadow:10px 10px 0 var(--gold)}
+.monogram .big-at{font-family:var(--display);font-size:clamp(5.5rem,11vw,8.5rem);line-height:.95;color:var(--gold)}
+.monogram .big-at span{color:transparent;-webkit-text-stroke:2px var(--paper)}
+.monogram h3{font-size:1.9rem;margin:.6rem 0 .3rem}
+.monogram .role{font-family:var(--mono);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mint)}
+.fact-list{list-style:none;margin-top:1.6rem;display:grid;gap:0}
+.fact-list li{display:flex;justify-content:space-between;gap:1rem;padding:.85rem 0;
+  border-top:1px solid var(--line-light);font-size:.95rem}
+.fact-list b{color:var(--gold-soft);text-align:right}
+.fact-list span{color:rgba(243,239,228,.75)}
+/* ============ CONTACT / FOOTER ============ */
+.contact{background:var(--pine);color:var(--paper);padding:clamp(4rem,9vw,7rem) 0 clamp(2.5rem,5vw,4rem);overflow:clip}
+.contact::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(44rem 26rem at 50% -10%,rgba(18,163,122,.32),transparent 62%)}
+.contact .wrap{position:relative;text-align:center}
+.contact .label{color:var(--gold-soft)}
+.lets-talk{font-size:clamp(4rem,15.5vw,14rem);margin:1rem 0 .5rem}
+.lets-talk a{text-decoration:none;display:inline-block;transition:transform .4s var(--ease)}
+.lets-talk a:hover{transform:scale(1.02) rotate(-.6deg)}
+.contact-sub{max-width:34rem;margin:1rem auto 2.2rem;color:rgba(243,239,228,.85);font-size:1.1rem}
+.contact-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem}
+footer{background:var(--pine);color:rgba(243,239,228,.72);border-top:1px solid var(--line-light);
+  padding:1.8rem 0 2.2rem;font-size:.9rem}
+.footer-grid{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem}
+.footer-grid .hierarchy{background:transparent;border-color:var(--line-light);color:var(--paper)}
+.footer-grid .hierarchy b{color:var(--mint)}
+.to-top{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;color:var(--paper);
+  text-decoration:none;border:1.5px solid var(--line-light);border-radius:999px;padding:.6rem 1.1rem;min-height:44px;
+  transition:all .3s var(--ease)}
+.to-top svg{width:1rem;height:1rem}
+.to-top:hover{background:var(--gold);color:var(--pine);border-color:var(--gold)}
+/* scroll-driven reveal (progressive; content visible without support) */
+@supports (animation-timeline: view()){
+  .css-reveal{animation:css-rise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+  @keyframes css-rise{from{opacity:.25;transform:translateY(34px)}to{opacity:1;transform:none}}
+}
+/* ============ RESPONSIVE ============ */
+@media (max-width:1020px){
+  .work-grid,.about-grid{grid-template-columns:1fr}
+  .proof-grid{grid-template-columns:repeat(2,1fr)}
+  .rate-grid{grid-template-columns:1fr;max-width:32rem;margin-inline:auto}
+  .rate-featured{transform:none}.rate-featured:hover{transform:translateY(-8px)}
+  .nav-links{display:none}
+  .sticker{display:none}
+}
+@media (max-width:760px){
+  .hero-grid,.skill-grid{grid-template-columns:1fr}
+  .pillars{grid-template-columns:1fr}
+  .service{grid-template-columns:1fr;gap:.6rem}
+  .service .num{font-size:1.9rem}
+  .loop-steps{grid-template-columns:repeat(2,1fr)}
+  .kinetic{letter-spacing:.1em;white-space:normal}
+  .nav-cta .btn-ghost{display:none}
+  .brand small{display:none}
+}
+@media (max-width:440px){
+  .proof-grid{grid-template-columns:1fr}
+  .loop-steps{grid-template-columns:1fr 1fr}
+  .hero-actions .btn,.contact-actions .btn{width:100%;justify-content:center}
+  .hourly{flex-direction:column;align-items:flex-start}
+  .outline-text{-webkit-text-stroke-width:1.4px}
+  .outline-paper,.outline-gold{-webkit-text-stroke-width:1.4px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .marquee-track{animation:none;flex-wrap:wrap;width:auto}
+  .progress{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Anurag Tyagi — home">
+      <span class="brand-mark" aria-hidden="true">AT</span>
+      <span>Anurag Tyagi<small>BuildBold.Labs</small></span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#rates">Rates</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <span>Menu</span>
+    </button>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="/anurag-tyagi-resume-2026.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+        Resume
+      </a>
+      <a class="btn btn-solid" href="#contact">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.5 8.5 0 1 1 16.1-3.8Z"/></svg>
+        Let&rsquo;s Talk
+      </a>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile" hidden>
+    <a href="#work">Work</a><a href="#services">Services</a><a href="#rates">Rates</a>
+    <a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <a href="/anurag-tyagi-resume-2026.pdf" download>Download Resume (PDF)</a>
+  </nav>
+</header>
+
+<main id="main">
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-top">
+      <p class="label">( Portfolio — Founder-Developer )</p>
+      <p class="hierarchy"><b>BuildBold.Labs</b><span class="sep" aria-hidden="true">&rsaquo;</span>infloops.studio</p>
+    </div>
+    <div class="sticker" aria-hidden="true"><span><b>Ship It</b>Design · Build · Launch</span></div>
+    <h1 class="h-display">
+      <span class="line split-line">Anurag</span>
+      <span class="line outline-text split-line">Tyagi<span class="dot">.</span></span>
+    </h1>
+    <p class="hero-promise h-display">I build websites<br>that <span class="ship">ship.</span></p>
+    <div class="hero-grid">
+      <div>
+        <p class="hero-sub">I&rsquo;m a <strong>founder-developer</strong> who designs and builds fast, premium websites with <strong>React and Next.js</strong> — then deploys them properly, with the cloud and DevOps work done right. No half-finished handoffs. What we agree is what goes live.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid magnetic" href="#work">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/><path d="M8 21h8"/></svg>
+            View Featured Work
+          </a>
+          <a class="btn btn-gold magnetic" href="/anurag-tyagi-resume-2026.pdf" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><path d="M12 12v6"/><path d="m9.5 15.5 2.5 2.5 2.5-2.5"/></svg>
+            Download Resume
+          </a>
+          <a class="btn btn-ghost magnetic" href="#rates">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 6.5c-.8-1.2-2.6-2-5-2-3 0-5 1.6-5 3.8 0 5 10 2.7 10 7 0 2.2-2.2 3.7-5 3.7-2.6 0-4.5-1-5.3-2.4"/></svg>
+            See Project Rates
+          </a>
+        </div>
+      </div>
+      <div class="hero-meta">
+        <div class="meta-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5Z"/><path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5"/></svg>
+          <span>B.Tech, MAIT Delhi<small>Engineering foundation, builder mindset</small></span>
+        </div>
+        <div class="meta-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+          <span>2024 Springer Co-Author<small>Peer-reviewed, published research</small></span>
+        </div>
+        <div class="meta-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1.5 1.2-2 5-2 5s3.8-.5 5-2"/><path d="M14 4c3-2 7-2 7-2s0 4-2 7l-8 8H7v-4Z"/><circle cx="15" cy="9" r="2"/></svg>
+          <span>Founder-Developer, infloops.studio<small>Founded 11 Nov 2026, under BuildBold.Labs</small></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Websites That Ship <i>&#10022;</i> React <i>&#10022;</i> Next.js <i>&#10022;</i> Design <i>&#10022;</i> Cloud <i>&#10022;</i> DevOps <i>&#10022;</i> AI Workflows <i>&#10022;</i></span>
+    <span>Websites That Ship <i>&#10022;</i> React <i>&#10022;</i> Next.js <i>&#10022;</i> Design <i>&#10022;</i> Cloud <i>&#10022;</i> DevOps <i>&#10022;</i> AI Workflows <i>&#10022;</i></span>
+  </div>
+</div>
+
+<!-- ================= FEATURED WORK ================= -->
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="label">( Featured Work )</p>
+        <h2 class="h-display sec-title">The Brands<br><span class="outline-text">I&rsquo;m Building</span></h2>
+      </div>
+      <p class="sec-note">Two live builds, one hierarchy. BuildBold.Labs is the mother brand; infloops.studio is the studio shipping under it. Both are live — open them and judge the work yourself.</p>
+    </div>
+
+    <div class="work-grid">
+      <article class="project project-labs reveal" data-ghost="Labs">
+        <p class="label">( 01 — Mother Brand )</p>
+        <h3 class="h-display">BuildBold<span class="accent">.Labs</span></h3>
+        <p>The umbrella brand housing my studios, brands and future companies. One roof, one standard: bold design, honest engineering, work that actually launches.</p>
+        <p class="honest">Honest note: BuildBold.Labs is a brand umbrella under my sole proprietorship today — not yet a registered company. The ambition is bigger; the paperwork will catch up.</p>
+        <ul class="chip-row">
+          <li class="chip">Brand Umbrella</li>
+          <li class="chip">Studios &amp; Brands</li>
+          <li class="chip">Design + Engineering</li>
+        </ul>
+        <a class="btn btn-gold" href="https://anuragtyagi.tech/buildbold-labs/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+          Visit BuildBold.Labs
+        </a>
+      </article>
+
+      <article class="project project-infloop reveal" data-ghost="Loop">
+        <p class="label">( 02 — The Studio )</p>
+        <h3 class="h-display">Infloops<span class="accent">.studio</span></h3>
+        <p>infloops.studio <em>is</em> infloop — one brand, one product vision: creator performance, measured honestly. Founded 11 Nov 2026. The loop runs in four moves:</p>
+        <ol class="loop-steps">
+          <li><b>Seed</b><span>Start with an idea worth testing</span></li>
+          <li><b>Capture</b><span>Record the work as it happens</span></li>
+          <li><b>Prove</b><span>Show real performance, not claims</span></li>
+          <li><b>Remix</b><span>Learn, iterate, go again</span></li>
+        </ol>
+        <div class="team-line">
+          <span><b>Anurag Tyagi</b> — Founder-Developer</span>
+          <span><b>Keshav Tyagi</b> — Second Developer</span>
+        </div>
+        <a class="btn btn-gold" href="https://anuragtyagi-si.github.io/infloops-studio/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+          Visit Infloops.studio
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- honest proof strip -->
+<section class="proof" aria-label="Proof of work">
+  <div class="wrap">
+    <p class="label" style="color:var(--gold-soft)">( Honest Proof — No Inflated Claims )</p>
+    <div class="proof-grid" style="margin-top:1.8rem">
+      <div class="proof-item reveal">
+        <h3>Live Brand Sites</h3>
+        <p><a href="https://anuragtyagi.tech/buildbold-labs/" target="_blank" rel="noopener">BuildBold.Labs</a> and <a href="https://anuragtyagi-si.github.io/infloops-studio/" target="_blank" rel="noopener">infloops.studio</a> are deployed and open to inspect.</p>
+      </div>
+      <div class="proof-item reveal">
+        <h3>This Portfolio</h3>
+        <p><a href="https://anuragtyagi.tech/">anuragtyagi.tech</a> — designed, built and shipped by me, end to end.</p>
+      </div>
+      <div class="proof-item reveal">
+        <h3>Springer Paper, 2024</h3>
+        <p>Co-author of peer-reviewed research. <a href="https://doi.org/10.1007/978-981-97-6349-8_8" target="_blank" rel="noopener">Read it via the DOI</a>.</p>
+      </div>
+      <div class="proof-item reveal">
+        <h3>Open Code</h3>
+        <p>Work in the open on <a href="https://github.com/anuragtyagi-si" target="_blank" rel="noopener">GitHub — @anuragtyagi-si</a>. Judge the commits, not the pitch.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="label">( Services &amp; Expertise )</p>
+        <h2 class="h-display sec-title">What I Can<br><span class="outline-text">Do For You</span></h2>
+      </div>
+      <p class="sec-note">A small, senior setup: you talk to the person who designs, builds and deploys. Three pillars hold every project up.</p>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar reveal">
+        <span class="p-num">Pillar / 01</span>
+        <h3>Design With Intent</h3>
+        <p>Every layout decision earns its place. Premium, modern, and built around your goal — never decoration for its own sake.</p>
+      </div>
+      <div class="pillar reveal">
+        <span class="p-num">Pillar / 02</span>
+        <h3>Build It Properly</h3>
+        <p>Clean React / Next.js code, responsive on every screen, accessible, and fast. The boring parts done right, so nothing breaks later.</p>
+      </div>
+      <div class="pillar reveal">
+        <span class="p-num">Pillar / 03</span>
+        <h3>Ship &amp; Support</h3>
+        <p>Deployed, indexed and verified live — then handed over cleanly, with the keys in your hands and me reachable after launch.</p>
+      </div>
+    </div>
+
+    <div class="service-list">
+      <article class="service reveal">
+        <span class="num" aria-hidden="true">(01)</span>
+        <div>
+          <span class="kicker">Website Design &amp; Build</span>
+          <h3 class="h-display">A Site That Looks Premium On Every Screen</h3>
+        </div>
+        <div>
+          <p>Portfolio, business or product site — designed from scratch around your brand, fluid from a small phone to a wide monitor, with motion that feels expensive and content that stays readable.</p>
+          <ul class="chip-row"><li class="chip">Website Design</li><li class="chip">Responsive Layout</li><li class="chip">Motion &amp; Interaction</li></ul>
+        </div>
+      </article>
+
+      <article class="service reveal">
+        <span class="num" aria-hidden="true">(02)</span>
+        <div>
+          <span class="kicker">React / Next.js Development</span>
+          <h3 class="h-display">Fast Front-Ends That Stay Maintainable</h3>
+        </div>
+        <div>
+          <p>TypeScript-first React and Next.js builds with Tailwind CSS — component systems your future self (or your next developer) can actually extend, plus Three.js when a 3D moment earns its place.</p>
+          <ul class="chip-row"><li class="chip">React.js</li><li class="chip">Next.js</li><li class="chip">TypeScript</li><li class="chip">Tailwind CSS</li><li class="chip">Three.js</li></ul>
+        </div>
+      </article>
+
+      <article class="service reveal">
+        <span class="num" aria-hidden="true">(03)</span>
+        <div>
+          <span class="kicker">Cloud, DevOps &amp; Architecture</span>
+          <h3 class="h-display">Deployed Properly, Not Just Uploaded</h3>
+        </div>
+        <div>
+          <p>Solution architecture and AWS cloud setup with DevOps discipline: domains, HTTPS, SEO basics, search indexing and monitoring checked live — so launch day is a verification, not a gamble.</p>
+          <ul class="chip-row"><li class="chip">AWS Cloud Engineer</li><li class="chip">Solution Architect</li><li class="chip">DevOps</li><li class="chip">Linux</li></ul>
+        </div>
+      </article>
+
+      <article class="service reveal">
+        <span class="num" aria-hidden="true">(04)</span>
+        <div>
+          <span class="kicker">AI Agentic Workflows</span>
+          <h3 class="h-display">Automation That Does Real Work</h3>
+        </div>
+        <div>
+          <p>AI agentic workflows designed with a human in control: research, drafting, triage and repetitive operations handled by agents, with quality checks before anything reaches your customers.</p>
+          <ul class="chip-row"><li class="chip">AI Agentic Workflow</li><li class="chip">Claude Engineer</li><li class="chip">Python</li><li class="chip">Web3 / Blockchain</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RATES ================= -->
+<section class="rates" id="rates">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="label" style="color:var(--gold-soft)">( Project Rates — Website Making )</p>
+        <h2 class="h-display sec-title">Clear Prices,<br><span class="outline-paper">No Guesswork</span></h2>
+      </div>
+      <p class="sec-note">React / Next.js website packages with honest starting prices. Tell me the scope, and the final quote is fixed before work begins — no surprises mid-project.</p>
+    </div>
+
+    <div class="rate-grid">
+      <article class="rate reveal">
+        <p class="tier"><span>Basic</span><span>Package 01</span></p>
+        <h3 class="h-display">The Focused Start</h3>
+        <p class="price"><span class="from">Starting at</span><span class="amount">$80</span><span class="per">/ project</span></p>
+        <p>A focused starting point for a small site or a single strong presence — clean, modern and live without the bloat.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Custom design, built from scratch</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Fully responsive on phone, tablet &amp; desktop</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>React / Next.js build, deployed live</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>SEO basics: titles, meta, sitemap</li>
+        </ul>
+        <a class="btn btn-solid" href="mailto:si.anuragtyagi@gmail.com?subject=Basic%20website%20package%20(starting%20at%20%2480)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          Start With Basic
+        </a>
+      </article>
+
+      <article class="rate rate-featured reveal">
+        <span class="rate-badge">Balanced Scope</span>
+        <p class="tier"><span>Standard</span><span>Package 02</span></p>
+        <h3 class="h-display">The Growing Business Site</h3>
+        <p class="price"><span class="from">Starting at</span><span class="amount">$180</span><span class="per">/ project</span></p>
+        <p>For a growing business that needs more sections, richer design and a site that can carry real content with confidence.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Everything in Basic, with a larger scope</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Richer sections &amp; polished motion</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Contact flow wired to your inbox</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Launch checks verified live</li>
+        </ul>
+        <a class="btn" style="background:var(--pine);border-color:var(--pine);color:var(--paper)" href="mailto:si.anuragtyagi@gmail.com?subject=Standard%20website%20package%20(starting%20at%20%24180)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          Start With Standard
+        </a>
+      </article>
+
+      <article class="rate reveal">
+        <p class="tier"><span>Premium</span><span>Package 03</span></p>
+        <h3 class="h-display">The Custom Flagship</h3>
+        <p class="price"><span class="from">Starting at</span><span class="amount">$350</span><span class="per">/ project</span></p>
+        <p>For a larger, custom build where design, interactivity and architecture all need to be a level above the template crowd.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Everything in Standard, custom scope</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Advanced interaction &amp; animation</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Cloud / deployment architecture included</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Clean handover, keys in your hands</li>
+        </ul>
+        <a class="btn btn-solid" href="mailto:si.anuragtyagi@gmail.com?subject=Premium%20website%20package%20(starting%20at%20%24350)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          Start With Premium
+        </a>
+      </article>
+    </div>
+
+    <div class="hourly reveal">
+      <div>
+        <p class="label" style="color:var(--gold-soft)">( Ongoing / Custom Work )</p>
+        <p class="h-price">$108<span>/hr</span></p>
+      </div>
+      <p>Starting hourly rate for ongoing development, improvements, fixes and custom work outside a package. Scope first, estimate before we start — you always know what an hour buys.</p>
+      <a class="btn btn-gold" href="mailto:si.anuragtyagi@gmail.com?subject=Hourly%20work%20enquiry%20(from%20%24108%2Fhr)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        Book Hourly Work
+      </a>
+    </div>
+    <p class="rates-fine">Packages are starting-at prices for React / Next.js website builds. Final quote depends on scope and is agreed in writing before work begins.</p>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section class="skills" id="skills">
+  <div class="wrap">
+    <p class="kinetic reveal" aria-hidden="true">Design <span class="k-gold">&#10022;</span> <span class="k-outline">Build</span> <span class="k-gold">&#10022;</span> Ship</p>
+    <div class="sec-head reveal">
+      <div>
+        <p class="label">( Skills &amp; Expertise )</p>
+        <h2 class="h-display sec-title">The Full<br><span class="outline-text">Toolbox</span></h2>
+      </div>
+      <p class="sec-note">Twenty-four skills, four clusters — from pixel-level front-end craft down to systems, cloud architecture and the AI frontier. Hover a chip; everything here is in active use.</p>
+    </div>
+
+    <div class="skill-grid">
+      <article class="skill-group reveal">
+        <header>
+          <span class="g-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg></span>
+          <span><span class="g-sub">Cluster 01</span><h3 class="h-display">Front-End Craft</h3></span>
+        </header>
+        <ul class="skill-tags">
+          <li>React.js</li><li>Next.js</li><li>Three.js</li><li>TypeScript</li>
+          <li>JavaScript</li><li>CSS</li><li>HTML5</li><li>Tailwind CSS</li><li>Website Design</li>
+        </ul>
+      </article>
+
+      <article class="skill-group reveal">
+        <header>
+          <span class="g-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3"/><path d="M12 15h5"/></svg></span>
+          <span><span class="g-sub">Cluster 02</span><h3 class="h-display">Systems &amp; Languages</h3></span>
+        </header>
+        <ul class="skill-tags">
+          <li>Rust</li><li>Go</li><li>C</li><li>Python</li>
+          <li>Linux</li><li>Ubuntu</li><li>Ryoku (daily driver)</li>
+        </ul>
+      </article>
+
+      <article class="skill-group reveal">
+        <header>
+          <span class="g-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 0 0 .4-8.98A6 6 0 0 0 6.2 8.6 5 5 0 0 0 6.5 19Z"/></svg></span>
+          <span><span class="g-sub">Cluster 03</span><h3 class="h-display">Cloud &amp; Architecture</h3></span>
+        </header>
+        <ul class="skill-tags">
+          <li>Cloud Computing</li><li>AWS Cloud Engineer</li>
+          <li>Solution Architect</li><li>DevOps</li>
+        </ul>
+      </article>
+
+      <article class="skill-group reveal">
+        <header>
+          <span class="g-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3"/><path d="M12 18v3"/><path d="M3 12h3"/><path d="M18 12h3"/><circle cx="12" cy="12" r="3.2"/><path d="m5.6 5.6 2.1 2.1"/><path d="m16.3 16.3 2.1 2.1"/><path d="m18.4 5.6-2.1 2.1"/><path d="m7.7 16.3-2.1 2.1"/></svg></span>
+          <span><span class="g-sub">Cluster 04</span><h3 class="h-display">The Frontier</h3></span>
+        </header>
+        <ul class="skill-tags">
+          <li>Web3</li><li>Blockchain</li>
+          <li>AI Agentic Workflow</li><li>Claude Engineer</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="toolbox reveal">
+      <p class="label">( Everyday&rsquo;s Toolbox )</p>
+      <h3 class="h-display">What&rsquo;s Open On My Screen Daily</h3>
+      <ul class="tool-strip">
+        <li>React</li><li>Next.js</li><li>TypeScript</li><li>Tailwind CSS</li>
+        <li>GSAP</li><li>Git &amp; GitHub</li><li>Linux</li><li>Ryoku</li>
+        <li>AWS</li><li>Python</li><li>Claude</li><li>Three.js</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="label">( About — Founder Story )</p>
+        <h2 class="h-display sec-title">Small Team,<br><span class="outline-text">Serious Standard</span></h2>
+      </div>
+      <p class="sec-note">No account managers, no hand-off telephone game. You work directly with the founder-developer — and a second developer when the build needs four hands.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        <p>I&rsquo;m <strong>Anurag Tyagi</strong>, a <strong>B.Tech graduate of MAIT Delhi</strong> and the founder-developer of <strong>infloops.studio</strong> — founded 11 Nov 2026 under the <strong>BuildBold.Labs</strong> brand umbrella, with my brother <strong>Keshav Tyagi</strong> as second developer.</p>
+        <p>My path runs from research to shipping: in 2024 I co-authored a peer-reviewed paper published by <strong>Springer</strong> (<a href="https://doi.org/10.1007/978-981-97-6349-8_8" target="_blank" rel="noopener">DOI: 10.1007/978-981-97-6349-8_8</a>), and that same rigour — verify, then claim — is how I build websites today. If it isn&rsquo;t checked live, it isn&rsquo;t done.</p>
+        <p>infloops.studio carries the bigger vision: <strong>creator performance, proven honestly</strong> — Seed, Capture, Prove, Remix. BuildBold.Labs is the roof over it and everything that comes next. Client websites get the same treatment as my own brands: designed boldly, engineered cleanly, launched properly.</p>
+        <p>What you see on this page is what exists: live sites you can open, a paper you can read, code you can inspect, and prices you can hold me to. That&rsquo;s the pitch.</p>
+        <div class="about-actions">
+          <a class="btn btn-solid magnetic" href="/anurag-tyagi-resume-2026.pdf" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+            Download Resume (PDF)
+          </a>
+          <a class="btn btn-ghost magnetic" href="https://github.com/anuragtyagi-si" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+            GitHub Profile
+          </a>
+          <a class="btn btn-ghost magnetic" href="https://www.linkedin.com/in/anurag-tyagi-7009302aa" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.49 2.49 0 1 1 0 4.98 2.49 2.49 0 0 1 0-4.98ZM3 9h4v12H3ZM9.5 9h3.8v1.7h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.55c0-1.32-.02-3.03-1.85-3.03-1.85 0-2.13 1.44-2.13 2.94V21h-4Z"/></svg>
+            LinkedIn Profile
+          </a>
+        </div>
+      </div>
+
+      <aside class="monogram reveal" aria-label="Anurag Tyagi quick facts">
+        <p class="big-at" aria-hidden="true">A<span>T</span></p>
+        <h3 class="h-display">Anurag Tyagi</h3>
+        <p class="role">Founder-Developer · BuildBold.Labs</p>
+        <ul class="fact-list">
+          <li><span>Education</span><b>B.Tech, MAIT Delhi</b></li>
+          <li><span>Research</span><b>Springer Co-Author, 2024</b></li>
+          <li><span>Studio</span><b>infloops.studio</b></li>
+          <li><span>Founded</span><b>11 Nov 2026</b></li>
+          <li><span>Second Developer</span><b>Keshav Tyagi</b></li>
+          <li><span>Daily Driver</span><b>Ryoku (Linux)</b></li>
+          <li><span>Website Packages</span><b>From $80</b></li>
+          <li><span>Hourly</span><b>from $108/hr</b></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="label reveal">( Got A Website To Ship? )</p>
+    <h2 class="h-display lets-talk reveal">
+      <a href="mailto:si.anuragtyagi@gmail.com?subject=Let%27s%20talk%20%E2%80%94%20website%20project">Let&rsquo;s <span class="outline-gold">Talk</span></a>
+    </h2>
+    <p class="contact-sub reveal">Tell me what you&rsquo;re building and where it needs to be. You&rsquo;ll get a straight answer on scope, price and whether I&rsquo;m the right person for it.</p>
+    <div class="contact-actions reveal">
+      <a class="btn btn-gold magnetic" href="mailto:si.anuragtyagi@gmail.com?subject=Let%27s%20talk%20%E2%80%94%20website%20project">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        si.anuragtyagi@gmail.com
+      </a>
+      <a class="btn btn-light magnetic" href="https://github.com/anuragtyagi-si" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+        GitHub
+      </a>
+      <a class="btn btn-light magnetic" href="https://www.linkedin.com/in/anurag-tyagi-7009302aa" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.49 2.49 0 1 1 0 4.98 2.49 2.49 0 0 1 0-4.98ZM3 9h4v12H3ZM9.5 9h3.8v1.7h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.55c0-1.32-.02-3.03-1.85-3.03-1.85 0-2.13 1.44-2.13 2.94V21h-4Z"/></svg>
+        LinkedIn
+      </a>
+      <a class="btn btn-light magnetic" href="/anurag-tyagi-resume-2026.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+        Download Resume
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap footer-grid">
+    <p>&copy; 2026 Anurag Tyagi. Designed &amp; built by hand — no template.</p>
+    <p class="hierarchy"><b>BuildBold.Labs</b><span class="sep" aria-hidden="true">&rsaquo;</span>infloops.studio</p>
+    <a class="to-top" href="#top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+      Back To Top
+    </a>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+<script>
+(function(){
+  "use strict";
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* Content is fully visible by default. All initial hidden states are set
+     here in JS only, so no-JS / CDN-failure visitors never see stranded content. */
+  function init(){
+    if (reduceMotion || !window.gsap) return;
+    var gsap = window.gsap;
+    var hasST = !!window.ScrollTrigger;
+    if (hasST) gsap.registerPlugin(window.ScrollTrigger);
+    if (window.SplitText) gsap.registerPlugin(window.SplitText);
+
+    /* Lenis smooth scroll, wired into GSAP's ticker + ScrollTrigger */
+    var lenis = null;
+    var saveData = navigator.connection && navigator.connection.saveData;
+    var finePointer = window.matchMedia("(pointer: fine)").matches;
+    if (window.Lenis && finePointer && !saveData) {
+      lenis = new window.Lenis({ lerp: 0.09, wheelMultiplier: 0.95, smoothWheel: true, syncTouch: false });
+      if (hasST) lenis.on("scroll", window.ScrollTrigger.update);
+      gsap.ticker.add(function(time){ lenis.raf(time * 1000); });
+      gsap.ticker.lagSmoothing(0);
+      document.querySelectorAll('a[href^="#"]').forEach(function(a){
+        a.addEventListener("click", function(e){
+          var id = a.getAttribute("href");
+          if (id.length > 1 && document.querySelector(id)) {
+            e.preventDefault();
+            lenis.scrollTo(id, { offset: -76, duration: 1.15 });
+            history.replaceState(null, "", id);
+          }
+        });
+      });
+    } else {
+      document.querySelectorAll('a[href^="#"]').forEach(function(a){
+        a.addEventListener("click", function(e){
+          var id = a.getAttribute("href");
+          var el = id.length > 1 && document.querySelector(id);
+          if (el) { e.preventDefault(); el.scrollIntoView({behavior:"smooth"}); history.replaceState(null,"",id); }
+        });
+      });
+    }
+
+    /* Hero: SplitText character reveal (falls back to whole-line rise) */
+    var heroTl = gsap.timeline({ defaults: { ease: "expo.out" } });
+    if (window.SplitText) {
+      document.querySelectorAll(".split-line").forEach(function(line, i){
+        var split = new window.SplitText(line, { type: "chars", charsClass: "hero-char" });
+        gsap.set(split.chars, { yPercent: 115, rotate: 4, opacity: 0 });
+        heroTl.to(split.chars, {
+          yPercent: 0, rotate: 0, opacity: 1,
+          duration: 1.05, stagger: 0.045
+        }, i * 0.14);
+      });
+    } else {
+      heroTl.from(".hero h1 .line", { yPercent: 40, opacity: 0, duration: 1, stagger: 0.14 });
+    }
+    heroTl
+      .from(".hero-promise", { y: 44, opacity: 0, duration: 0.9 }, "-=0.55")
+      .from(".hero-sub, .hero-actions", { y: 30, opacity: 0, duration: 0.8, stagger: 0.12 }, "-=0.6")
+      .from(".meta-chip", { x: 44, opacity: 0, duration: 0.7, stagger: 0.1 }, "-=0.65")
+      .from(".sticker", { scale: 0, rotate: -30, opacity: 0, duration: 0.8, ease: "back.out(1.8)" }, "-=0.5");
+
+    /* Sticker gentle float */
+    gsap.to(".sticker", { y: -12, rotate: 14, duration: 2.6, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 1.6 });
+
+    if (!hasST) return;
+
+    /* Section reveals — batched, transform/opacity only */
+    window.ScrollTrigger.batch(".reveal", {
+      start: "top 88%",
+      once: true,
+      onEnter: function(batch){
+        gsap.fromTo(batch,
+          { y: 46, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.95, ease: "expo.out", stagger: 0.09, overwrite: true, clearProps: "transform" });
+      }
+    });
+    /* Safety: anything already in view on load gets revealed immediately */
+    document.querySelectorAll(".reveal").forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.92) gsap.set(el, { clearProps: "all" });
+    });
+
+    /* Kinetic headline drift */
+    gsap.fromTo(".kinetic", { xPercent: 2.5 }, {
+      xPercent: -2.5, ease: "none",
+      scrollTrigger: { trigger: ".skills", start: "top bottom", end: "bottom top", scrub: 1 }
+    });
+
+    /* Ghost words parallax inside project cards */
+    document.querySelectorAll(".project").forEach(function(card){
+      gsap.fromTo(card, { "--glow": "0%" }, { "--glow": "100%", ease: "none",
+        scrollTrigger: { trigger: card, start: "top bottom", end: "bottom top", scrub: 1 } });
+    });
+
+    /* LET'S TALK scale-in */
+    gsap.from(".lets-talk", {
+      scale: 0.86, opacity: 0, duration: 1.1, ease: "expo.out",
+      scrollTrigger: { trigger: ".contact", start: "top 72%", once: true }
+    });
+
+    window.addEventListener("load", function(){ window.ScrollTrigger.refresh(); });
+  }
+
+  /* Magnetic buttons (fine pointers only) */
+  function magnetic(){
+    if (reduceMotion || !window.matchMedia("(pointer: fine)").matches) return;
+    document.querySelectorAll(".magnetic").forEach(function(el){
+      el.addEventListener("pointermove", function(e){
+        var r = el.getBoundingClientRect();
+        var x = e.clientX - r.left - r.width / 2;
+        var y = e.clientY - r.top - r.height / 2;
+        el.style.transform = "translate(" + x * 0.18 + "px," + (y * 0.28 - 3) + "px)";
+      });
+      el.addEventListener("pointerleave", function(){ el.style.transform = ""; });
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function(){ init(); magnetic(); });
+  } else { init(); magnetic(); }
+})();
+</script>
+
+<style>
+/* ===== 17 Dec upgrade: button fix + cursor lens + character ===== */
+.about-copy a.btn-solid,.contact a.btn-solid,a.btn-solid{color:#fff}
+.about-copy a.btn-gold,a.btn-gold{color:var(--pine)}
+.about-copy a.btn-ghost,a.btn-ghost{color:var(--ink)}
+.about-copy a.btn-ghost:hover,a.btn-ghost:hover{color:var(--paper)}
+a.btn-light{color:var(--paper)} a.btn-light:hover{color:var(--pine)}
+.btn svg{color:inherit}
+#cursor-lens{position:fixed;left:0;top:0;width:34px;height:34px;border-radius:50%;z-index:300;pointer-events:none;
+  border:2px solid rgba(10,92,67,.85);background:radial-gradient(circle at 35% 30%,rgba(191,232,216,.35),rgba(232,207,143,.18) 60%,rgba(255,255,255,.05));
+  transform:translate(-50%,-50%);transition:width .35s cubic-bezier(.22,1,.36,1),height .35s cubic-bezier(.22,1,.36,1),border-color .3s,background .3s;opacity:0}
+#cursor-lens::after{content:"";position:absolute;inset:42%;border-radius:50%;background:var(--gold);transition:inset .35s}
+#cursor-lens.lens-on{width:104px;height:104px;border-color:rgba(199,154,43,.9);
+  background:radial-gradient(circle at 35% 30%,rgba(255,252,240,.28),rgba(191,232,216,.22) 55%,rgba(232,207,143,.16));
+  backdrop-filter:saturate(1.7) contrast(1.06) brightness(1.09);-webkit-backdrop-filter:saturate(1.7) contrast(1.06) brightness(1.09);
+  box-shadow:0 18px 44px -18px rgba(12,23,18,.45),inset 0 0 0 6px rgba(255,255,255,.18)}
+#cursor-lens.lens-on::after{inset:47%;opacity:.55}
+body.has-lens,body.has-lens a,body.has-lens button{cursor:none}
+.marquee-track{animation:none}
+@media(prefers-reduced-motion:reduce){#cursor-lens{display:none}}
+</style>
+<div id="cursor-lens" aria-hidden="true"></div>
+<script>
+(function(){
+"use strict";
+var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var fine=window.matchMedia("(pointer: fine)").matches;
+function ready(fn){document.readyState==="loading"?document.addEventListener("DOMContentLoaded",fn):fn();}
+ready(function(){
+ if(reduce) return;
+ /* ---- zoom-lens cursor (desktop fine pointer) ---- */
+ if(fine){
+   var lens=document.getElementById("cursor-lens"),lx=innerWidth/2,ly=innerHeight/2,tx=lx,ty=ly;
+   document.body.classList.add("has-lens");
+   addEventListener("pointermove",function(e){tx=e.clientX;ty=e.clientY;lens.style.opacity="1";},{passive:true});
+   document.addEventListener("mouseleave",function(){lens.style.opacity="0";});
+   (function loop(){if(!document.hidden){lx+=(tx-lx)*.2;ly+=(ty-ly)*.2;lens.style.transform="translate3d("+lx+"px,"+ly+"px,0) translate(-50%,-50%)";}requestAnimationFrame(loop);})();
+   document.querySelectorAll("a,button,h1,h2,h3,.btn,.rate,.project,.skill-tags li").forEach(function(el){
+     el.addEventListener("pointerenter",function(){lens.classList.add("lens-on");});
+     el.addEventListener("pointerleave",function(){lens.classList.remove("lens-on");});
+   });
+ }
+ /* ---- extra scroll animations ---- */
+ function scrollFx(){
+   if(!window.gsap||!window.ScrollTrigger) return;
+   var gsap=window.gsap; gsap.registerPlugin(window.ScrollTrigger);
+   gsap.utils.toArray(".sec-title").forEach(function(h){
+     gsap.from(h,{y:70,opacity:0,rotate:1.2,duration:1,ease:"expo.out",
+       scrollTrigger:{trigger:h,start:"top 86%",once:true}});
+   });
+   [".project",".rate",".service",".skill-group",".proof-item",".meta-chip"].forEach(function(sel){
+     window.ScrollTrigger.batch(sel,{start:"top 90%",once:true,onEnter:function(b){
+       gsap.fromTo(b,{y:56,opacity:0,scale:.97},{y:0,opacity:1,scale:1,duration:.9,ease:"expo.out",stagger:.1,overwrite:true,clearProps:"transform"});
+     }});
+   });
+   /* marquee velocity-reactive */
+   var track=document.querySelector(".marquee-track");
+   if(track){
+     var mq=gsap.to(track,{xPercent:-50,ease:"none",duration:22,repeat:-1});
+     var skewTo=gsap.quickTo(".marquee","skewX",{duration:.45,ease:"power3.out"});
+     window.ScrollTrigger.create({onUpdate:function(self){
+       var v=Math.min(Math.abs(self.getVelocity())/900,2.5);
+       mq.timeScale(mq.timeScale()+((1+v)-mq.timeScale())*.12);
+       skewTo(gsap.utils.clamp(-3.5,3.5,self.getVelocity()/-400));
+     }});
+   }
+   /* parallax layers */
+   gsap.utils.toArray(".sticker").forEach(function(el){
+     gsap.to(el,{yPercent:36,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1}});
+   });
+   gsap.fromTo(".hero h1",{y:0},{y:-46,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1}});
+   /* card tilt */
+   if(fine) document.querySelectorAll(".project,.rate").forEach(function(card){
+     var ticking=false;
+     card.addEventListener("pointermove",function(e){
+       if(ticking)return; ticking=true;
+       requestAnimationFrame(function(){ticking=false;
+       var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+       card.style.transform="perspective(900px) rotateX("+(-y*4)+"deg) rotateY("+(x*5)+"deg) translateY(-6px)";});
+     },{passive:true});
+     card.addEventListener("pointerleave",function(){card.style.transform="";});
+   });
+ }
+ var tries=0;(function waitGsap(){if(window.gsap&&window.ScrollTrigger)scrollFx();else if(tries++<40)setTimeout(waitGsap,150);})();
+});
+})();
+</script>
+
+<style>
+/* ===== smoothness + mobile pass 17 Dec 2026 ===== */
+html,body{overflow-x:clip}
+img,svg,video{max-width:100%}
+section[id],footer[id]{scroll-margin-top:88px}
+.menu-btn{display:none;align-items:center;gap:.45rem;min-height:48px;min-width:48px;padding:.6rem 1rem;
+  border:2px solid var(--ink);border-radius:999px;background:var(--cream);color:var(--ink);
+  font:inherit;font-weight:800;font-size:.92rem;cursor:pointer}
+.menu-btn svg{width:1.25rem;height:1.25rem}
+.mobile-menu{display:none}
+@media (max-width:1020px){
+  .menu-btn{display:inline-flex}
+  .mobile-menu{display:grid;gap:.35rem;padding:.6rem var(--pad) 1rem;background:var(--cream);
+    border-top:1.5px solid var(--line)}
+  .mobile-menu[hidden]{display:none}
+  .mobile-menu a{display:flex;align-items:center;min-height:52px;padding:.7rem 1rem;border-radius:.9rem;
+    font-weight:800;font-size:1.05rem;text-decoration:none;color:var(--ink);background:#fff;
+    border:1.5px solid var(--line)}
+  .mobile-menu a:active{background:var(--mint)}
+  header{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    background:color-mix(in srgb,var(--paper) 94%,transparent)}
+}
+@media (max-width:760px){
+  .sec-title{font-size:clamp(2.15rem,11vw,3.4rem);overflow-wrap:break-word}
+  .hero h1{font-size:clamp(3.1rem,16.5vw,5.5rem)}
+  .btn{min-height:52px}
+  .skill-tags li{padding:.55rem .95rem}
+  footer a{display:inline-flex;align-items:center;min-height:44px}
+  .project,.rate,.pillar{box-shadow:none}
+}
+@media (max-width:430px){
+  .nav{gap:.5rem}
+  .brand{font-size:.95rem}
+  .nav-cta .btn-solid{padding:.6rem .9rem}
+  .hierarchy{font-size:.76rem;padding:.45rem .8rem}
+  .hero-promise{font-size:clamp(1.65rem,8.5vw,2.4rem)}
+}
+@media (hover:none){
+  .project:hover,.pillar:hover,.meta-chip:hover{transform:none}
+}
+
+/* mobile hero/header fix 17 Dec 2026 */
+:root{color-scheme:light}
+html{background:#f3efe4}
+body{background:#f3efe4;color:#101613}
+.hero{background:#f3efe4;color:#101613}
+.hero h1,.hero-promise{color:#101613}
+.hero .outline-text{color:transparent;-webkit-text-stroke-color:#101613}
+.hero-sub{color:#1c2620}.hero-sub strong{color:#101613}
+header{background:rgba(243,239,228,.96);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2)}
+@media (max-width:760px){
+  .brand{flex:none;font-size:.98rem;white-space:nowrap}
+  .brand>span:last-child{white-space:nowrap}
+  .brand small{display:none}
+  .brand-mark{width:2.3rem;height:2.3rem;flex:none}
+  .nav-cta .btn-solid{white-space:nowrap;padding:.6rem .95rem}
+  .menu-btn{white-space:nowrap}
+  .nav{gap:.55rem}
+}
+@media (max-width:430px){
+  .brand{font-size:.92rem;gap:.5rem}
+  .menu-btn{padding:.55rem .8rem;font-size:.88rem}
+  .nav-cta .btn-solid{padding:.55rem .8rem;font-size:.88rem}
+}
+</style>
+<script>
+(function(){"use strict";
+ var btn=document.querySelector(".menu-btn"),menu=document.getElementById("mobile-menu");
+ if(!btn||!menu)return;
+ var lbl=btn.querySelector("span");function setBtn(open){btn.setAttribute("aria-expanded",String(open));btn.setAttribute("aria-label",open?"Close menu":"Open menu");if(lbl)lbl.textContent=open?"\u00d7 Close":"Menu";}function close(){menu.hidden=true;setBtn(false);}
+ btn.addEventListener("click",function(){
+   var open=menu.hidden; menu.hidden=!open;
+   setBtn(open);
+ });
+ menu.querySelectorAll("a").forEach(function(a){a.addEventListener("click",close);});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
+ addEventListener("resize",function(){if(innerWidth>1020)close();},{passive:true});
+})();
+</script>
+</body>
+</html>
