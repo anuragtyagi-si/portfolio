@@ -1653,6 +1653,19 @@ if(lt&&!lt.dataset.split){lt.dataset.split=1;
 .label.mist-settled .mist-ch{color:transparent!important;text-shadow:none}
 .label.mist-settled .mist-wrap{background:linear-gradient(100deg,currentColor 42%,var(--gold) 50%,var(--emerald) 56%,currentColor 64%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;animation:mist-shimmer 13s ease-in-out infinite}
 @keyframes mist-shimmer{0%,72%{background-position:120% 0}88%,100%{background-position:-120% 0}}
+
+/* artistic rough underline */
+.label::after{display:none}
+.label .mist-line{position:absolute;left:0;bottom:-14px;width:100%;height:11px;overflow:visible;transform:rotate(-.8deg);pointer-events:none;filter:drop-shadow(0 2px 6px rgba(201,162,39,.45)) drop-shadow(0 0 10px rgba(14,107,79,.35))}
+.label .mist-line path{fill:none;stroke-linecap:round;stroke-dasharray:320;stroke-dashoffset:320}
+.label.mist-live .mist-line path,.label.mist-settled .mist-line path{animation:mist-draw 1.2s cubic-bezier(.22,1,.36,1) .1s forwards}
+.label .mist-line .ml-main{stroke:#0e6b4f;stroke-width:3.4}
+.label .mist-line .ml-ghost{stroke:#c9a227;stroke-opacity:.55;stroke-width:1.8;animation-delay:.25s}
+@keyframes mist-draw{to{stroke-dashoffset:0}}
+.label .mist-wrap::after{content:"✦";position:absolute;right:-1.15em;top:-.55em;font-size:.72em;color:var(--gold);opacity:0;text-shadow:0 0 8px rgba(201,162,39,.8);pointer-events:none}
+.label.mist-settled .mist-wrap::after{animation:label-sparkle 3.4s ease-in-out infinite}
+@keyframes label-sparkle{0%,100%{opacity:0;transform:scale(.6) rotate(0deg)}35%{opacity:1;transform:scale(1.15) rotate(35deg)}60%{opacity:.25;transform:scale(.85) rotate(70deg)}}
+@media(prefers-reduced-motion:reduce){.label .mist-line path{animation:none;stroke-dashoffset:0}.label .mist-wrap::after{animation:none;opacity:.8}}
 @media(prefers-reduced-motion:reduce){.label .mist-glow{display:none}.label.mist-settled .mist-ch{color:transparent!important;text-shadow:none}
 .label.mist-settled .mist-wrap{animation:none;background:none}}
 </style>
@@ -1668,6 +1681,9 @@ labels.forEach(function(el){
  var glow=document.createElement('span');glow.className='mist-glow';glow.setAttribute('aria-hidden','true');
  text.split('').forEach(function(c){var s=document.createElement('span');s.className='mist-ch';s.dataset.ch=c;s.textContent=c;wrap.appendChild(s)});
  el.textContent='';el.appendChild(glow);el.appendChild(wrap);
+ var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','mist-line');svg.setAttribute('viewBox','0 0 300 14');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');
+ svg.innerHTML='<defs><linearGradient id="mistGrad" x1="0" x2="1"><stop offset="0" stop-color="#c9a227"/><stop offset=".55" stop-color="#0e6b4f"/><stop offset="1" stop-color="#c9a227"/></linearGradient></defs><path class="ml-main" d="M3 8 C55 3 105 12 155 6 S255 3 297 7"/><path class="ml-ghost" d="M8 12 C70 8 140 13 205 9 S275 8 294 10"/>';
+ el.appendChild(svg);
  el._mistChars=wrap.querySelectorAll('.mist-ch');
 });
 function run(el){
