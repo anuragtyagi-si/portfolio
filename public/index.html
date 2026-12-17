@@ -8,7 +8,8 @@
 <link rel="canonical" href="https://anuragtyagi.tech/">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Anurag Tyagi">
-<meta name="theme-color" content="#0c1712">
+<meta name="theme-color" content="#f3efe4">
+<meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Anurag Tyagi">
 <meta property="og:title" content="Anurag Tyagi — I Build Websites That Ship">
@@ -1145,16 +1146,39 @@ section[id],footer[id]{scroll-margin-top:88px}
 @media (hover:none){
   .project:hover,.pillar:hover,.meta-chip:hover{transform:none}
 }
+
+/* mobile hero/header fix 17 Dec 2026 */
+:root{color-scheme:light}
+html{background:#f3efe4}
+body{background:#f3efe4;color:#101613}
+.hero{background:#f3efe4;color:#101613}
+.hero h1,.hero-promise{color:#101613}
+.hero .outline-text{color:transparent;-webkit-text-stroke-color:#101613}
+.hero-sub{color:#1c2620}.hero-sub strong{color:#101613}
+header{background:rgba(243,239,228,.96);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2)}
+@media (max-width:760px){
+  .brand{flex:none;font-size:.98rem;white-space:nowrap}
+  .brand>span:last-child{white-space:nowrap}
+  .brand small{display:none}
+  .brand-mark{width:2.3rem;height:2.3rem;flex:none}
+  .nav-cta .btn-solid{white-space:nowrap;padding:.6rem .95rem}
+  .menu-btn{white-space:nowrap}
+  .nav{gap:.55rem}
+}
+@media (max-width:430px){
+  .brand{font-size:.92rem;gap:.5rem}
+  .menu-btn{padding:.55rem .8rem;font-size:.88rem}
+  .nav-cta .btn-solid{padding:.55rem .8rem;font-size:.88rem}
+}
 </style>
 <script>
 (function(){"use strict";
  var btn=document.querySelector(".menu-btn"),menu=document.getElementById("mobile-menu");
  if(!btn||!menu)return;
- function close(){menu.hidden=true;btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");}
+ var lbl=btn.querySelector("span");function setBtn(open){btn.setAttribute("aria-expanded",String(open));btn.setAttribute("aria-label",open?"Close menu":"Open menu");if(lbl)lbl.textContent=open?"\u00d7 Close":"Menu";}function close(){menu.hidden=true;setBtn(false);}
  btn.addEventListener("click",function(){
    var open=menu.hidden; menu.hidden=!open;
-   btn.setAttribute("aria-expanded",String(open));
-   btn.setAttribute("aria-label",open?"Close menu":"Open menu");
+   setBtn(open);
  });
  menu.querySelectorAll("a").forEach(function(a){a.addEventListener("click",close);});
  document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
