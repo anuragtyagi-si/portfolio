@@ -1758,5 +1758,97 @@ if('IntersectionObserver' in window){
  })},{threshold:.05}).observe(card);
 })();
 </script>
+
+<style id="sunrays-css">
+/* ===== sun rays + solar flares + dust motes 18 Dec 2026 — whimsical inside-card sunshine.
+   Rays stream top-right -> bottom-left, flares burst occasionally from the sun corner,
+   motes/sparkles drift in the light. Ambient, no touch, no outline, transform/opacity only. */
+.rate>.sun-fx{position:absolute;inset:0;border-radius:inherit;overflow:clip;z-index:0;pointer-events:none}
+/* streaming ray beams fanning from the sun corner down-left */
+.sun-beam{position:absolute;right:-6%;width:135%;border-radius:999px;transform-origin:100% 50%;
+  background:linear-gradient(90deg,transparent 0%,rgba(255,214,110,.28) 42%,rgba(255,240,190,.75) 82%,rgba(255,255,235,.95) 100%);
+  mix-blend-mode:screen;will-change:transform,opacity;
+  animation:sun-beam-stream var(--bd,5.5s) ease-in-out infinite alternate}
+@keyframes sun-beam-stream{
+  from{transform:rotate(var(--r)) scaleX(.82);opacity:.35}
+  55%{opacity:.95}
+  to{transform:rotate(calc(var(--r) - 2.4deg)) scaleX(1.04);opacity:.55}}
+/* soft conic ray fan behind beams, slow sway */
+.sun-fan{position:absolute;inset:-45% -30% auto auto;width:150%;aspect-ratio:1;border-radius:50%;
+  background:repeating-conic-gradient(from 168deg at 50% 50%,rgba(255,226,140,.20) 0deg 5deg,transparent 5deg 14deg,rgba(255,176,84,.13) 14deg 18deg,transparent 18deg 27deg);
+  -webkit-mask-image:radial-gradient(closest-side,#000 0%,transparent 72%);mask-image:radial-gradient(closest-side,#000 0%,transparent 72%);
+  mix-blend-mode:screen;transform-origin:50% 50%;animation:sun-fan-sway 11s ease-in-out infinite alternate}
+@keyframes sun-fan-sway{from{transform:rotate(-4deg);opacity:.55}to{transform:rotate(5deg);opacity:.9}}
+/* solar flare: occasional burst from sun corner — ring + core + streaks */
+.sun-flare{position:absolute;top:-64px;right:-64px;width:190px;height:190px;border-radius:50%;opacity:0;
+  background:radial-gradient(circle,rgba(255,255,248,1) 0%,rgba(255,240,170,.98) 20%,rgba(255,186,84,.85) 44%,rgba(255,122,45,.55) 64%,rgba(255,96,40,.18) 76%,transparent 82%);
+  will-change:transform,opacity;animation:sun-flare-burst 9s ease-out infinite}
+.sun-flare::before{content:"";position:absolute;inset:16%;border-radius:50%;
+  border:4px solid rgba(255,138,42,.95);box-shadow:0 0 38px 12px rgba(255,160,60,.65),inset 0 0 30px rgba(255,140,50,.65)}
+.sun-flare::after{content:"";position:absolute;inset:-22%;
+  background:
+    linear-gradient(128deg,transparent 45%,rgba(255,250,220,.98) 49%,rgba(255,150,55,.9) 51%,transparent 55%),
+    linear-gradient(38deg,transparent 46%,rgba(255,226,160,.95) 50%,rgba(255,140,50,.8) 52%,transparent 55%),
+    linear-gradient(90deg,transparent 48%,rgba(255,230,170,.6) 50%,transparent 52%),
+    linear-gradient(0deg,transparent 48%,rgba(255,230,170,.6) 50%,transparent 52%);
+  -webkit-mask-image:radial-gradient(closest-side,#000,transparent 78%);mask-image:radial-gradient(closest-side,#000,transparent 78%)}
+@keyframes sun-flare-burst{
+  0%,68%{opacity:0;transform:scale(.45) rotate(0deg)}
+  76%{opacity:1;transform:scale(1.12) rotate(9deg)}
+  84%{opacity:.75;transform:scale(1.28) rotate(14deg)}
+  94%,100%{opacity:0;transform:scale(1.55) rotate(20deg)}}
+.sun-flare-2{top:-38px;right:16%;width:104px;height:104px;animation-duration:13s;animation-delay:5.2s}
+/* dust motes drifting down-left through the light */
+.sun-mote{position:absolute;border-radius:50%;opacity:0;will-change:transform,opacity;
+  background:radial-gradient(circle,rgba(255,252,230,1),rgba(255,220,140,.55) 55%,transparent 75%);
+  box-shadow:0 0 8px 2px rgba(255,214,120,.55);
+  animation:sun-mote-drift var(--md,8s) linear infinite;animation-delay:var(--mdel,0s)}
+@keyframes sun-mote-drift{
+  0%{transform:translate(26px,-20px) scale(.6);opacity:0}
+  18%{opacity:.95}
+  72%{opacity:.75}
+  100%{transform:translate(-92px,86px) scale(1.15);opacity:0}}
+/* four-point sparkles twinkling in the rays */
+.sun-spark{position:absolute;opacity:0;will-change:transform,opacity;
+  background:linear-gradient(180deg,#fffbe8,#ffd873);
+  clip-path:polygon(50% 0%,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0% 50%,38% 38%);
+  filter:drop-shadow(0 0 6px rgba(255,205,95,.9));
+  animation:sun-spark-twinkle var(--sd,4.6s) ease-in-out infinite;animation-delay:var(--sdel,0s)}
+@keyframes sun-spark-twinkle{
+  0%,100%{transform:scale(.25) rotate(0deg);opacity:0}
+  45%{transform:scale(1) rotate(38deg);opacity:1}
+  65%{transform:scale(.7) rotate(55deg);opacity:.8}}
+/* pause everything off-screen (existing glow-paused toggle), never needs touch */
+.rate-featured.glow-paused .sun-fx *{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){
+  .sun-fx *{animation:none!important}
+  .sun-flare,.sun-mote,.sun-spark{opacity:0}
+  .sun-beam{opacity:.4}.sun-fan{opacity:.5}
+}
+</style>
+<script id="sunrays-js">
+/* build whimsical sunshine layer inside featured card; deterministic layout, aria-hidden */
+(function(){
+ var card=document.querySelector('.rate-featured');if(!card||card.querySelector('.sun-fx'))return;
+ var fx=document.createElement('span');fx.className='sun-fx';fx.setAttribute('aria-hidden','true');
+ var html='<span class="sun-fan"></span>';
+ var beams=[[-30,2,26,5.2],[-37,7,44,6.4],[-43,13,30,4.8],[-49,20,52,7.1],[-55,28,26,5.8],[-61,37,38,6.7],[-35,4,16,4.4]];
+ beams.forEach(function(b,i){
+   html+='<span class="sun-beam" style="--r:'+b[0]+'deg;top:'+b[1]+'%;height:'+b[2]+'px;--bd:'+b[3]+'s;animation-delay:'+(-i*0.9)+'s"></span>';
+ });
+ html+='<span class="sun-flare"></span><span class="sun-flare sun-flare-2"></span>';
+ var seed=11;function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648}
+ for(var i=0;i<16;i++){
+   var sz=(3+rnd()*5).toFixed(1);
+   html+='<span class="sun-mote" style="left:'+(18+rnd()*76).toFixed(1)+'%;top:'+(rnd()*62).toFixed(1)+'%;width:'+sz+'px;height:'+sz+'px;--md:'+(6.5+rnd()*5).toFixed(1)+'s;--mdel:'+(-rnd()*11).toFixed(1)+'s"></span>';
+ }
+ for(var j=0;j<7;j++){
+   var ss=(11+rnd()*12).toFixed(0);
+   html+='<span class="sun-spark" style="left:'+(30+rnd()*64).toFixed(1)+'%;top:'+(3+rnd()*52).toFixed(1)+'%;width:'+ss+'px;height:'+ss+'px;--sd:'+(3.8+rnd()*3).toFixed(1)+'s;--sdel:'+(-rnd()*7).toFixed(1)+'s"></span>';
+ }
+ fx.innerHTML=html;
+ card.insertBefore(fx,card.firstChild);
+})();
+</script>
 </body>
 </html>
