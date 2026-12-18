@@ -3845,6 +3845,31 @@ header{background:var(--paper)!important;backdrop-filter:none!important;-webkit-
 .rc2-nova{width:168px;height:168px;top:-34px;right:2%;animation:rc2-nova 6s ease-in-out infinite alternate;transform-origin:50% 50%}
 @keyframes rc2-nova{from{transform:translateY(0) rotate(-4deg) scale(1)}50%{transform:translateY(-13px) rotate(3deg) scale(1.05)}to{transform:translateY(4px) rotate(6deg) scale(1.02)}}
 .rc2-nova-spin{transform-origin:50% 50%;animation:rc2-spin 34s linear infinite}
+/* Ignite Earth 18dec evening: sun disc -> Earth, same position/size/rays/breathe. Style-only, no script change. */
+.rc-ignite .rc2-rays{background:repeating-conic-gradient(from 0deg,rgba(56,189,248,.40) 0 4deg,rgba(163,230,53,.18) 4deg 9deg,transparent 9deg 17deg)}
+.rc-ignite .rc2-rays2{background:repeating-conic-gradient(from 7deg,rgba(255,255,255,.55) 0 2deg,transparent 2deg 13deg,rgba(14,165,233,.32) 13deg 15deg,transparent 15deg 26deg)}
+.rc-ignite .rc2-sun{
+ background:
+  radial-gradient(circle at 32% 26%,rgba(255,255,255,.98) 0 9%,rgba(255,255,255,0) 30%),
+  radial-gradient(ellipse 34% 22% at 34% 42%,#65a30d 0 58%,rgba(101,163,13,0) 72%),
+  radial-gradient(ellipse 28% 20% at 58% 58%,#16a34a 0 56%,rgba(22,163,74,0) 72%),
+  radial-gradient(ellipse 20% 15% at 44% 68%,#a3e635 0 54%,rgba(163,230,53,0) 72%),
+  radial-gradient(ellipse 18% 13% at 66% 36%,#84cc16 0 54%,rgba(132,204,22,0) 72%),
+  radial-gradient(circle at 50% 50%,#bae6fd 0 18%,#38bdf8 38%,#0284c7 56%,#075985 64%,rgba(7,89,133,0) 72%);
+ box-shadow:0 0 58px 17px rgba(56,189,248,.52),inset -30px -20px 36px rgba(2,32,71,.55),inset 14px 12px 26px rgba(255,255,255,.65);
+ animation:rc2-earth-breathe 5s ease-in-out infinite alternate}
+.rc-ignite .rc2-sun::before{inset:14%;
+ background:
+  radial-gradient(ellipse 52% 16% at 38% 30%,rgba(255,255,255,.95) 0 52%,rgba(255,255,255,0) 74%),
+  radial-gradient(ellipse 44% 14% at 62% 52%,rgba(255,255,255,.88) 0 50%,rgba(255,255,255,0) 74%),
+  radial-gradient(ellipse 38% 13% at 42% 74%,rgba(255,255,255,.82) 0 50%,rgba(255,255,255,0) 74%),
+  radial-gradient(ellipse 30% 24% at 30% 48%,rgba(101,163,13,.92) 0 56%,rgba(101,163,13,0) 74%),
+  radial-gradient(ellipse 26% 20% at 64% 66%,rgba(22,163,74,.9) 0 56%,rgba(22,163,74,0) 74%),
+  repeating-radial-gradient(circle at 50% 50%,rgba(186,230,253,.34) 0 5px,rgba(2,132,199,.18) 5px 11px,transparent 11px 17px)}
+.rc-ignite .rc2-sun::after{
+ background-image:radial-gradient(rgba(255,255,255,.95) 1.6px,transparent 2.4px),radial-gradient(rgba(163,230,53,.75) 1.4px,transparent 2.2px)}
+@keyframes rc2-earth-breathe{from{transform:scale(1) rotate(-2deg)}to{transform:scale(1.1) rotate(2deg)}}
+
 @media(max-width:560px){.rc2-boat{width:116px;bottom:78px}.rc2-ship{width:150px;bottom:58px}.rc2-nova{width:132px;height:132px;right:-4%}.hourly .h-price{font-size:4.4rem!important}}
 @media(prefers-reduced-motion:reduce){.rc-art *{animation:none!important}}
 </style>
