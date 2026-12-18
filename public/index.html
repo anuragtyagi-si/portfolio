@@ -3312,5 +3312,64 @@ header{background:var(--paper)!important;backdrop-filter:none!important;-webkit-
 .meta-chip:hover{transform:none!important}.hero-actions .btn{width:100%}}
 </style>
 <script id="phone-fix-18dec-js">(function(){function f(){if(innerWidth<=760)document.querySelectorAll('.meta-chip,.hero-meta').forEach(function(e){e.style.transform='none';e.style.translate='none'})}addEventListener('resize',f);addEventListener('load',function(){setTimeout(f,900);setTimeout(f,2000)});f()})();</script>
+
+<style id="ship-continuous-css">
+/* Designer-bot: one continuous phase, restraint, no loop seam */
+.hero-promise .ship-ocean-wrap{animation:none!important}
+.hero-promise .sea-back,.hero-promise .sea-mid,.hero-promise .sea-front,.hero-promise .sea-foam{animation:none!important;will-change:transform}
+.hero-promise .ship-word{display:inline-block;transform-origin:50% 84%;will-change:transform}.hero-promise .ship-ocean{bottom:-.045em!important;height:.38em!important}
+@media(prefers-reduced-motion:reduce){.hero-promise .ship-word{transform:none!important}}
+</style>
+<script id="ship-continuous-js">
+(function(){
+  // React-style component: ShipOcean(props) with refs + single rAF phase state
+  function ShipOcean(root){
+    if(!root) return;
+    var ocean=root.querySelector('.ship-ocean');
+    // separate word from ocean so ship sails, sea stays anchored
+    var word=root.querySelector('.ship-word');
+    if(!word){
+      word=document.createElement('span'); word.className='ship-word';
+      var node=root.firstChild;
+      while(node && node.nodeType!==3) node=node.nextSibling;
+      if(node){ root.insertBefore(word,node); word.appendChild(node); }
+    }
+    var layers=[
+      {el:root.querySelector('.sea-back'), speed:7},
+      {el:root.querySelector('.sea-mid'), speed:-11},
+      {el:root.querySelector('.sea-front'), speed:17},
+      {el:root.querySelector('.sea-foam'), speed:17, foam:true}
+    ].filter(function(l){return l.el});
+    var PERIOD=40, raf=0, elapsed=0, last=0, visible=true;
+    var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function frame(now){
+      if(last) elapsed+=(now-last)/1000; last=now; var t=elapsed;
+      // seamless: every layer offset is modulo its exact 40-unit wave period
+      layers.forEach(function(l){
+        var x=-(((t*l.speed)%PERIOD)+PERIOD)%PERIOD;
+        if(l.speed<0) x=x+PERIOD; // reverse layer, still modulo-seamless
+        l.el.style.transform='translateX('+x.toFixed(3)+'px)';
+        if(l.foam) l.el.style.opacity=(0.72+0.28*Math.sin(t*1.7)).toFixed(3);
+      });
+      // continuous sailing: composite sines, derivative never jumps, no reset
+      var em=parseFloat(getComputedStyle(root).fontSize)||64;
+      var y=(Math.sin(t*0.95)*0.05+Math.sin(t*1.63+1.2)*0.018)*em;
+      var x2=Math.sin(t*0.47)*0.018*em;
+      var rot=Math.sin(t*0.95-0.65)*1.35+Math.sin(t*1.63)*0.3;
+      word.style.transform='translate3d('+x2.toFixed(3)+'px,'+y.toFixed(3)+'px,0) rotate('+rot.toFixed(3)+'deg)';
+      if(visible && !document.hidden) raf=requestAnimationFrame(frame);
+    }
+    function play(){ if(!reduced && !raf){ last=0; raf=requestAnimationFrame(frame);} }
+    function pause(){ cancelAnimationFrame(raf); raf=0; last=0; }
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(e){ visible=e[0].isIntersecting; if(visible) play(); else pause(); },{rootMargin:'80px'}).observe(root);
+    }
+    document.addEventListener('visibilitychange',function(){ if(document.hidden) pause(); else if(visible) play(); });
+    play();
+    return {destroy:pause};
+  }
+  document.querySelectorAll('.ship-ocean-wrap').forEach(ShipOcean);
+})();
+</script>
 </body>
 </html>
