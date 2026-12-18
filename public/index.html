@@ -1001,10 +1001,10 @@ html{scrollbar-color:#0b6b4f #f3efe4}
     }
 
     /* Hero: SplitText character reveal (falls back to whole-line rise) */
-    var heroTl = gsap.timeline({ defaults: { ease: "expo.out" } });
+    var splits=[]; var heroTl = gsap.timeline({ defaults: { ease: "expo.out" }, onComplete:function(){ splits.forEach(function(sp){try{sp.revert()}catch(e){}}); } });
     if (window.SplitText) {
       document.querySelectorAll(".split-line").forEach(function(line, i){
-        var split = new window.SplitText(line, { type: "chars", charsClass: "hero-char" });
+        var split = new window.SplitText(line, { type: "chars", charsClass: "hero-char" }); splits.push(split);
         gsap.set(split.chars, { yPercent: 115, rotate: 4, opacity: 0 });
         heroTl.to(split.chars, {
           yPercent: 0, rotate: 0, opacity: 1,
@@ -1047,11 +1047,6 @@ html{scrollbar-color:#0b6b4f #f3efe4}
       scrollTrigger: { trigger: ".skills", start: "top bottom", end: "bottom top", scrub: true }
     });
 
-    /* Ghost words parallax inside project cards */
-    document.querySelectorAll(".project").forEach(function(card){
-      gsap.fromTo(card, { "--glow": "0%" }, { "--glow": "100%", ease: "none",
-        scrollTrigger: { trigger: card, start: "top bottom", end: "bottom top", scrub: true } });
-    });
 
     /* LET'S TALK scale-in */
     gsap.from(".lets-talk", {
@@ -1148,7 +1143,7 @@ ready(function(){
      gsap.from(h,{y:70,opacity:0,rotate:1.2,duration:1,ease:"expo.out",
        scrollTrigger:{trigger:h,start:"top 86%",once:true}});
    });
-   [".project",".rate",".service",".skill-group",".proof-item",".meta-chip"].forEach(function(sel){
+   [".project",".service",".proof-item"].forEach(function(sel){
      window.ScrollTrigger.batch(sel,{start:"top 90%",once:true,onEnter:function(b){
        gsap.fromTo(b,{y:56,opacity:0,scale:.97},{y:0,opacity:1,scale:1,duration:.9,ease:"expo.out",stagger:.1,overwrite:true,clearProps:"transform"});
      }});
@@ -1277,7 +1272,7 @@ html,body,.hero{background:#f3efe4!important}
 .hero{padding-bottom:calc(clamp(2rem,5vw,3.5rem) + 4.5rem)}
 .hero .wrap{position:relative;z-index:1}
 .sig-wrap{position:absolute;left:50%;top:15%;transform:translateX(-50%);width:min(1200px,96vw);z-index:0;pointer-events:none;overflow:visible}
-.sig-svg{width:100%;max-width:none;height:auto;opacity:.58;filter:drop-shadow(0 6px 18px rgba(165,94,234,.28));transform:rotate(-4deg);overflow:visible}
+.sig-svg{width:100%;max-width:none;height:auto;opacity:.62;transform:rotate(-4deg);overflow:visible}
 .sig-font{font-family:"Great Vibes",cursive;font-size:300px;fill:rgba(199,154,43,.16);letter-spacing:.02em}
 @media(max-width:760px){.sig-wrap{top:12%;width:92vw}.sig-svg{opacity:.5;transform:rotate(-4deg)}}
 @media(prefers-reduced-motion:reduce){.sig-pencil{display:none}}
@@ -2264,5 +2259,118 @@ img,svg{content-visibility:visible}
 .rate .rate-badge{top:-1rem!important;z-index:6!important;visibility:visible!important;opacity:1!important;pointer-events:none}
 @media(max-width:980px){.rate-grid{margin-top:1.2rem}}
 </style>
+
+<style id="beach-ignite-css">
+/* ===== Ignite: soothing beach + ocean (18 Dec) — transform/opacity only ===== */
+.rate .fx-dawn{display:none!important}
+.rate>.beach-fx{position:absolute!important;inset:0;z-index:0;pointer-events:none;overflow:clip;border-radius:inherit;contain:strict;
+ background:linear-gradient(180deg,rgba(186,230,253,.55) 0%,rgba(224,242,254,.28) 30%,rgba(254,249,195,.18) 52%,rgba(255,255,255,0) 68%)}
+.beach-fx .b-sun{position:absolute;top:-34px;right:-24px;width:150px;height:150px;border-radius:50%;
+ background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(253,224,71,.75) 34%,rgba(251,191,36,.28) 58%,transparent 72%);
+ animation:bSunPulse 6s ease-in-out infinite alternate}
+@keyframes bSunPulse{from{transform:scale(1);opacity:.85}to{transform:scale(1.12);opacity:1}}
+.beach-fx .b-sea{position:absolute;left:0;right:0;bottom:0;height:46%;
+ background:linear-gradient(180deg,rgba(125,211,252,0),rgba(125,211,252,.30) 22%,rgba(45,212,191,.30) 60%,rgba(13,148,136,.26))}
+.beach-fx .b-wave{position:absolute;left:0;width:200%;height:64px;will-change:transform}
+.beach-fx .b-wave svg{display:block;width:100%;height:100%}
+.beach-fx .w1{bottom:34%;opacity:.55;animation:bWaveSlide 11s linear infinite}
+.beach-fx .w2{bottom:24%;opacity:.7;animation:bWaveSlide 8s linear infinite reverse}
+.beach-fx .w3{bottom:13%;opacity:.9;animation:bWaveSlide 6.5s linear infinite}
+@keyframes bWaveSlide{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.beach-fx .b-foam{position:absolute;left:-10%;width:120%;bottom:11.5%;height:26px;border-radius:50%;
+ background:radial-gradient(50% 100% at 50% 50%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%);
+ animation:bFoamWash 5.5s ease-in-out infinite alternate}
+@keyframes bFoamWash{from{transform:translate3d(-2%,10px,0) scaleY(.8);opacity:.55}
+ to{transform:translate3d(2%,-12px,0) scaleY(1.15);opacity:.95}}
+.beach-fx .b-sand{position:absolute;left:0;right:0;bottom:0;height:15%;
+ background:linear-gradient(180deg,rgba(254,243,199,.25),rgba(253,224,171,.75) 55%,rgba(245,205,140,.9))}
+.beach-fx .b-spark{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;
+ box-shadow:0 0 8px 2px rgba(253,224,71,.85);animation:bSpark 3.2s ease-in-out infinite}
+@keyframes bSpark{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.3)}}
+.perf-paused .beach-fx *{animation-play-state:paused!important}
+@media(max-width:760px){.beach-fx .b-spark:nth-child(n+12){display:none}}
+@media(prefers-reduced-motion:reduce){.beach-fx *{animation:none!important}}
+</style>
+<script id="beach-ignite-js">
+(function(){var card=document.querySelectorAll('.rate')[0];if(!card||card.querySelector('.beach-fx'))return;
+function wave(fill){return '<svg viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 Q75 8 150 34 T300 34 T450 34 T600 34 T750 34 T900 34 T1050 34 T1200 34 L1200 64 L0 64 Z" fill="'+fill+'"/></svg>';}
+var fx=document.createElement('span');fx.className='beach-fx';fx.setAttribute('aria-hidden','true');
+var html='<i class="b-sun"></i><i class="b-sea"></i>'
+ +'<span class="b-wave w1">'+wave('rgba(186,230,253,.65)')+'</span>'
+ +'<span class="b-wave w2">'+wave('rgba(94,234,212,.55)')+'</span>'
+ +'<span class="b-wave w3">'+wave('rgba(45,212,191,.5)')+'</span>'
+ +'<i class="b-foam"></i><i class="b-sand"></i>';
+for(var i=0;i<8;i++)html+='<i class="b-spark" style="left:'+(8+(i*12)%84)+'%;bottom:'+(20+(i*7)%22)+'%;animation-delay:'+(i*.45)+'s"></i>';
+fx.innerHTML=html;card.prepend(fx);})();
+</script>
+<style id="opt2-18dec-css">
+/* opt round 2: same animations, cheaper paint/composite */
+.marquee-track span{animation-duration:3.4s}
+.pillar{will-change:auto}
+.hero-char{will-change:auto}
+.rate,.project,.skill-group,.pillar{contain:layout style paint}
+.sun-fx,.card-fx,.beach-fx,.cluster-art{contain:strict}
+img{decoding:async}
+</style>
+
+<style id="space-ascend-css">
+/* ===== Ascend: super-fast shuttle to the moon (18 Dec) ===== */
+.rate .fx-aurora{display:none!important}
+.rate>.space-fx{position:absolute!important;inset:0;z-index:0;pointer-events:none;overflow:clip;border-radius:inherit;contain:strict;
+ background:radial-gradient(70% 55% at 88% 0%,rgba(76,29,149,.38),transparent 65%),
+ radial-gradient(60% 50% at 8% 100%,rgba(56,189,248,.30),transparent 65%),
+ linear-gradient(200deg,rgba(30,27,75,.20),rgba(255,255,255,0) 55%)}
+.space-fx .s-moon{position:absolute;top:66px;right:18px;width:64px;height:64px;border-radius:50%;
+ background:radial-gradient(circle at 36% 32%,#fffbeb,#fde68a 55%,#f59e0b 105%);
+ box-shadow:0 0 34px 8px rgba(253,224,71,.55),inset -10px -8px 18px rgba(180,83,9,.35);
+ animation:sMoonGlow 4.5s ease-in-out infinite}
+.space-fx .s-moon::before,.space-fx .s-moon::after{content:"";position:absolute;border-radius:50%;background:rgba(217,164,65,.5)}
+.space-fx .s-moon::before{width:13px;height:13px;left:16px;top:26px}
+.space-fx .s-moon::after{width:8px;height:8px;left:38px;top:14px}
+@keyframes sMoonGlow{0%,62%,100%{transform:scale(1)}72%{transform:scale(1.14)}82%{transform:scale(1.05)}}
+.space-fx .s-star{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 7px 1px rgba(196,181,253,.9);
+ animation:sStar 2.8s ease-in-out infinite}
+@keyframes sStar{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.35)}}
+.space-fx .s-shuttle{position:absolute;left:6%;bottom:9%;width:74px;height:74px;will-change:transform,opacity;
+ animation:sShuttle 4.5s cubic-bezier(.55,.06,.35,1) infinite}
+.space-fx .s-shuttle svg{display:block;width:100%;height:100%;overflow:visible}
+@keyframes sShuttle{
+ 0%{transform:translate3d(0,0,0) rotate(38deg) scale(.85);opacity:0}
+ 7%{opacity:1}
+ 30%{transform:translate3d(38vw,-190px,0) rotate(38deg) scale(1);opacity:1}
+ 52%{transform:translate3d(62vw,-330px,0) rotate(38deg) scale(.92);opacity:1}
+ 64%{transform:translate3d(71vw,-366px,0) rotate(30deg) scale(.8);opacity:1}
+ 72%{transform:translate3d(73vw,-378px,0) rotate(24deg) scale(.78);opacity:1}
+ 82%,100%{transform:translate3d(74vw,-382px,0) rotate(24deg) scale(.78);opacity:0}}
+@media(min-width:981px){@keyframes sShuttle{
+ 0%{transform:translate3d(0,0,0) rotate(38deg) scale(.85);opacity:0}
+ 7%{opacity:1}
+ 30%{transform:translate3d(120px,-190px,0) rotate(38deg) scale(1);opacity:1}
+ 52%{transform:translate3d(210px,-330px,0) rotate(38deg) scale(.92);opacity:1}
+ 64%{transform:translate3d(248px,-366px,0) rotate(30deg) scale(.8);opacity:1}
+ 72%{transform:translate3d(256px,-378px,0) rotate(24deg) scale(.78);opacity:1}
+ 82%,100%{transform:translate3d(258px,-382px,0) rotate(24deg) scale(.78);opacity:0}}}
+.space-fx .s-touch{position:absolute;top:54px;right:8px;font-size:30px;color:#fde047;
+ text-shadow:0 0 14px rgba(253,224,71,.95);opacity:0;animation:sTouch 4.5s ease-out infinite}
+@keyframes sTouch{0%,63%{opacity:0;transform:scale(.4) rotate(0)}72%{opacity:1;transform:scale(1.5) rotate(35deg)}86%,100%{opacity:0;transform:scale(1.9) rotate(60deg)}}
+.perf-paused .space-fx *{animation-play-state:paused!important}
+@media(max-width:760px){.space-fx .s-star:nth-child(n+14){display:none}.space-fx .s-moon{width:52px;height:52px}}
+@media(prefers-reduced-motion:reduce){.space-fx *{animation:none!important}.space-fx .s-shuttle{opacity:1;transform:translate3d(120px,-190px,0) rotate(38deg)}}
+</style>
+<script id="space-ascend-js">
+(function(){var card=document.querySelectorAll('.rate')[2];if(!card||card.querySelector('.space-fx'))return;
+var fx=document.createElement('span');fx.className='space-fx';fx.setAttribute('aria-hidden','true');
+var html='<i class="s-moon"></i><span class="s-touch">&#10022;</span>';
+for(var i=0;i<16;i++){var z=2+((i*7)%4);html+='<i class="s-star" style="width:'+z+'px;height:'+z+'px;left:'+(4+(i*19)%92)+'%;top:'+(3+(i*13)%62)+'%;animation-delay:'+(i*.35)+'s"></i>';}
+html+='<span class="s-shuttle"><svg viewBox="0 0 100 100" aria-hidden="true">'
+ +'<defs><linearGradient id="sTrail" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f97316" stop-opacity="0"/><stop offset=".55" stop-color="#fb923c" stop-opacity=".85"/><stop offset="1" stop-color="#fde047"/></linearGradient></defs>'
+ +'<path d="M50 62 L38 98 L50 88 L62 98 Z" fill="url(#sTrail)"/>'
+ +'<path d="M50 4 C62 20 66 38 64 58 L36 58 C34 38 38 20 50 4Z" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>'
+ +'<circle cx="50" cy="34" r="8" fill="#38bdf8" stroke="#1e293b" stroke-width="2.5"/>'
+ +'<path d="M36 46 C24 54 18 66 18 76 L36 66Z" fill="#ef4444" stroke="#1e293b" stroke-width="2.5"/>'
+ +'<path d="M64 46 C76 54 82 66 82 76 L64 66Z" fill="#ef4444" stroke="#1e293b" stroke-width="2.5"/>'
+ +'<path d="M42 58 L58 58 L54 68 L46 68Z" fill="#334155"/></svg></span>';
+fx.innerHTML=html;card.prepend(fx);})();
+</script>
 </body>
 </html>
