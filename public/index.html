@@ -3265,5 +3265,20 @@ document.addEventListener('mouseleave',function(){shown=false;cur.style.opacity=
 addEventListener('blur',function(){shown=false;cur.style.opacity='0';dot.style.opacity='0';});
 })();
 </script>
+<style id="underline-ship-fix-css">
+/* Yellow underline only on prose text links, never buttons/logo/card CTAs */
+html.has-cursor-v2 a:hover{text-decoration:none!important}
+html.has-cursor-v2 .about-copy a:hover,html.has-cursor-v2 .proof-item a:hover,html.has-cursor-v2 p a:hover,html.has-cursor-v2 li a:hover{text-decoration:underline!important;text-decoration-color:#c79a2b;text-decoration-thickness:1.5px;text-underline-offset:3px}
+html.has-cursor-v2 a.btn:hover,html.has-cursor-v2 .btn:hover,html.has-cursor-v2 .logo:hover,html.has-cursor-v2 .brand:hover,html.has-cursor-v2 .nav-links a:hover,html.has-cursor-v2 .rate a:hover,html.has-cursor-v2 .sticker:hover,html.has-cursor-v2 button:hover{text-decoration:none!important}
+/* SHIP IT cursor: premium sunshine seal, distinct from hover */
+#cursor-v5::before{content:"";position:absolute;inset:2px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff7d6,#f6c453 45%,#e8890c 100%);border:1px solid #065f46;opacity:0;transform:scale(.55) rotate(-24deg);transition:opacity .28s ease,transform .5s cubic-bezier(.22,1,.36,1)}
+#cursor-v5.pm-ship::before{opacity:1;transform:scale(1) rotate(0deg)}
+#cursor-v5.pm-ship .pm-arc{stroke:#065f46!important;stroke-width:1.6}
+#cursor-v5.pm-ship .pm-index{stroke:#065f46!important}
+#cursor-v5 .pm-plane path{fill:#065f46;stroke:#fffbeb;stroke-width:1}
+#cursor-v5.pm-ship .pm-plane{transform:rotate(14deg) scale(1.08)}
+#cursor-v5.pm-ship .pm-ring{transform:rotate(180deg)}
+@media(prefers-reduced-motion:reduce){#cursor-v5::before{transition:none!important}}
+</style>
 </body>
 </html>
