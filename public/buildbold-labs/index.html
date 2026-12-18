@@ -687,7 +687,7 @@ document.documentElement.addEventListener('mouseleave',function(){document.docum
 
 <style id="whimsy-click-css">
 /* Labs party-popper whimsy: confetti ribbons + stars in labs palette */
-.whim-p{position:fixed;z-index:2147483647;pointer-events:none;font-weight:900;line-height:1;text-align:center;transform:translate(-50%,-50%);animation:whim-pop 900ms cubic-bezier(.22,1,.36,1) forwards}
+.whim-p{position:fixed;z-index:2147483647;pointer-events:none;font-weight:900;line-height:1;text-align:center;transform:translate(-50%,-50%);animation:whim-pop 1000ms cubic-bezier(.22,1,.36,1) forwards}
 .whim-ribbon{border:1.5px solid #101613;border-radius:2px;box-shadow:2px 2px 0 rgba(16,22,19,.85)}
 .whim-star{text-shadow:1px 1px 0 #101613}
 @keyframes whim-pop{0%{transform:translate(-50%,-50%) translate(0,0) scale(.6) rotate(0deg);opacity:1}55%{opacity:1}100%{transform:translate(-50%,-50%) translate(var(--dx),calc(var(--dy) + 34px)) scale(1) rotate(var(--rot,260deg));opacity:0}}
@@ -725,24 +725,24 @@ function tudahSound(){var ac=audio();if(!ac)return;var t=ac.currentTime;
 function burst(x,y,big){
  if(reduce)return;
  var ring=document.createElement('span');ring.className='whim-ring';
- var rs=big?120:84;
+ var rs=big?64:46;
  ring.style.cssText='width:'+rs+'px;height:'+rs+'px;color:'+(big?'#ff5d8f':'#ff5d00')+';transform:translate('+(x-rs/2)+'px,'+(y-rs/2)+'px) scale(.15) rotate(0deg);opacity:.95';
  document.body.appendChild(ring);
  ring.animate([
   {transform:'translate('+(x-rs/2)+'px,'+(y-rs/2)+'px) scale(.15) rotate(0deg)',opacity:.95},
   {transform:'translate('+(x-rs/2)+'px,'+(y-rs/2)+'px) scale(1) rotate(70deg)',opacity:0}
  ],{duration:big?900:750,easing:'cubic-bezier(.22,1,.36,1)'}).onfinish=function(){ring.remove()};
- var n=big?22:15;
+ var n=big?12:8;
  for(var i=0;i<n;i++){
   var s=document.createElement('span');
   var kind=i%3; /* 0 ribbon, 1 star, 2 dot */
   var col=COLORS[i%COLORS.length];
-  var a=(i/n)*Math.PI*2+Math.random()*.4,d=(big?75:58)+Math.random()*38;
+  var a=(i/n)*Math.PI*2+Math.random()*.3,d=(big?40:26)+Math.random()*16;
   s.className='whim-p '+(kind===0?'whim-ribbon':kind===1?'whim-star':'');
   var w,h,extra='';
-  if(kind===0){w=5+Math.random()*3;h=11+Math.random()*6;extra='background:'+col}
-  else if(kind===1){w=h=13+Math.random()*4;s.textContent='\u2605';extra='color:'+col+';font-size:'+w+'px'}
-  else{w=h=7+Math.random()*3;extra='background:'+col+';border-radius:50%;border:1.5px solid #101613'}
+  if(kind===0){w=4+Math.random()*2;h=8+Math.random()*4;extra='background:'+col}
+  else if(kind===1){w=h=9+Math.random()*3;s.textContent='\u2605';extra='color:'+col+';font-size:'+w+'px'}
+  else{w=h=5+Math.random()*2;extra='background:'+col+';border-radius:50%;border:1.5px solid #101613'}
   s.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px;'+extra+';--dx:'+(Math.cos(a)*d).toFixed(1)+'px;--dy:'+(Math.sin(a)*d-22).toFixed(1)+'px;--rot:'+(200+Math.random()*220).toFixed(0)+'deg';
   document.body.appendChild(s);
   s.addEventListener('animationend',function(){this.remove()});
@@ -829,5 +829,27 @@ a:active .brand-mark,a:active .logo-mark{transform:translateY(3px);box-shadow:0 
 @media (prefers-reduced-motion:reduce){.menu-btn,.menu-icon span,.menu-label>span{transition:none}
   .mobile-menu.is-open a{animation:none}}
 </style>
+
+<style id="perf-18dec-css">
+/* perf: pause off-screen, cheaper paint */
+.perf-paused,.perf-paused *{animation-play-state:paused!important}
+header{backdrop-filter:blur(10px) saturate(1.15);-webkit-backdrop-filter:blur(10px) saturate(1.15)}
+.fx-aurora .wave{filter:blur(8px)}
+.rate-featured::after{animation:sunshine-pulse 5s ease-in-out infinite alternate,sunshine-shift 11s ease-in-out infinite alternate}
+@keyframes sunshine-shift{from{transform:translate(1.5%,-1%) scale(1.04)}to{transform:translate(-1.5%,1%) scale(1.04)}}
+*{will-change:auto}
+.rate-badge,#cursor-lens,.sun-beam{will-change:transform,opacity}
+@media(max-width:760px){header{backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+ .sun-mote:nth-child(n+24){display:none}}
+</style>
+<script id="perf-18dec-js">
+(function(){if(!('IntersectionObserver' in window))return;
+ var els=document.querySelectorAll('section,.rate,.skill-group,.pillar,.hourly,.monogram,.marquee,.kinetic');
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+   e.target.classList.toggle('perf-paused',!e.isIntersecting);})},{rootMargin:'120px 0px'});
+ els.forEach(function(el){io.observe(el)});
+})();
+</script>
+
 </body>
 </html>
