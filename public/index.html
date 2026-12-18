@@ -2800,5 +2800,102 @@ document.addEventListener('pointerover',function(e){
 })();
 </script>
 
+
+<style id="cursor-anim-restore-18dec-css">
+/* ===== Cursor animation RESTORED 18 Dec (reference: earlier glowing lens).
+   Earlier opt overrides set animation:none on lens + ::before, killing it.
+   Restored look, cheaper implementation: interior shades rotate/pulse via
+   transform+opacity ONLY (compositor) — no background-position, box-shadow,
+   filter or backdrop repaint per frame. JS still owns lens transform/scale. */
+#cursor-lens{overflow:visible;border-color:rgba(10,92,67,.85)}
+#cursor-lens::before{content:"";position:absolute;inset:2px;border-radius:50%;
+  opacity:0;filter:none!important;pointer-events:none;will-change:transform,opacity;
+  background:
+    radial-gradient(circle at 30% 26%,rgba(147,197,253,.85),transparent 56%),
+    radial-gradient(circle at 74% 34%,rgba(249,168,212,.8),transparent 56%),
+    radial-gradient(circle at 48% 80%,rgba(196,181,253,.85),transparent 60%),
+    radial-gradient(circle at 84% 84%,rgba(240,171,252,.7),transparent 56%),
+    conic-gradient(from 20deg,rgba(147,197,253,.35),rgba(249,168,212,.35),rgba(196,181,253,.35),rgba(240,171,252,.35),rgba(147,197,253,.35));
+  transition:opacity .35s ease}
+#cursor-lens.lens-on{border-color:rgba(199,154,43,.95);
+  box-shadow:0 18px 44px -18px rgba(12,23,18,.45),inset 0 0 0 6px rgba(255,255,255,.16),0 0 34px rgba(196,181,253,.38)}
+#cursor-lens.lens-on::before{opacity:.58;animation:lensGlowSpin 5.2s ease-in-out infinite alternate!important}
+@keyframes lensGlowSpin{
+  from{transform:rotate(-24deg) scale(1.02);opacity:.42}
+  50%{opacity:.62}
+  to{transform:rotate(38deg) scale(1.14);opacity:.5}}
+#cursor-lens::after{inset:45.5%;transition:opacity .3s ease;will-change:transform}
+#cursor-lens.lens-on::after{inset:45.5%;opacity:.85;background:var(--gold);
+  animation:lensDotPulse 1.8s ease-in-out infinite alternate}
+@keyframes lensDotPulse{from{transform:scale(.72)}to{transform:scale(1.25)}}
+#cursor-lens.lens-ship{border-color:#ff69b4;
+  background:radial-gradient(circle at 35% 30%,rgba(255,214,64,.85),rgba(255,105,180,.55) 55%,rgba(16,185,129,.35));
+  animation:shipCursor .5s ease-in-out infinite alternate!important}
+#cursor-lens.lens-ship::before{opacity:.55;animation:lensGlowSpin 2.6s ease-in-out infinite alternate!important}
+#cursor-lens.lens-ship::after{inset:44%;background:#fff;animation:lensDotPulse 1s ease-in-out infinite alternate}
+
+/* ===== BALANCED SCOPE badge theme fix: match Accelerate sunshine +
+   emerald/gold brand (was flat pine pill, out of theme on gold card). ===== */
+.badge-hang::before,.badge-hang::after{
+  background:repeating-linear-gradient(180deg,#0a5c43 0 3px,transparent 3px 5px)}
+.badge-pill{background:linear-gradient(100deg,#ff9a3c 0%,#f6c453 46%,#ffe9a8 78%,#fff3c4 100%);
+  color:#0c2b21;border:1.5px solid rgba(10,92,67,.85);
+  box-shadow:0 12px 26px -10px rgba(214,116,20,.65),0 0 0 3px rgba(255,214,110,.45),inset 0 1px 0 rgba(255,255,255,.75)}
+.badge-pill::before{content:"\2600\00a0";color:#0a5c43;font-size:.66rem}
+
+/* ===== Lag root-cause fix (optimize, do not reduce):
+   sunshine ::after animated background-position (240%/220% layers) +
+   filter:brightness every frame = full-card repaint while scrolling.
+   Same drift/pulse look via transform+opacity on oversized layer. ===== */
+.rate-featured::after{inset:-14%;animation:sunshineDriftT 9s ease-in-out infinite alternate,sunshinePulseT 5s ease-in-out infinite alternate!important;will-change:transform,opacity}
+@keyframes sunshineDriftT{from{transform:translate(2.2%,-1.4%) scale(1.02)}to{transform:translate(-2.2%,1.6%) scale(1.05)}}
+@keyframes sunshinePulseT{from{opacity:.9}to{opacity:1}}
+.rate-featured{overflow:clip!important}
+.rate.perf-paused::after,.rate.perf-paused::before{animation-play-state:paused!important}
+/* mix-blend screen forces group repaint on scroll; beams/fan keep look without it */
+.sun-beam,.sun-fan{mix-blend-mode:normal!important}
+.sun-spark{filter:none!important}
+@media(prefers-reduced-motion:reduce){
+  #cursor-lens.lens-on::before,#cursor-lens.lens-on::after,#cursor-lens.lens-ship,
+  #cursor-lens.lens-ship::before,.rate-featured::after{animation:none!important}}
+</style>
+
+
+<script id="cursor-anim-restore-18dec-js">
+/* Root cause of random jumping: the original lens script runs inside
+   DOMContentLoaded ready(), i.e. AFTER the body-end replacement script, so it
+   grabbed the cloned lens and fought its transform (no scale, lerp .22).
+   This listener registers later, runs after it, clones the lens to drop that
+   closure, and becomes the single transform owner. */
+document.addEventListener('DOMContentLoaded',function(){
+"use strict";
+if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var old=document.getElementById('cursor-lens');if(!old)return;
+var lens=old.cloneNode(false);lens.className='';lens.style.opacity='0';old.replaceWith(lens);
+var tx=innerWidth/2,ty=innerHeight/2,x=tx,y=ty,sc=.33,tsc=.33,visible=false,raf=0,seen=false;
+function frame(){raf=0;x+=(tx-x)*.42;y+=(ty-y)*.42;sc+=(tsc-sc)*.18;
+ if(Math.abs(tx-x)<.05)x=tx;if(Math.abs(ty-y)<.05)y=ty;
+ lens.style.transform='translate3d('+x.toFixed(2)+'px,'+y.toFixed(2)+'px,0) scale('+sc.toFixed(4)+') translate(-50%,-50%)';
+ if(visible&&(Math.abs(tx-x)>.05||Math.abs(ty-y)>.05||Math.abs(tsc-sc)>.001))raf=requestAnimationFrame(frame);}
+function kick(){if(!raf&&visible)raf=requestAnimationFrame(frame);}
+addEventListener('pointermove',function(e){
+ if(e.pointerType&&e.pointerType!=='mouse'&&e.pointerType!=='pen')return;
+ tx=e.clientX;ty=e.clientY;if(!seen){seen=true;x=tx;y=ty;}
+ if(!visible){visible=true;lens.style.opacity='1';
+  document.documentElement.classList.add('has-lens');document.body.classList.add('has-lens');}
+ kick();},{passive:true});
+function hide(){visible=false;seen=false;lens.style.opacity='0';
+ document.documentElement.classList.remove('has-lens');document.body.classList.remove('has-lens');}
+document.documentElement.addEventListener('mouseleave',hide);addEventListener('blur',hide);
+var SEL='a,button,h1,h2,h3,.btn,.rate,.project,.skill-tags li,.skill-group,.price-svg,.badge-hang';
+document.addEventListener('pointerover',function(e){var t=e.target;
+ if(t.closest&&t.closest('.sticker')){lens.classList.add('lens-ship');lens.classList.remove('lens-on');tsc=.72;}
+ else if(t.closest&&t.closest(SEL)){lens.classList.add('lens-on');lens.classList.remove('lens-ship');tsc=1;}
+ else{lens.classList.remove('lens-on','lens-ship');tsc=.33;}
+ kick();},{passive:true});
+});
+</script>
+
 </body>
 </html>
