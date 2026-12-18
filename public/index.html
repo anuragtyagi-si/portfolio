@@ -3686,5 +3686,21 @@ header{background:var(--paper)!important;backdrop-filter:none!important;-webkit-
 .rate>.card-ripple,.rate>.card-spark,.hourly>.card-ripple,.hourly>.card-spark{position:absolute!important;pointer-events:none!important;margin:0!important;flex:none!important}
 .rate:active,.hourly:active{transform:none!important}
 </style>
+<style id="rc-clickfix2">
+/* click-enlarge deep fix 18dec: tap must never change card size/position.
+   Culprits: iOS sticky :hover lift (-6px + shadow), price-svg scale pop,
+   button hover/active scale, double-tap zoom. Touch: all off. Desktop hover kept. */
+.rate,.hourly,.rate .btn,.hourly .btn,.price-svg{touch-action:manipulation!important}
+.rate>.card-ripple,.rate>.card-spark,.hourly>.card-ripple,.hourly>.card-spark{position:absolute!important;pointer-events:none!important;margin:0!important;flex:none!important;contain:strict!important}
+@media (hover:none),(pointer:coarse){
+ .rate,.hourly{transform:none!important;transition:none!important}
+ .rate:hover,.rate:active,.rate:focus,.rate-featured:hover,.hourly:hover,.hourly:active{transform:none!important}
+ .rate .btn,.hourly .btn{transform:none!important;transition:none!important}
+ .rate .btn:hover,.rate .btn:active,.hourly .btn:hover,.hourly .btn:active{transform:none!important}
+ .price-svg.reacting svg{animation:none!important}
+ .rate-badge:hover{animation:none!important}
+}
+.rate:active,.hourly:active{transform:none!important}
+</style>
 </body>
 </html>
