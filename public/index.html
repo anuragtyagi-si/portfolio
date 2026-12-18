@@ -3371,5 +3371,48 @@ header{background:var(--paper)!important;backdrop-filter:none!important;-webkit-
   document.querySelectorAll('.ship-ocean-wrap').forEach(ShipOcean);
 })();
 </script>
+<style id="sun-bright-css">
+/* ===== Accelerate sun brighter + custom falling rays 18 Dec 2026 =====
+   Beautiful bright sun top-right, tapered rays falling to bottom-left.
+   Transform/opacity only, pause off-screen, reduced-motion static. */
+.sun-disc{position:absolute;top:-34px;right:-34px;width:176px;height:176px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,#fffef6 0%,#fff7c4 22%,#ffe27a 42%,#ffb347 62%,rgba(255,138,61,.55) 78%,transparent 84%);
+  animation:sun-disc-pulse 4.6s ease-in-out infinite alternate}
+.sun-disc::before{content:"";position:absolute;inset:-34%;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(255,214,110,.55) 0deg 4deg,transparent 4deg 13deg,rgba(255,170,66,.38) 13deg 16deg,transparent 16deg 27deg);
+  -webkit-mask-image:radial-gradient(closest-side,transparent 34%,#000 52%,transparent 74%);
+  mask-image:radial-gradient(closest-side,transparent 34%,#000 52%,transparent 74%);
+  animation:sun-corona-spin 46s linear infinite}
+.sun-disc::after{content:"";position:absolute;inset:24%;border-radius:50%;
+  background:radial-gradient(circle at 38% 34%,#ffffff,#fff3b0 55%,#ffd873);
+  box-shadow:0 0 34px 14px rgba(255,205,95,.75),0 0 90px 34px rgba(255,170,66,.45)}
+@keyframes sun-disc-pulse{from{transform:scale(.97);opacity:.92}to{transform:scale(1.05);opacity:1}}
+@keyframes sun-corona-spin{to{transform:rotate(360deg)}}
+.sun-ray2{position:absolute;right:8px;width:152%;transform-origin:100% 50%;pointer-events:none;
+  clip-path:polygon(0 42%,100% 0,100% 100%,0 58%);
+  background:linear-gradient(90deg,transparent 0%,rgba(255,190,90,.28) 30%,rgba(255,226,140,.66) 68%,rgba(255,252,220,.98) 100%);
+  animation:sun-ray-fall var(--rd,5.6s) ease-in-out infinite alternate}
+.sun-ray2::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent 52%,rgba(255,255,240,.85) 78%,transparent 96%);
+  animation:sun-ray-travel var(--rd,5.6s) ease-in-out infinite alternate}
+@keyframes sun-ray-fall{from{transform:rotate(var(--rr)) scaleX(.9);opacity:.5}55%{opacity:.95}to{transform:rotate(calc(var(--rr) - 2deg)) scaleX(1.03);opacity:.68}}
+@keyframes sun-ray-travel{from{transform:translateX(9%);opacity:.25}to{transform:translateX(-16%);opacity:.9}}
+.rate-featured.glow-paused .sun-fx *,.rate.perf-paused .sun-fx *{animation-play-state:paused!important}
+@media(max-width:760px){.sun-disc{width:132px;height:132px;top:-26px;right:-26px}.sun-ray2.ray-extra{display:none}}
+@media(prefers-reduced-motion:reduce){.sun-disc,.sun-disc::before,.sun-ray2,.sun-ray2::after{animation:none!important}.sun-ray2{opacity:.55}}
+</style>
+<script id="sun-bright-js">
+(function(){
+ var card=document.querySelector('.rate-featured');if(!card)return;
+ var fx=card.querySelector('.sun-fx');if(!fx||fx.querySelector('.sun-disc'))return;
+ var rays=[[-26,3,30,5.0],[-33,6,52,6.2],[-40,10,34,4.7],[-47,15,60,7.0],[-54,21,36,5.6],[-61,28,48,6.6],[-68,36,30,5.3]];
+ var html='';
+ rays.forEach(function(r,i){
+   html+='<span class="sun-ray2'+(i>3?' ray-extra':'')+'" style="--rr:'+r[0]+'deg;top:'+r[1]+'%;height:'+r[2]+'px;--rd:'+r[3]+'s;animation-delay:'+(-i*0.8)+'s"></span>';
+ });
+ html+='<span class="sun-disc"></span>';
+ fx.insertAdjacentHTML('beforeend',html);
+})();
+</script>
 </body>
 </html>
