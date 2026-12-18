@@ -3542,5 +3542,39 @@ header{background:var(--paper)!important;backdrop-filter:none!important;-webkit-
  .hourly.perf-paused .mq-fan{animation-play-state:running!important}
 }
 </style>
+<style id="mobile-static-cards-18dec">
+/* Deep mobile card audit 18 Dec: NO opacity cycles at all on phone.
+   Flare/beams/fan/motes/sparks/twinkle removed or frozen static;
+   only gentle transform motion (waves drift, sun breathe, rings turn). */
+@media(max-width:760px){
+ .rate,.hourly{opacity:1!important;filter:none!important;transition:none!important}
+ .rate *,.hourly *{transition:none!important;filter:none!important;animation:none!important}
+ .rate::before,.rate::after,.hourly::before,.hourly::after{animation:none!important;transition:none!important;filter:none!important}
+ .rate-featured::after{opacity:.95!important}
+ .rate .mq-flare,.rate .sun-flare,.rate .mq-mote,.rate .sun-mote,.rate .mq-spark,
+ .rate .sun-spark,.rate .b-spark,.rate .s-star,.rate .rocket-spark,.rate .smoke,
+ .hourly .mq-flare,.hourly .mq-mote,.hourly .mq-spark{display:none!important}
+ .rate .mq-beam,.rate .sun-beam,.hourly .mq-beam{opacity:.72!important;animation:none!important}
+ .rate .mq-fan,.rate .sun-fan,.hourly .mq-fan{opacity:.78!important;animation:none!important}
+ .rate .sun-ray2{opacity:.55!important;animation:none!important}
+ .rate .b-sun,.rate .sun-disc{opacity:1!important;animation:msSun 7s ease-in-out infinite alternate!important}
+ .rate .b-wave{opacity:.92!important;animation:msWave 9s ease-in-out infinite alternate!important}
+ .rate .b-sea,.rate .s-orbit,.hourly .h-ring{opacity:.75!important;animation:msTurn 26s linear infinite!important}
+ .rate .orbit,.rate .cv-ring,.rate .pm-ring{opacity:.7!important;animation:none!important}
+ @keyframes msSun{from{transform:scale(1)}to{transform:scale(1.05)}}
+ @keyframes msWave{from{transform:translate3d(-1.5%,0,0)}to{transform:translate3d(1.5%,0,0)}}
+ @keyframes msTurn{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+}
+</style>
+<script id="mobile-static-cards-js">
+(function(){
+ if(!window.matchMedia('(max-width:760px)').matches)return;
+ document.querySelectorAll('.rate,.hourly').forEach(function(c){
+  c.classList.remove('reveal','perf-paused','glow-paused');
+  c.style.setProperty('opacity','1','important');
+  c.style.setProperty('transform','none','important');
+ });
+})();
+</script>
 </body>
 </html>
