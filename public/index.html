@@ -3302,5 +3302,15 @@ header a:hover,nav a:hover{text-decoration:none!important}
 @keyframes sea-foam{from{transform:translateX(0);opacity:.55}50%{opacity:1}to{transform:translateX(-46px);opacity:.55}}
 @media(prefers-reduced-motion:reduce){.hero-promise .ship-ocean-wrap,.hero-promise .sea-back,.hero-promise .sea-mid,.hero-promise .sea-front,.hero-promise .sea-foam{animation:none!important}}
 </style>
+<style id="phone-fix-18dec">
+header{background:var(--paper)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.hero-grid>*{min-width:0}.hero-meta{width:100%;max-width:100%}
+.meta-chip{width:100%;max-width:100%;box-sizing:border-box;min-width:0}
+.meta-chip span{min-width:0;overflow-wrap:anywhere}
+@media(max-width:760px){.hero-grid{grid-template-columns:minmax(0,1fr)!important}
+.hero-meta,.meta-chip{transform:none!important;translate:none!important;margin-inline:0!important}
+.meta-chip:hover{transform:none!important}.hero-actions .btn{width:100%}}
+</style>
+<script id="phone-fix-18dec-js">(function(){function f(){if(innerWidth<=760)document.querySelectorAll('.meta-chip,.hero-meta').forEach(function(e){e.style.transform='none';e.style.translate='none'})}addEventListener('resize',f);addEventListener('load',function(){setTimeout(f,900);setTimeout(f,2000)});f()})();</script>
 </body>
 </html>
