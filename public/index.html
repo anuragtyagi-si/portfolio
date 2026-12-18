@@ -418,7 +418,7 @@ footer{background:var(--pine);color:rgba(243,239,228,.72);border-top:1px solid v
 html{scrollbar-color:#0b6b4f #f3efe4}
 :focus-visible{outline:3px dashed #c99700;outline-offset:3px}
 .sparkle{position:fixed;pointer-events:none;z-index:60;font-size:14px;color:#c99700;animation:sparkle-pop .7s ease-out forwards}
-@keyframes sparkle-pop{0%{transform:translate(-50%,-50%) scale(.4) rotate(0);opacity:1}100%{transform:translate(-50%,-160%) scale(1.15) rotate(40deg);opacity:0}}
+@keyframes sparkle-pop{0%{transform:scale(.4) rotate(0);opacity:1}100%{transform:translate(-50%,-160%) scale(1.15) rotate(40deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.btn,.card,.rate-card,.project-card{transition:none}.sparkle{display:none}}
 </style>
 </head>
@@ -1462,7 +1462,7 @@ document.addEventListener('click',function(e){
 .brand:active .brand-mark,.brand.key-pressed .brand-mark{transform:translateY(3px) rotate(0);box-shadow:0 1px 0 #04120d,0 2px 0 1.5px var(--gold),0 4px 8px -4px rgba(8,31,24,.5),inset 0 1px 0 rgba(255,255,255,.15),inset 0 -1px 3px rgba(0,0,0,.5)}
 .brand-mark::after{content:"esc";position:absolute;top:2px;left:5px;font-family:var(--mono);font-size:.42rem;letter-spacing:.08em;color:rgba(243,239,228,.55);text-transform:lowercase}
 .key-spark{position:fixed;z-index:2147483646;pointer-events:none;color:var(--gold);font-weight:900;text-shadow:0 0 8px rgba(201,162,39,.9);animation:key-spark .7s cubic-bezier(.22,1,.36,1) forwards}
-@keyframes key-spark{0%{transform:translate(-50%,-50%) scale(.4) rotate(0);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.15) rotate(160deg);opacity:0}}
+@keyframes key-spark{0%{transform:scale(.4) rotate(0);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.15) rotate(160deg);opacity:0}}
 /* dual marquee */
 .marquee-wrap{margin-block:1.4rem;transform:rotate(-1.1deg) scale(1.02)}
 .marquee{transform:none;margin-block:0}
@@ -2106,14 +2106,14 @@ function reactive(card,colors){
   var rip=document.createElement('span');rip.className='card-ripple';
   rip.style.cssText='left:'+x+'px;top:'+y+'px;width:24px;height:24px';
   card.appendChild(rip);
-  rip.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:.95},
-   {transform:'translate(-50%,-50%) scale(3.2)',opacity:0}],{duration:600,easing:'cubic-bezier(.22,1,.36,1)'})
+  rip.animate([{transform:'scale(.4)',opacity:.95},
+   {transform:'scale(3.2)',opacity:0}],{duration:600,easing:'cubic-bezier(.22,1,.36,1)'})
    .onfinish=function(){rip.remove()};
   for(var i=0;i<6;i++){var s=document.createElement('span');s.className='card-spark';
    var sz=4+Math.random()*4,a=(i/6)*Math.PI*2,d=26+Math.random()*26;
    s.style.cssText='left:'+x+'px;top:'+y+'px;width:'+sz+'px;height:'+sz+'px;background:'+colors[i%colors.length];
    card.appendChild(s);
-   s.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},
+   s.animate([{transform:'scale(1)',opacity:1},
     {transform:'translate(calc(-50% + '+(Math.cos(a)*d)+'px),calc(-50% + '+(Math.sin(a)*d-18)+'px)) scale(.4)',opacity:0}],
     {duration:850+Math.random()*250,easing:'cubic-bezier(.22,1,.36,1)'}).onfinish=(function(el){return function(){el.remove()}})(s);
   }
@@ -2740,6 +2740,63 @@ if(hourly&&!hourly.querySelector('.hourly-fx')){
     +'<span class="h-ring r2" style="width:104px;height:104px;left:-28px;bottom:-64px"></span>';
   hourly.prepend(hf);
 }
+})();
+</script>
+
+
+<style id="cursor-fix-18dec-css">
+/* Cursor fix 18 Dec: old lens combined CSS `scale` property + width/height
+   transitions + stop/start rAF lerp (.22) -> laggy, size-shifting, jumpy.
+   Now: fixed 104px box, JS owns transform translate+scale in one matrix,
+   no CSS transition/animation on transform or scale. */
+#cursor-lens{width:104px!important;height:104px!important;scale:none!important;
+  transition:opacity .25s ease,border-color .3s ease,background .3s ease!important;
+  animation:none!important;transform-origin:0 0!important;will-change:transform}
+#cursor-lens.lens-on{width:104px!important;height:104px!important;scale:none!important;animation:none!important}
+#cursor-lens.lens-ship{width:104px!important;height:104px!important;scale:none!important}
+@media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){#cursor-lens{display:none!important}}
+</style>
+<script id="cursor-fix-18dec-js">
+/* Replace cursor implementation: clone lens to drop old closures, single
+   pointermove source, continuous rAF while visible, fast lerp (0.42 pos,
+   0.18 scale) = smooth near 1:1 follow, snap on first move / big teleport
+   only after leaving window. Hover via delegation. */
+(function(){
+"use strict";
+if(!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+var old=document.getElementById('cursor-lens'); if(!old) return;
+var lens=old.cloneNode(false); lens.className=''; lens.style.opacity='0';
+old.replaceWith(lens);
+var tx=innerWidth/2,ty=innerHeight/2,x=tx,y=ty,sc=.33,tsc=.33,visible=false,raf=0,seen=false;
+function frame(){
+  raf=0;
+  x+=(tx-x)*.42; y+=(ty-y)*.42; sc+=(tsc-sc)*.18;
+  if(Math.abs(tx-x)<.05)x=tx; if(Math.abs(ty-y)<.05)y=ty;
+  lens.style.transform='translate3d('+x.toFixed(2)+'px,'+y.toFixed(2)+'px,0) scale('+sc.toFixed(4)+') translate(-50%,-50%)';
+  if(visible&&(Math.abs(tx-x)>.05||Math.abs(ty-y)>.05||Math.abs(tsc-sc)>.001)) raf=requestAnimationFrame(frame);
+}
+function kick(){ if(!raf&&visible) raf=requestAnimationFrame(frame); }
+addEventListener('pointermove',function(e){
+  if(e.pointerType&&e.pointerType!=='mouse'&&e.pointerType!=='pen') return;
+  tx=e.clientX; ty=e.clientY;
+  if(!seen){seen=true;x=tx;y=ty;}
+  if(!visible){visible=true;lens.style.opacity='1';
+    document.documentElement.classList.add('has-lens');document.body.classList.add('has-lens');}
+  kick();
+},{passive:true});
+function hide(){visible=false;seen=false;lens.style.opacity='0';
+  document.documentElement.classList.remove('has-lens');document.body.classList.remove('has-lens');}
+document.documentElement.addEventListener('mouseleave',hide);
+addEventListener('blur',hide);
+var SEL='a,button,h1,h2,h3,.btn,.rate,.project,.skill-tags li,.skill-group,.price-svg,.badge-hang';
+document.addEventListener('pointerover',function(e){
+  var t=e.target;
+  if(t.closest&&t.closest('.sticker')){lens.classList.add('lens-ship');lens.classList.remove('lens-on');tsc=.72;}
+  else if(t.closest&&t.closest(SEL)){lens.classList.add('lens-on');lens.classList.remove('lens-ship');tsc=1;}
+  else{lens.classList.remove('lens-on','lens-ship');tsc=.33;}
+  kick();
+},{passive:true});
 })();
 </script>
 
