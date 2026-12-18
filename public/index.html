@@ -3576,5 +3576,29 @@ header{background:var(--paper)!important;backdrop-filter:none!important;-webkit-
  .rate.perf-paused::after,.rate.perf-paused::before{animation-play-state:running!important}
 }
 </style>
+
+<style id="ignite-clean-rewrite-18dec">
+/* IGNITE clean single implementation: legacy beach/mq/vibrant/mobile layers hidden, one art layer */
+.rate-ignite-mq{background:linear-gradient(215deg,#2dd4ee 0%,#2dd4bf 32%,#6ee7a8 60%,#fde68a 100%)!important;isolation:isolate;overflow:hidden}
+.rate-ignite-mq .beach-fx,.rate-ignite-mq .card-fx{display:none!important}
+.ignite-clean{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;border-radius:inherit}
+.rate-ignite-mq>*:not(.ignite-clean){position:relative;z-index:2}
+.ic-sun{position:absolute;top:-70px;right:-70px;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,#fffef2 0 28%,#ffe98a 45%,rgba(255,180,60,.55) 68%,transparent 72%);animation:icSun 5s ease-in-out infinite alternate}
+@keyframes icSun{from{transform:scale(1)}to{transform:scale(1.07)}}
+.ic-rays{position:absolute;top:-55%;right:-35%;width:130%;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(from 200deg at 50% 50%,rgba(255,244,180,.5) 0 4deg,transparent 4deg 11deg);-webkit-mask-image:radial-gradient(closest-side,#000,transparent 72%);mask-image:radial-gradient(closest-side,#000,transparent 72%);animation:icRays 26s linear infinite}
+@keyframes icRays{to{transform:rotate(14deg)}}
+.ic-beam{position:absolute;top:-10%;right:8%;width:90px;height:150%;background:linear-gradient(180deg,rgba(255,250,200,.75),rgba(255,220,120,.12));transform:rotate(38deg);transform-origin:top center;animation:icBeam 6s ease-in-out infinite alternate}
+.ic-beam.b2{right:26%;width:46px;animation-delay:-3s}
+@keyframes icBeam{from{transform:rotate(36deg) translateX(0)}to{transform:rotate(40deg) translateX(-14px)}}
+.ic-wave{position:absolute;left:-10%;width:120%;height:90px;border-radius:50%;background:rgba(20,184,200,.45);animation:icWave 7s ease-in-out infinite alternate}
+.ic-wave.w1{bottom:64px}.ic-wave.w2{bottom:28px;background:rgba(13,160,170,.55);animation-delay:-3.5s}
+@keyframes icWave{from{transform:translateX(-18px)}to{transform:translateX(18px)}}
+.ic-sand{position:absolute;left:0;right:0;bottom:0;height:52px;background:linear-gradient(180deg,rgba(253,224,130,0),#fbbf24)}
+@media(max-width:760px){.ic-sun{width:160px;height:160px;top:-52px;right:-52px}}
+@media(prefers-reduced-motion:reduce){.ignite-clean *{animation:none!important}}
+</style>
+<script id="ignite-clean-rewrite-js">
+(function(){var c=document.querySelector('.rate-ignite-mq')||document.querySelectorAll('.rate')[0];if(!c)return;c.classList.add('rate-ignite-mq');c.querySelectorAll('.beach-fx,.card-fx').forEach(function(e){e.remove()});if(c.querySelector('.ignite-clean'))return;var d=document.createElement('span');d.className='ignite-clean';d.setAttribute('aria-hidden','true');d.innerHTML='<span class="ic-rays"></span><span class="ic-beam"></span><span class="ic-beam b2"></span><span class="ic-sun"></span><span class="ic-wave w1"></span><span class="ic-wave w2"></span><span class="ic-sand"></span>';c.prepend(d);})();
+</script>
 </body>
 </html>
