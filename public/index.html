@@ -2991,5 +2991,124 @@ html.has-cursor-v2,html.has-cursor-v2 *,html.has-cursor-v2 *::before,html.has-cu
 })();
 </script>
 
+
+<style id="pillar-cursor-v3-css">
+/* ===== Pillar cards v3: popular patterns — spring tilt (Framer-style), spotlight (Linear/Vercel), stagger reveal ===== */
+.pillars{perspective:1400px}
+.pillar{transform-style:preserve-3d;transition:box-shadow .45s cubic-bezier(.22,1,.36,1);overflow:clip;isolation:isolate}
+.pillar::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .4s ease;
+ background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(246,196,83,.28),rgba(16,185,129,.12) 45%,transparent 70%)}
+.pillar.pv3-hover::before{opacity:1}
+.pillar>*{position:relative;z-index:1;transform:translateZ(24px)}
+.pillar.pv3-hover{box-shadow:0 22px 44px -18px rgba(6,95,70,.45),8px 8px 0 var(--ink)}
+.pillar .p-num{display:inline-block;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.pillar.pv3-hover .p-num{transform:translateY(-2px) scale(1.06)}
+@media(hover:none){.pillar::before{display:none}}
+/* ===== Cursor v3 complete redesign: gold dot (instant) + emerald ring (spring lag) + rotating pastel glow halo ===== */
+#cursor-v2{display:none!important}
+#cursor-v3{position:fixed;left:0;top:0;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;
+ border:1.8px solid rgba(6,95,70,.9);pointer-events:none;z-index:99999;opacity:0;will-change:transform;
+ box-shadow:0 0 0 1px rgba(255,251,235,.35) inset,0 6px 18px -6px rgba(6,95,70,.45)}
+#cursor-v3 .c3-glow{position:absolute;inset:-9px;border-radius:50%;opacity:.55;
+ background:conic-gradient(from 0deg,rgba(125,211,252,.55),rgba(249,168,212,.55),rgba(196,181,253,.55),rgba(110,231,183,.55),rgba(253,224,71,.5),rgba(125,211,252,.55));
+ -webkit-mask:radial-gradient(circle,transparent 58%,#000 62%,transparent 78%);mask:radial-gradient(circle,transparent 58%,#000 62%,transparent 78%);
+ animation:c3spin 7s linear infinite}
+@keyframes c3spin{to{transform:rotate(360deg)}}
+#cursor-v3 .c3-label{position:absolute;left:50%;top:calc(100% + 10px);transform:translateX(-50%) translateY(4px) scale(.85);
+ font-family:var(--mono,monospace);font-size:9px;font-weight:700;letter-spacing:.18em;color:#fffbeb;background:var(--emerald,#065f46);
+ padding:3px 8px;border-radius:999px;opacity:0;transition:opacity .25s ease,transform .35s cubic-bezier(.34,1.56,.64,1);white-space:nowrap}
+#cursor-v3.c3-hover{border-color:rgba(199,154,43,.95)}
+#cursor-v3.c3-hover .c3-glow{opacity:.9;animation-duration:3.2s}
+#cursor-v3.c3-hover .c3-label{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
+#cursor-v3.c3-ship{border-color:#ff69b4;border-radius:46% 54% 52% 48%/52% 46% 54% 48%}
+#cursor-v3.c3-ship .c3-glow{opacity:.95;animation-duration:1.8s}
+#cursor-v3.c3-ship .c3-label{background:#ff69b4}
+#cursor-dot-v3{position:fixed;left:0;top:0;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#ffe9a8,#f6c453 60%,#c79a2b);pointer-events:none;z-index:100000;opacity:0;
+ box-shadow:0 0 10px 2px rgba(246,196,83,.65);will-change:transform}
+@media(hover:none),(pointer:coarse){#cursor-v3,#cursor-dot-v3{display:none!important}}
+@media(prefers-reduced-motion:reduce){#cursor-v3 .c3-glow{animation:none!important}}
+</style>
+<script id="pillar-cursor-v3-js">
+(function(){
+"use strict";
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+/* ---- Pillar cards: clone to detach old scroll-swap, spring physics entrance+tilt ---- */
+var old=[].slice.call(document.querySelectorAll('.pillar'));
+var ghost=document.createElement('div');ghost.style.display='none';ghost.setAttribute('aria-hidden','true');document.body.appendChild(ghost);
+var cards=old.map(function(c){var n=c.cloneNode(true);n.classList.remove('reveal');c.replaceWith(n);c.classList.remove('pillar','reveal');ghost.appendChild(c);return n;});
+if(cards.length===3){
+ cards.forEach(function(card,i){
+  var st={y:reduced?0:44,vy:0,o:reduced?1:0,rx:0,vrx:0,ry:0,vry:0,lift:0,vl:0,sc:1,vsc:0,
+          ty:reduced?0:44,to:reduced?1:0,trx:0,try_:0,tlift:0,tsc:1,delay:i*110,go:reduced,raf:0,last:0};
+  card.style.opacity=st.o;
+  function frame(t){
+   var dt=Math.min(32,t-(st.last||t))/16.7;st.last=t;
+   function spring(k,v,target,stiff,damp){var f=(target-st[k])*stiff;st[v]=(st[v]+f*dt)*Math.pow(damp,dt);st[k]+=st[v]*dt;}
+   if(st.go){st.ty=0;st.to=1;}
+   spring('y','vy',st.ty,.055,.82);spring('rx','vrx',st.trx,.09,.78);
+   spring('ry','vry',st.try_,.09,.78);spring('lift','vl',st.tlift,.08,.8);spring('sc','vsc',st.tsc,.09,.78);
+   st.o+=(st.to-st.o)*.09*dt;
+   card.style.opacity=Math.min(1,st.o).toFixed(3);
+   card.style.transform='translateY('+(st.y+st.lift).toFixed(2)+'px) rotateX('+st.rx.toFixed(2)+'deg) rotateY('+st.ry.toFixed(2)+'deg) scale('+st.sc.toFixed(4)+')';
+   var settled=Math.abs(st.y-st.ty)<.15&&Math.abs(st.rx-st.trx)<.05&&Math.abs(st.ry-st.try_)<.05&&Math.abs(st.lift-st.tlift)<.15&&st.o>.99;
+   if(!settled){st.raf=requestAnimationFrame(frame);}else{st.raf=0;st.last=0;st.o=1;card.style.opacity='1';
+     if(st.go&&!st.tlift)card.style.transform='';}
+  }
+  function kick(){if(!st.raf&&!reduced)st.raf=requestAnimationFrame(frame);}
+  card._pv3kick=kick;card._pv3st=st;
+  if('IntersectionObserver' in window&&!reduced){
+   new IntersectionObserver(function(es,ob){if(es[0].isIntersecting){setTimeout(function(){st.go=true;kick();},st.delay);ob.disconnect();}},{threshold:.25}).observe(card);
+  }else{st.go=true;}
+  if(fine&&!reduced){
+   card.addEventListener('pointermove',function(e){
+    var r=card.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+    card.style.setProperty('--mx',(px*100)+'%');card.style.setProperty('--my',(py*100)+'%');
+    st.try_=(px-.5)*11;st.trx=(.5-py)*9;st.tlift=-9;st.tsc=1.025;kick();
+   },{passive:true});
+   card.addEventListener('pointerenter',function(){card.classList.add('pv3-hover');});
+   card.addEventListener('pointerleave',function(){card.classList.remove('pv3-hover');st.trx=0;st.try_=0;st.tlift=0;st.tsc=1;kick();});
+  }
+ });
+}
+/* ---- Cursor v3 from scratch ---- */
+var oldC=document.getElementById('cursor-v2');if(oldC)oldC.remove();
+if(fine){
+ var ring=document.createElement('div');ring.id='cursor-v3';ring.setAttribute('aria-hidden','true');
+ ring.innerHTML='<span class="c3-glow"></span><span class="c3-label">OPEN</span>';
+ var dot=document.createElement('div');dot.id='cursor-dot-v3';dot.setAttribute('aria-hidden','true');
+ document.body.appendChild(ring);document.body.appendChild(dot);
+ document.documentElement.classList.add('has-cursor-v2');
+ var label=ring.querySelector('.c3-label');
+ var mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my,vx=0,vy=0,sc=1,vsc=0,tsc=1,shown=false,raf=0,press=1;
+ function frame(){
+  /* spring ring: stiffness/damping tuned for natural trailing, no jitter */
+  vx=(vx+(mx-rx)*.16)*.72;vy=(vy+(my-ry)*.16)*.72;rx+=vx;ry+=vy;
+  vsc=(vsc+(tsc*press-sc)*.14)*.74;sc+=vsc;
+  ring.style.transform='translate('+rx.toFixed(1)+'px,'+ry.toFixed(1)+'px) scale('+sc.toFixed(3)+')';
+  dot.style.transform='translate('+mx+'px,'+my+'px) scale('+(press<1?.55:1)+')';
+  if(Math.abs(mx-rx)>.1||Math.abs(my-ry)>.1||Math.abs(tsc*press-sc)>.003||Math.abs(vx)>.1){raf=requestAnimationFrame(frame);}
+  else{raf=0;rx=mx;ry=my;ring.style.transform='translate('+rx+'px,'+ry+'px) scale('+sc.toFixed(3)+')';}
+ }
+ function kick(){if(!raf)raf=requestAnimationFrame(frame);}
+ addEventListener('pointermove',function(e){
+  mx=e.clientX;my=e.clientY;
+  if(!shown){shown=true;rx=mx;ry=my;ring.style.opacity='1';dot.style.opacity='1';}
+  dot.style.transform='translate('+mx+'px,'+my+'px)';
+  var t=e.target.closest?e.target.closest('a,button,.rate,.skill-card,.pillar,.sticker,[role="button"],input,select,textarea,label'):null;
+  var ship=e.target.closest?e.target.closest('.sticker'):null;
+  ring.classList.toggle('c3-ship',!!ship);
+  ring.classList.toggle('c3-hover',!!t&&!ship);
+  label.textContent=ship?'SHIP IT':'OPEN';
+  tsc=ship?1.9:(t?1.65:1);kick();
+ },{passive:true});
+ addEventListener('pointerdown',function(){press=.82;kick();},{passive:true});
+ addEventListener('pointerup',function(){press=1;kick();},{passive:true});
+ document.addEventListener('mouseleave',function(){shown=false;ring.style.opacity='0';dot.style.opacity='0';});
+ addEventListener('blur',function(){shown=false;ring.style.opacity='0';dot.style.opacity='0';});
+}
+})();
+</script>
 </body>
 </html>
