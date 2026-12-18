@@ -502,7 +502,7 @@ html{scrollbar-color:#0b6b4f #f3efe4}
       <span class="line split-line">Anurag</span>
       <span class="line outline-text split-line">Tyagi<span class="dot">.</span></span>
     </h1>
-    <p class="hero-promise h-display">I build websites<br>that <span class="ship">ship.<svg class="ship-line" viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true"><path class="rough-1" d="M3 12 C28 5,52 15,82 8 S142 3,197 10"/><path class="rough-2" d="M6 15 C38 9,70 16,104 11 S162 7,194 13"/></svg></span></p>
+    <p class="hero-promise h-display">I build websites<br>that <span class="ship ship-ocean-wrap">ship.<svg class="ship-ocean" viewBox="0 0 240 34" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="shipSea" x1="0" x2="1"><stop offset="0" stop-color="#0e7c86"/><stop offset=".55" stop-color="#065f46"/><stop offset="1" stop-color="#0ea5a4"/></linearGradient></defs><g class="sea-back"><path d="M-40 14 Q-20 6 0 14 T40 14 T80 14 T120 14 T160 14 T200 14 T240 14 T280 14 V34 H-40Z" fill="url(#shipSea)" opacity=".35"/></g><g class="sea-mid"><path d="M-40 19 Q-20 11 0 19 T40 19 T80 19 T120 19 T160 19 T200 19 T240 19 T280 19 V34 H-40Z" fill="url(#shipSea)" opacity=".55"/></g><g class="sea-front"><path d="M-40 24 Q-20 16 0 24 T40 24 T80 24 T120 24 T160 24 T200 24 T240 24 T280 24 V34 H-40Z" fill="#065f46" opacity=".9"/><path d="M-40 24 Q-20 16 0 24 T40 24 T80 24 T120 24 T160 24 T200 24 T240 24 T280 24" fill="none" stroke="#ecfdf5" stroke-width="2.4" stroke-linecap="round" opacity=".95"/></g><g class="sea-foam"><circle cx="28" cy="25" r="2.2"/><circle cx="72" cy="28" r="1.7"/><circle cx="118" cy="24" r="2.4"/><circle cx="164" cy="28" r="1.6"/><circle cx="208" cy="25" r="2.1"/></g></svg></span></p>
     <div class="hero-grid">
       <div>
         <p class="hero-sub">I&rsquo;m a <strong>founder-developer</strong> who designs and builds fast, premium websites with <strong>React and Next.js</strong> — then deploys them properly, with the cloud and DevOps work done right. No half-finished handoffs. What we agree is what goes live.</p>
@@ -3279,6 +3279,28 @@ html.has-cursor-v2 a.btn:hover,html.has-cursor-v2 .btn:hover,html.has-cursor-v2 
 #cursor-v5.pm-ship .pm-plane{transform:rotate(14deg) scale(1.08)}
 #cursor-v5.pm-ship .pm-ring{transform:rotate(180deg)}
 @media(prefers-reduced-motion:reduce){#cursor-v5::before{transition:none!important}}
+</style>
+
+<style id="ship-ocean-nav-fix-css">
+/* Nav/buttons/logo: no yellow underline in any form (text-decoration or ::after bar) */
+.nav-links a::after,header nav a::after,.nav a::after{content:none!important;display:none!important;transform:none!important;background:none!important}
+header a:hover,nav a:hover,.nav-links a:hover,.brand:hover,.logo:hover,a.btn:hover,.btn:hover,button:hover,.rate a:hover,.sticker:hover{text-decoration:none!important}
+html.has-cursor-v2 li a:hover{text-decoration:none!important}
+html.has-cursor-v2 .about-copy a:hover,html.has-cursor-v2 .proof-item a:hover,html.has-cursor-v2 main p a:hover{text-decoration:underline!important;text-decoration-color:#c79a2b;text-decoration-thickness:1.5px;text-underline-offset:3px}
+header a:hover,nav a:hover{text-decoration:none!important}
+/* SHIP sailing on ocean current */
+.hero-promise .ship-ocean-wrap{animation:ship-sail 4.2s ease-in-out infinite;transform-origin:50% 82%;padding-bottom:.16em}
+.hero-promise .ship-line{display:none!important}
+.hero-promise .ship-ocean{position:absolute;left:-7%;bottom:-.13em;width:114%;height:.42em;overflow:visible;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.hero-promise .sea-back{animation:sea-drift 5.5s linear infinite}
+.hero-promise .sea-mid{animation:sea-drift-r 4s linear infinite}
+.hero-promise .sea-front{animation:sea-drift 2.8s linear infinite}
+.hero-promise .sea-foam{fill:#ecfdf5;opacity:.9;animation:sea-foam 2.8s linear infinite}
+@keyframes ship-sail{0%,100%{transform:translateY(0) rotate(-1.1deg)}28%{transform:translateY(-.055em) rotate(.8deg)}55%{transform:translateY(-.015em) rotate(1.4deg)}78%{transform:translateY(-.07em) rotate(-.4deg)}}
+@keyframes sea-drift{from{transform:translateX(0)}to{transform:translateX(-40px)}}
+@keyframes sea-drift-r{from{transform:translateX(-40px)}to{transform:translateX(0)}}
+@keyframes sea-foam{from{transform:translateX(0);opacity:.55}50%{opacity:1}to{transform:translateX(-46px);opacity:.55}}
+@media(prefers-reduced-motion:reduce){.hero-promise .ship-ocean-wrap,.hero-promise .sea-back,.hero-promise .sea-mid,.hero-promise .sea-front,.hero-promise .sea-foam{animation:none!important}}
 </style>
 </body>
 </html>
