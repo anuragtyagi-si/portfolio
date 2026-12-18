@@ -3918,5 +3918,48 @@ header{background:var(--paper)!important;backdrop-filter:none!important;-webkit-
    +'<i class="rc2 rc-orbit" style="width:250px;height:250px;bottom:-150px;left:-70px;border-color:rgba(253,230,138,.4)"></i>';}
 })();
 </script>
+
+<style id="toolbox-vibrant-18dec-css">
+/* toolbox: kill grey header strip (global header bg leaked into skill cards) + vibrant cluster art */
+.skill-group header{background:transparent!important;background-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;border:none!important}
+.skill-group{overflow:clip}
+.skill-group:nth-child(1){background:linear-gradient(145deg,#d9fbec 0%,#b8f3e2 38%,#e8ffd2 78%,#fff3c4 100%)}
+.skill-group:nth-child(2){background:linear-gradient(145deg,#fff0c9 0%,#ffe0ae 40%,#ffd3c2 78%,#ffc9dd 100%)}
+.skill-group:nth-child(3){background:linear-gradient(145deg,#d8f3ff 0%,#c9e7ff 42%,#ddd6ff 80%,#ffe3f1 100%)}
+.skill-group:nth-child(4){background:linear-gradient(145deg,#efe0ff 0%,#ffd9ec 42%,#ffe9bd 80%,#d9ffe9 100%)}
+.skill-group .cluster-art{opacity:1}
+.skill-group .cluster-art::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;right:-120px;top:-150px;animation:tbBlob 9s ease-in-out infinite alternate}
+.skill-group .cluster-art::after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;left:-90px;bottom:-120px;animation:tbBlob 11s ease-in-out infinite alternate-reverse}
+.skill-group:nth-child(1) .cluster-art::before{background:radial-gradient(circle,rgba(16,185,129,.5),rgba(45,212,191,.18) 55%,transparent 72%)}
+.skill-group:nth-child(1) .cluster-art::after{background:radial-gradient(circle,rgba(250,204,21,.55),transparent 70%)}
+.skill-group:nth-child(2) .cluster-art::before{background:radial-gradient(circle,rgba(249,115,22,.48),rgba(250,204,21,.2) 55%,transparent 72%)}
+.skill-group:nth-child(2) .cluster-art::after{background:radial-gradient(circle,rgba(236,72,153,.42),transparent 70%)}
+.skill-group:nth-child(3) .cluster-art::before{background:radial-gradient(circle,rgba(56,189,248,.52),rgba(139,92,246,.2) 55%,transparent 72%)}
+.skill-group:nth-child(3) .cluster-art::after{background:radial-gradient(circle,rgba(45,212,191,.5),transparent 70%)}
+.skill-group:nth-child(4) .cluster-art::before{background:radial-gradient(circle,rgba(168,85,247,.5),rgba(236,72,153,.22) 55%,transparent 72%)}
+.skill-group:nth-child(4) .cluster-art::after{background:radial-gradient(circle,rgba(246,196,83,.6),transparent 70%)}
+@keyframes tbBlob{from{transform:translate(0,0) scale(1)}to{transform:translate(-26px,20px) scale(1.14)}}
+.skill-group:nth-child(1) .cluster-art i{color:rgba(4,120,87,.5);text-shadow:0 2px 0 rgba(255,255,255,.65)}
+.skill-group:nth-child(1) .cluster-art i:nth-child(2n){color:rgba(234,88,12,.55)}
+.skill-group:nth-child(1) .cluster-art i:nth-child(3n){color:rgba(124,58,237,.5)}
+.skill-group:nth-child(1) .cluster-art i:nth-child(4n){color:rgba(219,39,119,.5)}
+.skill-group:nth-child(2) .cluster-art i{border:3px dashed rgba(234,88,12,.55)}
+.skill-group:nth-child(2) .cluster-art i:nth-child(2n){border-color:rgba(219,39,119,.5)}
+.skill-group:nth-child(2) .cluster-art i:nth-child(3n){border-color:rgba(4,120,87,.5)}
+.skill-group:nth-child(2) .cluster-art i::after{background:radial-gradient(circle,#fff7cc,#f59e0b 65%,#ea580c)}
+.skill-group:nth-child(3) .cluster-art i{background:linear-gradient(90deg,rgba(255,255,255,.95),rgba(186,230,253,.9) 55%,rgba(125,211,252,.75));border:2px solid rgba(14,165,233,.4);box-shadow:0 10px 22px -12px rgba(2,132,199,.65)}
+.skill-group:nth-child(3) .cluster-art i:nth-child(2n){background:linear-gradient(90deg,#fff,rgba(221,214,254,.95),rgba(167,139,250,.7));border-color:rgba(139,92,246,.45)}
+.skill-group:nth-child(4) .cluster-art i{background:linear-gradient(135deg,#fde68a,#f59e0b 55%,#ec4899)}
+.skill-group:nth-child(4) .cluster-art i:nth-child(2n){background:linear-gradient(135deg,#f9a8d4,#ec4899 55%,#a855f7)}
+.skill-group:nth-child(4) .cluster-art i:nth-child(3n){background:linear-gradient(135deg,#a7f3d0,#10b981 55%,#0ea5e9)}
+.skill-group:nth-child(4) .cluster-art .orbit{background:none!important;border:2.5px dashed rgba(168,85,247,.55)}
+.skill-group:nth-child(4) .cluster-art .orbit:nth-child(2){border-color:rgba(236,72,153,.55)}
+.skill-group:nth-child(1) header .g-icon{background:linear-gradient(135deg,#065f46,#10b981 60%,#2dd4bf);color:#fff}
+.skill-group:nth-child(2) header .g-icon{background:linear-gradient(135deg,#9a3412,#f97316 60%,#facc15);color:#fff}
+.skill-group:nth-child(3) header .g-icon{background:linear-gradient(135deg,#075985,#0ea5e9 60%,#8b5cf6);color:#fff}
+.skill-group:nth-child(4) header .g-icon{background:linear-gradient(135deg,#6d28d9,#ec4899 60%,#f59e0b);color:#fff}
+.skill-group .skill-tags li{background:rgba(255,255,255,.86)}
+@media(prefers-reduced-motion:reduce){.skill-group .cluster-art::before,.skill-group .cluster-art::after{animation:none!important}}
+</style>
 </body>
 </html>
