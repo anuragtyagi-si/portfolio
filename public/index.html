@@ -1292,7 +1292,7 @@ if(reduce)return;
 function start(){
  if(!window.gsap){state.p=1;render();return;}
  var gsap=window.gsap;
- gsap.to(state,{p:1,duration:3.6,delay:0.9,ease:"power2.inOut",onStart:function(){lastP=state.p;},onUpdate:render,
+ gsap.to(state,{p:1,duration:3.6,delay:0.9,ease:"power2.inOut",onStart:function(){var lastP=state.p;},onUpdate:render,
   onComplete:function(){render();
    if(window.ScrollTrigger){gsap.registerPlugin(window.ScrollTrigger);
     var tl=gsap.timeline({scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true,
@@ -3414,5 +3414,72 @@ header{background:var(--paper)!important;backdrop-filter:none!important;-webkit-
  fx.insertAdjacentHTML('beforeend',html);
 })();
 </script>
+
+<style id="vibrant-cards-18dec-css">
+/* ===== Vibrant rate cards 18 Dec: cheerful premium, matched animations.
+   Package 2 redesigned sunset-gold; Ignite tropical, Ascend violet, hourly emerald-gold.
+   Colour/opacity only on existing transform animations — no new paint-heavy motion. ===== */
+/* IGNITE tropical dawn */
+.rate-ignite-mq{background:linear-gradient(215deg,#38e1e8 0%,#2dd4bf 30%,#6ee7a8 58%,#fde68a 100%)!important}
+.rate-ignite-mq .tier{color:#065f46!important}
+.rate-ignite-mq .price .amount{color:#064e3b!important}
+.beach-fx.mq-fx{background:
+  radial-gradient(52% 38% at 98% 0%,rgba(255,255,230,1),rgba(255,224,102,.92) 42%,transparent 74%),
+  radial-gradient(82% 62% at 100% 0%,rgba(255,170,40,.85),rgba(255,120,60,.4) 54%,transparent 78%),
+  linear-gradient(180deg,rgba(56,189,248,.62) 0%,rgba(45,212,191,.34) 36%,rgba(163,230,53,.16) 60%,transparent 74%)!important}
+.beach-fx .mq-beam{background:linear-gradient(90deg,transparent 0%,rgba(255,210,80,.42) 42%,rgba(255,240,170,.9) 82%,#fffef0 100%)}
+.beach-fx .b-sea{background:linear-gradient(180deg,rgba(56,189,248,0),rgba(14,165,233,.5) 24%,rgba(13,148,136,.58) 62%,rgba(4,120,87,.55))!important}
+.beach-fx .b-sand{background:linear-gradient(180deg,rgba(253,224,71,.35),rgba(251,191,36,.9) 55%,rgba(245,158,11,.95))!important}
+.beach-fx .mq-spark{background:linear-gradient(180deg,#fffbe8,#f59e0b)}
+/* ACCELERATE sunset gold — redesigned scheme, sun/rays matched */
+.rate-featured{background:linear-gradient(215deg,#fde047 0%,#fbbf24 28%,#fb923c 58%,#f472b6 100%)!important;
+  box-shadow:0 30px 60px -24px rgba(249,115,22,.75),0 18px 44px -20px rgba(236,72,153,.55)!important}
+.rate-featured .tier{color:#7c2d12!important}
+.rate-featured .price .amount{color:#431407!important}
+.rate-featured p,.rate-featured li{color:rgba(67,20,7,.92)!important}
+.rate-featured .price .from,.rate-featured .price .per{color:rgba(124,45,18,.9)!important}
+.rate-featured li svg{color:#9a3412!important}
+.rate-featured .sun-fx{background:
+  radial-gradient(58% 42% at 100% 0%,rgba(255,255,235,1),rgba(255,230,130,.9) 40%,transparent 72%),
+  radial-gradient(78% 64% at 0% 100%,rgba(236,72,153,.5),rgba(219,39,119,.22) 52%,transparent 76%),
+  linear-gradient(200deg,rgba(255,255,255,.28),transparent 48%)!important}
+.sun-disc{background:radial-gradient(circle,#ffffff 0%,#fff7ae 20%,#ffe14d 42%,#ff9f2e 64%,rgba(255,110,64,.6) 80%,transparent 86%)!important}
+.sun-disc::before{background:repeating-conic-gradient(from 0deg,rgba(255,240,150,.85) 0deg 4deg,transparent 4deg 13deg,rgba(255,150,60,.6) 13deg 16deg,transparent 16deg 27deg)!important}
+.sun-ray2{background:linear-gradient(90deg,transparent 0%,rgba(255,170,70,.4) 30%,rgba(255,230,140,.85) 68%,#fffef2 100%)!important}
+.rate-featured .sun-beam{background:linear-gradient(90deg,transparent,rgba(255,190,80,.5),rgba(255,244,190,.95))!important}
+.rate-featured .sun-mote,.rate-featured .sun-spark{filter:saturate(1.6)}
+/* ASCEND violet nebula */
+.rate-ascend-mq{background:linear-gradient(215deg,#8b7cf6 0%,#a78bfa 32%,#c084fc 62%,#f9a8d4 100%)!important}
+.rate-ascend-mq .tier{color:#3b0764!important}
+.rate-ascend-mq .price .amount{color:#2e1065!important}
+.rate-ascend-mq p,.rate-ascend-mq li{color:rgba(46,16,101,.92)!important}
+.rate-ascend-mq li svg{color:#6d28d9!important}
+.space-fx.mq-fx{background:
+  radial-gradient(54% 40% at 96% 2%,rgba(255,250,220,.98),rgba(253,224,171,.75) 42%,transparent 74%),
+  radial-gradient(84% 64% at 100% 0%,rgba(124,58,237,.62),rgba(109,40,217,.3) 54%,transparent 80%),
+  radial-gradient(68% 54% at 4% 98%,rgba(56,189,248,.55),transparent 72%),
+  radial-gradient(50% 44% at 0% 0%,rgba(236,72,153,.42),transparent 70%)!important}
+.space-fx .mq-beam{background:linear-gradient(90deg,transparent 0%,rgba(221,214,254,.45) 42%,rgba(245,243,255,.92) 82%,#fffef5 100%)}
+.space-fx .n1{background:radial-gradient(circle,rgba(147,51,234,.58),transparent 68%)!important}
+.space-fx .n2{background:radial-gradient(circle,rgba(14,165,233,.55),transparent 68%)!important}
+.space-fx .s-star{box-shadow:0 0 10px 3px rgba(237,233,255,.95)!important}
+.space-fx .mq-spark{background:linear-gradient(180deg,#ffffff,#e879f9)}
+/* HOURLY emerald-gold */
+.hourly{background:linear-gradient(215deg,rgba(6,95,70,.95) 0%,rgba(13,148,136,.9) 46%,rgba(21,128,61,.92) 74%,rgba(161,98,7,.95) 100%)!important;
+  border-color:rgba(253,224,71,.75)!important;box-shadow:0 24px 50px -26px rgba(16,185,129,.65)}
+.hourly .h-price{color:#fffbeb!important}
+.hourly .h-price span{color:#fde047!important}
+.hourly p{color:rgba(255,251,235,.94)!important}
+.hourly-fx{background:
+  radial-gradient(48% 95% at 100% 0%,rgba(253,224,71,.65),rgba(251,191,36,.34) 46%,transparent 74%),
+  radial-gradient(54% 105% at 0% 100%,rgba(52,211,153,.55),transparent 72%),
+  linear-gradient(215deg,rgba(253,224,71,.22),transparent 55%)!important}
+.hourly-fx .mq-beam{background:linear-gradient(90deg,transparent 0%,rgba(253,224,71,.4) 42%,rgba(254,249,195,.9) 82%,#fffef0 100%)}
+.hourly-fx .h-ring{border-color:rgba(253,224,71,.85)!important}
+.hourly-fx .h-ring.r2{border-color:rgba(110,231,183,.8)!important}
+/* shared readable ink on vibrant bases */
+.rate-ignite-mq p,.rate-ignite-mq li{color:rgba(6,40,34,.92)!important}
+.rate-ignite-mq li svg{color:#047857!important}
+</style>
 </body>
 </html>

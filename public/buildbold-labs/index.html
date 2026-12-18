@@ -499,6 +499,7 @@ footer p{line-height:1.7;font-weight:600;color:#d9d3c2;max-width:520px;margin-to
     });
 
     /* ---- hero: line rise (no SplitText: char layers cost raster) ---- */
+    var lines=gsap.utils.toArray(".hero .h-line");
     gsap.from(lines, {
       y: 70, opacity: 0, duration: 0.9, ease: "expo.out",
       stagger: 0.1, delay: 0.08, clearProps: "transform,opacity"
