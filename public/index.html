@@ -3180,5 +3180,90 @@ addEventListener('blur',function(){shown=false;cur.style.opacity='0';dot.style.o
 @media(max-width:900px){.nav-cta .btn-ghost{display:none}}
 @media(hover:none){.nav-links a{padding:.6rem 0}}
 </style>
+
+<style id="cursor-proofmark-v5-css">
+/* Cursor V5 "Proofmark" — AI scout winner (ChatGPT). 6px exact dot, 32px hairline
+   ring with 36deg gap + gold index, no glow/blur, no OPEN label. */
+#cursor-v4,#cursor-dot-v4,#cursor-v3,#cursor-dot-v3,#cursor-v2{display:none!important}
+#cursor-v5{position:fixed;left:0;top:0;width:32px;height:32px;margin:-16px 0 0 -16px;pointer-events:none;z-index:99999;opacity:0;will-change:transform}
+#cursor-v5 .pm-ring{position:absolute;inset:0;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+#cursor-v5 .pm-ring svg{width:100%;height:100%;overflow:visible;display:block}
+#cursor-v5 .pm-arc{fill:none;stroke:#065f46;stroke-width:1.2;transition:stroke .25s ease}
+#cursor-v5 .pm-index{stroke:#c79a2b;stroke-width:2.2;stroke-linecap:round;transition:stroke .25s ease}
+#cursor-v5.pm-dark .pm-arc{stroke:#fffbeb}
+#cursor-v5.pm-hover .pm-ring{transform:rotate(72deg)}
+#cursor-v5.pm-hover .pm-arc{stroke:#c79a2b}
+#cursor-v5.pm-dark.pm-hover .pm-arc{stroke:#f6c453}
+#cursor-v5 .pm-plane{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;opacity:0;transform:rotate(-38deg) scale(.5);transition:opacity .3s ease,transform .5s cubic-bezier(.22,1,.36,1)}
+#cursor-v5 .pm-plane path{fill:#ff69b4;stroke:#065f46;stroke-width:.8;stroke-linejoin:round}
+#cursor-v5.pm-ship .pm-plane{opacity:1;transform:rotate(18deg) scale(1)}
+#cursor-v5.pm-ship .pm-arc{stroke:#ff69b4}
+#cursor-v5.pm-ship .pm-ring{transform:rotate(180deg)}
+#cursor-dot-v5{position:fixed;left:0;top:0;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#065f46;pointer-events:none;z-index:100000;opacity:0;will-change:transform;transition:background-color .2s ease}
+#cursor-dot-v5.pm-dark{background:#fffbeb}
+#cursor-dot-v5.pm-hover{background:#c79a2b}
+html.has-cursor-v2 a:hover{text-decoration:underline;text-decoration-color:#c79a2b;text-decoration-thickness:1.5px;text-underline-offset:3px}
+@media(hover:none),(pointer:coarse){#cursor-v5,#cursor-dot-v5{display:none!important}}
+@media(prefers-reduced-motion:reduce){#cursor-v5 .pm-ring,#cursor-v5 .pm-plane{transition:none!important}}
+</style>
+<script id="cursor-proofmark-v5-js">
+(function(){
+"use strict";
+var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+['cursor-v4','cursor-dot-v4','cursor-v3','cursor-dot-v3','cursor-v2'].forEach(function(id){var e=document.getElementById(id);if(e)e.remove();});
+if(!fine)return;
+/* Ring arc: r=15, C=94.25; 36deg gap = 9.42, arc = 84.83. Gold index at gap edge. */
+var cur=document.createElement('div');cur.id='cursor-v5';cur.setAttribute('aria-hidden','true');
+cur.innerHTML='<span class="pm-ring"><svg viewBox="0 0 32 32" aria-hidden="true">'+
+ '<circle class="pm-arc" cx="16" cy="16" r="15" stroke-dasharray="84.83 9.42" transform="rotate(-72 16 16)"/>'+
+ '<line class="pm-index" x1="16" y1="0.2" x2="16" y2="4.4"/></svg></span>'+
+ '<svg class="pm-plane" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>';
+var dot=document.createElement('div');dot.id='cursor-dot-v5';dot.setAttribute('aria-hidden','true');
+document.body.appendChild(cur);document.body.appendChild(dot);
+document.documentElement.classList.add('has-cursor-v2');
+var mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my,sc=1,tsc=1,press=1,shown=false,raf=0,last=0;
+function frame(now){
+ var dt=last?Math.min(now-last,50):16.7;last=now;
+ var f=1-Math.exp(-dt/45);
+ rx+=(mx-rx)*f;ry+=(my-ry)*f;
+ var dx=rx-mx,dy=ry-my,d=Math.hypot(dx,dy);
+ if(d>6){rx=mx+dx/d*6;ry=my+dy/d*6;}
+ sc+=(tsc*press-sc)*f;
+ cur.style.transform='translate('+rx.toFixed(2)+'px,'+ry.toFixed(2)+'px) scale('+sc.toFixed(3)+')';
+ if(Math.abs(mx-rx)>.05||Math.abs(my-ry)>.05||Math.abs(tsc*press-sc)>.002){raf=requestAnimationFrame(frame);}
+ else{raf=0;last=0;rx=mx;ry=my;cur.style.transform='translate('+rx+'px,'+ry+'px) scale('+sc.toFixed(3)+')';}
+}
+function kick(){if(!raf){last=0;raf=requestAnimationFrame(frame);}}
+function darkAt(x,y){
+ var e=document.elementFromPoint(x,y);
+ while(e&&e!==document.body){
+  var bg=getComputedStyle(e).backgroundColor,m=bg.match(/[\d.]+/g);
+  if(m&&m.length>=3&&(+m[3]===undefined||+m[3]>.15)){
+   var lum=.2126*m[0]+.7152*m[1]+.0722*m[2];return lum<110;
+  }
+  e=e.parentElement;
+ }
+ return false;
+}
+addEventListener('pointermove',function(e){
+ if(e.pointerType&&e.pointerType!=='mouse')return;
+ mx=e.clientX;my=e.clientY;
+ if(!shown){shown=true;rx=mx;ry=my;cur.style.opacity='1';dot.style.opacity='1';}
+ dot.style.transform='translate('+mx+'px,'+my+'px)'; /* zero interpolation */
+ var t=e.target.closest?e.target.closest('a,button,.rate,.skill-card,.pillar,.sticker,[role="button"],input,select,textarea,label'):null;
+ var ship=e.target.closest?e.target.closest('.sticker'):null;
+ cur.classList.toggle('pm-ship',!!ship);
+ cur.classList.toggle('pm-hover',!!t&&!ship);
+ dot.classList.toggle('pm-hover',!!t);
+ var dark=darkAt(mx,my);
+ cur.classList.toggle('pm-dark',dark);dot.classList.toggle('pm-dark',dark);
+ tsc=ship?1.5:(t?1.25:1);kick();
+},{passive:true});
+addEventListener('pointerdown',function(){press=.8;kick();},{passive:true});
+addEventListener('pointerup',function(){press=1;kick();},{passive:true});
+document.addEventListener('mouseleave',function(){shown=false;cur.style.opacity='0';dot.style.opacity='0';});
+addEventListener('blur',function(){shown=false;cur.style.opacity='0';dot.style.opacity='0';});
+})();
+</script>
 </body>
 </html>
