@@ -2471,5 +2471,51 @@ fx.innerHTML=html;card.prepend(fx);})();
  cap(rates[0],'First light — Ignite');cap(rates[2],'Orbit 01 — Ascend');
 })();
 </script>
+
+<style id="scroll-jank-fix-18dec">
+/* ROOT CAUSE (Devin + local audit 18 Dec): background-clip:text labels + animated
+   sparkle/glow forced full-region repaint every frame while scrolling.
+   Fix: solid label colour, no clip, no animated shadow/filter. Look kept. */
+.label.mist-settled .mist-wrap{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;animation:none!important}
+.label.mist-settled .mist-ch{color:inherit!important;text-shadow:none!important}
+.label .mist-glow{animation:none!important;filter:none!important}
+.label.mist-settled .mist-glow{opacity:.22!important}
+.label.mist-live::before{animation:none!important}
+.label .mist-line{filter:none!important}
+.label .mist-wrap::after{text-shadow:none!important}
+.monogram .big-at{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#e3b341!important;animation:none!important}
+/* cursor lens: width/height transitions fired repeatedly as elements pass under
+   a stationary cursor during scroll -> repaint. Scale property instead (compositor). */
+#cursor-lens{width:104px!important;height:104px!important;scale:.33;transition:scale .35s cubic-bezier(.22,1,.36,1),border-color .3s,opacity .3s!important;animation:none!important}
+#cursor-lens.lens-on{width:104px!important;height:104px!important;scale:1;animation:none!important}
+#cursor-lens.lens-ship{width:104px!important;height:104px!important;scale:.72}
+#cursor-lens::before{animation:none!important;filter:none!important}
+/* sunshine/beach/space FX: own composited layer, clipped, paused off-screen by JS below */
+.sun-fx,.beach-fx,.space-fx,.card-fx{transform:translateZ(0)}
+</style>
+<script id="scroll-jank-fix-js">
+(function(){
+ /* pause animations per-element (not per big section) when off-screen */
+ if('IntersectionObserver' in window){
+  var els=document.querySelectorAll('.label,.rate,.skill-group,.pillar,.hourly,.monogram,.marquee,.kinetic,.project,.sticker,footer,.contact,.hero-promise,.lets-talk');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    e.target.classList.toggle('perf-paused',!e.isIntersecting);})},{rootMargin:'60px 0px'});
+  els.forEach(function(el){io.observe(el)});
+ }
+ /* badge trailing: replace always-on rAF var-writes with scroll-only loop that stops */
+ var hang=document.querySelector('.badge-hang');
+ if(hang&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  var clone=hang.cloneNode(true);hang.replaceWith(clone);hang=clone;
+  var vel=0,lastY=scrollY,cy=0,running=false,vis=false;
+  function loop(){cy+=(vel-cy)*.08;vel*=.88;
+   hang.style.transform='translate3d(0,'+cy.toFixed(2)+'px,0) rotate(3deg)';
+   if(Math.abs(vel)>.05||Math.abs(cy)>.05){requestAnimationFrame(loop)}
+   else{running=false;hang.style.transform='rotate(3deg)'}}
+  addEventListener('scroll',function(){vel=Math.max(-22,Math.min(22,(scrollY-lastY)*.55));lastY=scrollY;
+   if(vis&&!running){running=true;requestAnimationFrame(loop)}},{passive:true});
+  new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(hang);
+ }
+})();
+</script>
 </body>
 </html>
