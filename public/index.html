@@ -3616,7 +3616,7 @@ header{background:var(--paper)!important;backdrop-filter:none!important;-webkit-
 .rate.rc-ascend{background:linear-gradient(165deg,#c4b5fd 0%,#a78bfa 36%,#818cf8 70%,#f472b6 100%)!important;color:#1e1145!important}
 .hourly.rc-space{background:radial-gradient(120% 160% at 85% 0%,#312e81 0%,#1e1b4b 42%,#070714 100%)!important;color:#f5f3ff!important;border-radius:28px!important;position:relative!important;box-shadow:0 24px 50px -24px rgba(0,0,0,.7)!important}
 .rc-art{position:absolute!important;inset:0!important;border-radius:inherit!important;overflow:hidden!important;z-index:0!important;pointer-events:none!important}
-.rate>*:not(.rc-art):not(.rate-badge),.hourly>*:not(.rc-art){position:relative!important;z-index:2!important}
+.rate>*:not(.rc-art):not(.rate-badge):not(.card-ripple):not(.card-spark),.hourly>*:not(.rc-art):not(.card-ripple):not(.card-spark){position:relative!important;z-index:2!important}
 .rate .tier{font-family:"Inter",sans-serif!important;font-weight:800!important;font-size:.82rem!important;letter-spacing:.16em!important;display:flex!important;justify-content:space-between!important;color:inherit!important;opacity:1!important}
 .rate h3{font-family:"Sora",sans-serif!important;font-weight:800!important;font-size:clamp(1.65rem,2.6vw,2.05rem)!important;line-height:1.12!important;letter-spacing:-.01em!important;text-transform:none!important;color:inherit!important}
 .rate .price{display:flex!important;align-items:baseline!important;gap:.55rem!important;flex-wrap:wrap!important;min-height:0!important}
@@ -3681,5 +3681,10 @@ header{background:var(--paper)!important;backdrop-filter:none!important;-webkit-
   hourly.prepend(art('rc-space',stars(34)+'<i class="rc-planet"></i><i class="rc-ring"></i><i class="rc-shoot"></i><i class="rc-orbit" style="width:230px;height:230px;bottom:-130px;left:-60px"></i>'));}
 })();
 </script>
+<style id="rc-clickfix">
+/* click-enlarge fix: ripple/spark spans must stay absolute, never flex items */
+.rate>.card-ripple,.rate>.card-spark,.hourly>.card-ripple,.hourly>.card-spark{position:absolute!important;pointer-events:none!important;margin:0!important;flex:none!important}
+.rate:active,.hourly:active{transform:none!important}
+</style>
 </body>
 </html>
