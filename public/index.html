@@ -3491,5 +3491,31 @@ header{background:var(--paper)!important;backdrop-filter:none!important;-webkit-
  .rate-featured::after{inset:0!important;will-change:opacity!important}
 }
 </style>
+<style id="mobile-color-stable-18dec">
+/* Phone colour-shift fix 18 Dec: GSAP reveal animated card opacity while
+   .reveal also CSS-transitioned opacity, so rate cards stayed translucent
+   over the dark section while scrolling (dark teal -> bright cyan shift).
+   Mobile: cards always fully opaque, no opacity transition/reveal, and
+   light-layer opacity swings narrowed so brightness stays stable. */
+@media(max-width:760px){
+ .rate,.hourly{opacity:1!important;transition:none!important}
+ .rate-featured::after{filter:none!important}
+ @keyframes mqBeam{from{transform:rotate(var(--r)) scaleX(.9);opacity:.68}55%{opacity:.82}to{transform:rotate(calc(var(--r) - 2.4deg)) scaleX(1.02);opacity:.74}}
+ @keyframes mqFan{from{transform:rotate(-4deg);opacity:.72}to{transform:rotate(5deg);opacity:.86}}
+ @keyframes sun-ray-fall{from{transform:rotate(var(--rr)) scaleX(.94);opacity:.68}55%{opacity:.86}to{transform:rotate(calc(var(--rr) - 2deg)) scaleX(1.02);opacity:.76}}
+ @keyframes sunshine-pulse{from{opacity:.97}to{opacity:1}}
+ @keyframes bSunPulse{from{transform:scale(1.03);opacity:.94}to{transform:scale(1.1);opacity:1}}
+}
+</style>
+<script id="mobile-color-stable-js">
+(function(){
+ if(!window.matchMedia('(max-width:760px)').matches)return;
+ document.querySelectorAll('.rate,.hourly').forEach(function(c){
+  c.classList.remove('reveal');
+  c.style.setProperty('opacity','1','important');
+  c.style.setProperty('transform','none','important');
+ });
+})();
+</script>
 </body>
 </html>
