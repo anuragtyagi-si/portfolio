@@ -84,6 +84,21 @@
 @keyframes cbDownload{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
 @media(prefers-reduced-motion:reduce){.contact-actions .cb,.contact-actions .cb svg{animation:none!important;transition:none!important}}
 </style>
+<style>
+/* Backend cluster 05 — wide premium card, transform-only art */
+.skill-group.skill-backend{grid-column:1/-1;background:linear-gradient(135deg,#c9ffe4 0%,#a8f0ff 42%,#d9d2ff 74%,#ffe9b8 100%)}
+.skill-group.skill-backend:hover{box-shadow:7px 7px 0 #0ea5e9}
+.skill-group.skill-backend header .g-icon{background:linear-gradient(135deg,#064e3b,#059669 45%,#0ea5e9 100%);color:#fff;box-shadow:0 10px 24px -10px rgba(5,150,105,.8)}
+.skill-group.skill-backend .g-sub{color:#065f46}
+.backend-note{position:relative;z-index:1;font-weight:600;font-size:1.02rem;line-height:1.55;color:#17352b;max-width:640px;margin:-.4rem 0 1.15rem}
+.skill-group.skill-backend .cluster-art::before{background:radial-gradient(circle,rgba(16,185,129,.55),rgba(14,165,233,.2) 55%,transparent 72%)}
+.skill-group.skill-backend .cluster-art::after{background:radial-gradient(circle,rgba(250,204,21,.6),transparent 70%)}
+.skill-group.skill-backend .cluster-art i{background:linear-gradient(90deg,rgba(255,255,255,.95),rgba(167,243,208,.9) 55%,rgba(125,211,252,.8))!important;border:2px solid rgba(5,150,105,.45);border-radius:12px;clip-path:none!important;box-shadow:0 12px 24px -14px rgba(6,95,70,.7);animation:artDrift 9s ease-in-out infinite alternate}
+.skill-group.skill-backend .cluster-art i:nth-child(2n){background:linear-gradient(90deg,#fff,rgba(221,214,254,.95),rgba(249,168,212,.75))!important;border-color:rgba(139,92,246,.45)}
+.skill-group.skill-backend .cluster-art .orbit{display:none!important}
+@media(max-width:760px){.skill-group.skill-backend{grid-column:auto}.backend-note{font-size:.98rem}}
+@media(prefers-reduced-motion:reduce){.skill-group.skill-backend .cluster-art i{animation:none!important}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -497,6 +512,18 @@
           <li>AI Agentic Workflow</li><li>Claude Engineer</li>
         </ul>
       </article>
+       <article class="skill-group skill-backend reveal">
+         <header>
+           <span class="g-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
+           <span><span class="g-sub">Cluster 05 · Backend</span><h3 class="h-display">Backend Engineering</h3></span>
+         </header>
+         <p class="backend-note">APIs, databases and auth that survive production — schema first, tested endpoints, secure by default.</p>
+         <ul class="skill-tags">
+           <li>Node.js</li><li>TypeScript APIs</li><li>PostgreSQL</li><li>REST API Design</li>
+           <li>SQL &amp; Schema Design</li><li>Authentication &amp; Security</li><li>Python</li><li>Go</li>
+           <li>Docker</li><li>AWS</li><li>Linux Servers</li><li>API Testing</li>
+         </ul>
+       </article>
     </div>
 
     <div class="toolbox reveal">
