@@ -2233,5 +2233,75 @@ addEventListener('blur',function(){shown=false;cur.style.opacity='0';dot.style.o
  mono.addEventListener('pointerleave',function(){tx=0;ty=0;rect=null;if(!raf)raf=requestAnimationFrame(loop);});
 })();
 </script>
+
+<style id="skills-motion-20dec-css">
+/* Skills/toolbox inside motion 20 Dec — vibrant whimsical, transform-only.
+   No script change (CSP hashes untouched). Reduced-motion: fully static.
+   Off-screen pause still applies via existing .perf-paused rule. */
+@media (prefers-reduced-motion:no-preference){
+@keyframes smGlyph{0%,100%{transform:translateY(8px) rotate(-5deg) scale(1)}50%{transform:translateY(-14px) rotate(5deg) scale(1.14)}}
+@keyframes smOrbit{0%{transform:rotate(0deg) scale(1)}50%{transform:rotate(180deg) scale(1.07)}100%{transform:rotate(360deg) scale(1)}}
+@keyframes smCloud{0%,100%{transform:translate(-16px,4px) scale(1)}50%{transform:translate(20px,-8px) scale(1.05)}}
+@keyframes smStar{0%,100%{transform:scale(.65) rotate(0deg)}50%{transform:scale(1.35) rotate(40deg)}}
+@keyframes smSpin{to{transform:rotate(360deg)}}
+@keyframes smPacket{0%,100%{transform:translate(-20px,6px) scale(1)}50%{transform:translate(28px,-8px) scale(1.25)}}
+@keyframes smGrow{0%,100%{transform:scaleY(.5)}55%{transform:scaleY(1.08)}75%{transform:scaleY(.92)}}
+@keyframes smIcon{0%,100%{transform:translateY(0) rotate(-4deg) scale(1)}50%{transform:translateY(-3px) rotate(5deg) scale(1.1)}}
+@keyframes smChip{0%{transform:translateY(0) rotate(0deg)}40%{transform:translateY(-6px) rotate(-2deg) scale(1.05)}100%{transform:translateY(0) rotate(0deg)}}
+/* 01 Front-End Craft — code glyphs bob & tilt */
+.skill-grid .skill-group:nth-child(1) .cluster-art i{animation:smGlyph 5.2s ease-in-out infinite!important}
+/* 02 Systems & Languages — orbit rings spin with a breathing pulse */
+.skill-grid .skill-group:nth-child(2) .cluster-art i{animation:smOrbit 15s linear infinite!important}
+.skill-grid .skill-group:nth-child(2) .cluster-art i:nth-child(2n){animation-direction:reverse!important}
+/* 03 Cloud & Architecture — cloud pills drift across */
+.skill-grid .skill-group:nth-child(3) .cluster-art i{animation:smCloud 9s ease-in-out infinite!important}
+/* 04 The Frontier — stars twinkle-pop, orbits spin */
+.skill-grid .skill-group:nth-child(4) .cluster-art i{animation:smStar 3.8s ease-in-out infinite!important}
+.skill-grid .skill-group:nth-child(4) .cluster-art .orbit{animation:smSpin 18s linear infinite!important}
+.skill-grid .skill-group:nth-child(4) .cluster-art .orbit:nth-child(2){animation-direction:reverse!important;animation-duration:12s!important}
+/* 05 Backend — data packets travel through the server bars */
+.skill-grid .skill-group.skill-backend .cluster-art i{animation:smPacket 6.5s ease-in-out infinite!important}
+/* 06 Digital Marketing — growth bars bounce up from the baseline */
+.skill-grid .skill-group.skill-marketing .cluster-art i{transform-origin:50% 100%;animation:smGrow 4.4s ease-in-out infinite!important}
+/* staggered delays so nothing moves in lockstep */
+.skill-grid .skill-group .cluster-art i:nth-child(2){animation-delay:-.9s!important}
+.skill-grid .skill-group .cluster-art i:nth-child(3){animation-delay:-1.8s!important}
+.skill-grid .skill-group .cluster-art i:nth-child(4){animation-delay:-2.7s!important}
+.skill-grid .skill-group .cluster-art i:nth-child(5){animation-delay:-3.6s!important}
+.skill-grid .skill-group .cluster-art i:nth-child(6){animation-delay:-4.5s!important}
+.skill-grid .skill-group .cluster-art i:nth-child(7){animation-delay:-1.3s!important}
+.skill-grid .skill-group .cluster-art i:nth-child(8){animation-delay:-2.2s!important}
+.skill-grid .skill-group .cluster-art i:nth-child(9){animation-delay:-3.1s!important}
+.skill-grid .skill-group .cluster-art i:nth-child(10){animation-delay:-4s!important}
+.skill-grid .skill-group .cluster-art i:nth-child(11){animation-delay:-.6s!important}
+.skill-grid .skill-group .cluster-art i:nth-child(12){animation-delay:-2.9s!important}
+.skill-grid .skill-group .cluster-art i:nth-child(13){animation-delay:-3.8s!important}
+.skill-grid .skill-group .cluster-art i:nth-child(14){animation-delay:-1.6s!important}
+/* off-screen pause still wins (perf) */
+.skill-grid .skill-group.perf-paused .cluster-art i{animation-play-state:paused!important}
+/* header icons gently bob (svg only — card click icon transform untouched) */
+.skill-grid .skill-group header .g-icon svg{animation:smIcon 4.6s ease-in-out infinite}
+.skill-grid .skill-group:nth-child(2) header .g-icon svg{animation-delay:-.8s}
+.skill-grid .skill-group:nth-child(3) header .g-icon svg{animation-delay:-1.6s}
+.skill-grid .skill-group:nth-child(4) header .g-icon svg{animation-delay:-2.4s}
+.skill-grid .skill-group:nth-child(5) header .g-icon svg{animation-delay:-3.2s}
+.skill-grid .skill-group:nth-child(6) header .g-icon svg{animation-delay:-4s}
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
+/* desktop hover: chips do a staggered whimsical wave */
+.skill-grid .skill-group:hover .skill-tags li{animation:smChip .65s ease-in-out}
+.skill-grid .skill-group:hover .skill-tags li:nth-child(2){animation-delay:.05s}
+.skill-grid .skill-group:hover .skill-tags li:nth-child(3){animation-delay:.1s}
+.skill-grid .skill-group:hover .skill-tags li:nth-child(4){animation-delay:.15s}
+.skill-grid .skill-group:hover .skill-tags li:nth-child(5){animation-delay:.2s}
+.skill-grid .skill-group:hover .skill-tags li:nth-child(6){animation-delay:.25s}
+.skill-grid .skill-group:hover .skill-tags li:nth-child(7){animation-delay:.3s}
+.skill-grid .skill-group:hover .skill-tags li:nth-child(8){animation-delay:.35s}
+.skill-grid .skill-group:hover .skill-tags li:nth-child(9){animation-delay:.4s}
+.skill-grid .skill-group:hover .skill-tags li:nth-child(10){animation-delay:.45s}
+.skill-grid .skill-group:hover .skill-tags li:nth-child(11){animation-delay:.5s}
+.skill-grid .skill-group:hover .skill-tags li:nth-child(12){animation-delay:.55s}
+}
+</style>
 </body>
 </html>
